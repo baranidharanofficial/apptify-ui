@@ -1,0 +1,322 @@
+{
+  "date": "2026-11-29",
+  "summary": "Reddit, X and Bluesky were unreachable today, so every source is Hacker News. The strongest themes were distrust of silently changing AI models, passkeys locking ordinary people out, and a post-1Password-incident look at how GitHub review rules get bypassed.",
+  "ideas": [
+    {
+      "id": "model-regression-canary",
+      "title": "Model Regression Canary",
+      "category": "AI tool",
+      "oneLiner": "Runs your own fixed prompts against your AI provider every day and alerts you when answer quality quietly drops.",
+      "problem": "Paying users suspect hosted models are being quantized, throttled or steered without notice, but have no way to prove it. Provider benchmarks are public and one-off, and the model's visible 'thoughts' are summaries. People are left with anecdotes and arguing about whether it is even degradation.",
+      "targetUsers": "Developers and small teams who depend on Claude, GPT or Gemini APIs or coding plans for daily work.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 5 prompts; $9/month for unlimited private prompt suites, more providers, and Slack/email alerts; $29/month for teams with shared dashboards.",
+      "mvp": [
+        "Paste or import 5–20 of your own real tasks with simple pass/fail checks (regex, unit test, or LLM-judge)",
+        "Bring-your-own API key; scheduled daily runs at fixed temperature",
+        "Trend chart per model with a drop-detection alert (e.g. pass rate down 15% over 3 days)",
+        "Side-by-side output diff between a good day and a bad day",
+        "Shareable read-only report link as evidence for support tickets"
+      ],
+      "competitors": [
+        {
+          "name": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai",
+          "gap": "Tracks public benchmarks and speed on generic tasks, not your own workload, and cannot detect plan-level or per-account degradation."
+        },
+        {
+          "name": "Promptfoo",
+          "url": "https://www.promptfoo.dev",
+          "gap": "Powerful eval CLI but you must wire up scheduling, history and alerting yourself; it is not a monitoring product for non-experts."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Silently degrading the model's capabilities is sabotage (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50684209",
+          "quote": "You are asking for proof where because we have a lack of observability.",
+          "engagement": "660 points · 266 comments (thread)",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Silently degrading the model's capabilities is sabotage (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50680378",
+          "quote": "The model's capability degrades silently literally all the time.",
+          "engagement": "660 points · 266 comments (thread)",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Silently degrading the model's capabilities is sabotage (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50683452",
+          "quote": "They advertise a level of performance. You pay for said performance.",
+          "engagement": "660 points · 266 comments (thread)",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "passkey-ledger-and-lockout-guard",
+      "title": "Passkey Ledger",
+      "category": "Mobile app",
+      "oneLiner": "Shows every account where you have a passkey, where each one actually lives, and whether you still have a way back in.",
+      "problem": "Sites and browsers auto-enroll people into passkeys without explaining where the key is stored or what happens if the device is lost. Non-technical users get locked out of accounts, and power users get stacks of overlapping save prompts.",
+      "targetUsers": "Everyday phone and laptop users, and the family member who gets called to fix their logins.",
+      "painScore": 8,
+      "effort": "1 month+",
+      "monetization": "Free for scanning and a lockout-risk report; $3/month or $24/year for family plan with monitoring and recovery reminders.",
+      "mvp": [
+        "Guided import of accounts from a password-manager CSV or browser export",
+        "Per-account status: password still works, passkey exists, where it is stored (device, iCloud, Google, 1Password)",
+        "Lockout-risk score with plain-language fixes, e.g. 'add a second recovery method before Friday'",
+        "Checklist of what to do before wiping or losing a phone",
+        "Family view so one helper can see risk for relatives, without seeing secrets"
+      ],
+      "competitors": [
+        {
+          "name": "Passkeys.directory",
+          "url": "https://passkeys.directory",
+          "gap": "Lists which sites support passkeys, not which ones you have enrolled or where they are stored."
+        },
+        {
+          "name": "Apple Passwords / Google Password Manager / 1Password",
+          "gap": "Each only knows its own store, so none can show cross-provider lockout risk."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Passkey blues (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50673469",
+          "quote": "My wife was locked out of her google account because at some point Google auto enrolled her with a passkey. She had no idea where this \"passkey\" supposedly existed.",
+          "engagement": "81 points · 100 comments (thread)",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Passkey blues (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50677548",
+          "quote": "No part of any WebAuthn UX I've ever seen explains anything: what are the consequences of clicking \"Yes\"?, will the key land on the local drive, into the TPM, on the cloud?, will you ever be able to export the key?, can this lock me out of my account in any way?",
+          "engagement": "81 points · 100 comments (thread)",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Passkey blues (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50673754",
+          "quote": "Actually, one of the single biggest irritants for me is when you decline a passkey.",
+          "engagement": "81 points · 100 comments (thread)",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "github-review-bypass-auditor",
+      "title": "Review Bypass Auditor for GitHub",
+      "category": "Developer tool",
+      "oneLiner": "Scans your GitHub org's branch rulesets and app permissions and lists the exact ways someone with write access could merge without real human review.",
+      "problem": "After a high-profile supply-chain scare, engineers listed many ways branch protection is bypassed in practice: agent-generated PRs approved by the same person, stale approvals, bot approvals, admins disabling rulesets. Teams merging AI-written code at high rates have no single check that tells them if review is meaningful.",
+      "targetUsers": "Small SaaS teams and security-minded maintainers using GitHub with Copilot, Codex or other coding agents.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for public repos; $19/month per org for private repos with scheduled scans and Slack alerts; $99/month for audit-log history and PDF reports.",
+      "mvp": [
+        "GitHub App with read-only access to rulesets, branch protection, installed apps and CODEOWNERS",
+        "Checklist of known bypasses (dismiss stale approvals, require review of last push, bot-approval exclusion, admin bypass)",
+        "Flag agents or apps that can both open and approve PRs",
+        "Severity-ranked report with the exact setting to change",
+        "Weekly re-scan with a diff of what changed"
+      ],
+      "competitors": [
+        {
+          "name": "OpenSSF Scorecard",
+          "url": "https://scorecard.dev",
+          "gap": "Gives a coarse branch-protection score but does not model agent or app approval paths or org-admin bypass."
+        },
+        {
+          "name": "GitHub rulesets (built-in)",
+          "gap": "Configurable but there is no view that shows whether the combined settings can actually be bypassed."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "1Password Security Incident (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50645123",
+          "quote": "If you're a GitHub organization admin, you can disable rulesets, merge, and reenable them right away, making the attack very sneaky.",
+          "engagement": "1714 points · 731 comments (thread)",
+          "date": "2026-11-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "1Password Security Incident (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50648134",
+          "quote": "Whoever thinks code review is not required in critical systems is in AI-delusion",
+          "engagement": "1714 points · 731 comments (thread)",
+          "date": "2026-11-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "1Password Security Incident (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50644982",
+          "quote": "This is the single most important attack vector for SAAS companies.",
+          "engagement": "1714 points · 731 comments (thread)",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "take-home-pay-agreement-kit",
+      "title": "Take-Home Pay Agreement Kit",
+      "category": "Web app",
+      "oneLiner": "Generates a one-page paid-trial agreement and a clear hours-and-rate summary for candidates before they start unpaid-looking take-home work.",
+      "problem": "Candidates are offered take-home projects with vague payment wording, then discover the company pays less than expected or nothing, with no written terms to point to.",
+      "targetUsers": "Experienced developers, designers and consultants approached for trial projects, plus honest startups that want to be clear.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free agreement generator; $5 one-off for signed PDFs with e-signature and reminders; $15/month for freelancers who run many trials.",
+      "mvp": [
+        "Form for hours cap, rate, payment date, and IP ownership of the work",
+        "One-page plain-English agreement as PDF with e-sign",
+        "Email-ready message to send the company before starting",
+        "Reminder to invoice and follow up",
+        "Template for a 'we will not use this work if we do not hire you' clause"
+      ],
+      "competitors": [
+        {
+          "name": "Bonsai",
+          "url": "https://www.hellobonsai.com",
+          "gap": "Full freelance contract suite aimed at clients, too heavy for a quick pre-interview trial."
+        },
+        {
+          "name": "Docusign templates",
+          "gap": "Generic; no take-home-specific clauses or candidate-facing flow."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: YC startup not paying for a take-home. What to do?",
+          "url": "https://news.ycombinator.com/item?id=50673980",
+          "quote": "Their instructions had a placeholder of something like [20 hours x your rate] in the payment paragraph (20 hours was the limit of the take home) which I naively interpreted as they would be paying my consulting rate.",
+          "engagement": "12 points · 11 comments (thread)",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: YC startup not paying for a take-home. What to do?",
+          "url": "https://news.ycombinator.com/item?id=50679315",
+          "quote": "Take-home projects with a contract are a consulting job. Without a contract, they are a gift you have given, with hope that they will reciprocate with a gift of cash.",
+          "engagement": "12 points · 11 comments (thread)",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "cmr-smr-drive-checker",
+      "title": "CMR vs SMR Drive Checker",
+      "category": "Web app",
+      "oneLiner": "Look up any hard drive model to see whether it is really CMR or SMR, and compare real price per TB across stores.",
+      "problem": "Drive makers do not clearly state recording technology on packaging, and with HDD prices rising people want to avoid SMR in NAS or ZFS builds. Buyers piece it together from forum posts and model-number suffix lore.",
+      "targetUsers": "Homelab and NAS builders, small offices buying drives for backups.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Affiliate links on store listings, plus $3/month for price-drop alerts on CMR-only drives.",
+      "mvp": [
+        "Searchable table of drive models with CMR/SMR/host-managed status and source link",
+        "Price per TB from a few retailers, filtered by CMR-only",
+        "Warning badge for models sold under a CMR product line that are SMR",
+        "User-submitted reports with benchmark evidence",
+        "Email alert when a CMR drive drops below a target $/TB"
+      ],
+      "competitors": [
+        {
+          "name": "diskprices.com",
+          "url": "https://diskprices.com",
+          "gap": "Tracks price per TB but has no recording-technology filter."
+        },
+        {
+          "name": "Vendor SMR disclosure pages",
+          "gap": "Scattered PDFs per vendor, not searchable across brands."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Hard Drive pricing has gotten bad (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50664745",
+          "quote": "Perhaps, but you can't just look at the brand label to know for sure...",
+          "engagement": "575 points · 494 comments (thread)",
+          "date": "2026-11-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "What Makes UltraSMR Different? (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=50603101",
+          "quote": "WD pushing SMR disks into product lines where it doesn't belong, and the disks not being host-aware makes actually using them a losing proposition.",
+          "engagement": "HN thread",
+          "date": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "id": "git-gdpr-email-redaction-helper",
+      "title": "Git GDPR Email Redaction Helper",
+      "category": "Developer tool",
+      "oneLiner": "Helps open-source maintainers handle commit-author erasure requests by rewriting author display data safely instead of a risky history rewrite.",
+      "problem": "Maintainers are getting requests to remove contributors' names and emails from public git history. Rewriting history needs a force-push and disrupts every contributor, and many maintainers are unsure what they are legally obliged to do.",
+      "targetUsers": "Open-source maintainers and small companies hosting public repos.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "Free CLI; $9/month hosted dashboard that tracks requests, decisions and audit notes.",
+      "mvp": [
+        "Detect every occurrence of an email or name across commits, tags and trailers",
+        "Generate a .mailmap entry as a non-destructive display fix",
+        "Show the impact if you chose a full history rewrite instead",
+        "Draft a reply to the requester explaining options",
+        "Log requests and outcomes for compliance records"
+      ],
+      "competitors": [
+        {
+          "name": "git-filter-repo",
+          "url": "https://github.com/newren/git-filter-repo",
+          "gap": "Does the rewrite but gives no guidance on impact, alternatives or documentation."
+        },
+        {
+          "name": "BFG Repo-Cleaner",
+          "url": "https://rtyley.github.io/bfg-repo-cleaner/",
+          "gap": "Aimed at deleting secrets and large files, not author-identity requests."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Users asking to remove their commits under GDPR",
+          "url": "https://news.ycombinator.com/item?id=50675999",
+          "quote": "Git is very good at remembering things. It’s most certainly not designed to be GDPR-friendly",
+          "engagement": "8 points · 5 comments (thread)",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Users asking to remove their commits under GDPR",
+          "url": "https://news.ycombinator.com/item?id=50672619",
+          "quote": "I'm not going to rewrite the git repo history to remove an email address, not to mention rewrites are highly suspicious nowadays.",
+          "engagement": "8 points · 5 comments (thread)",
+          "date": "2026-11-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Users asking to remove their commits under GDPR",
+          "url": "https://news.ycombinator.com/item?id=50672215",
+          "quote": "Looks like there are a lot of these on GitHub:",
+          "engagement": "8 points · 5 comments (thread)",
+          "date": "2026-11-27"
+        }
+      ]
+    }
+  ]
+}
