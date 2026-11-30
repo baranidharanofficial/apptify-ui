@@ -1,0 +1,257 @@
+{
+  "date": "2026-11-30",
+  "summary": "Reddit, X and Bluesky were blocked today, so this report rests on Hacker News threads only. The strongest theme is account fragility: Gmail 'Send as' ending, dormant Google accounts being banned or deleted, and people not knowing what is tied to their address. Smaller themes are the HDD price squeeze for home NAS owners, vendor docs disappearing, and Windows shutdowns that install updates.",
+  "ideas": [
+    {
+      "id": "email-switch-account-inventory",
+      "title": "Email-switch account inventory",
+      "category": "Web app",
+      "oneLiner": "Scan your mailbox locally and list every service tied to an email address, so changing providers doesn't mean losing accounts.",
+      "problem": "With Gmail 'Send as' ending in January 2027, people with custom-domain setups have about a month to move, and many cannot remember which accounts use the old address. Nothing walks them through finding and updating those accounts.",
+      "targetUsers": "Long-time Gmail users with a custom domain or a 15–20 year old address who are moving to Fastmail, Proton or Workspace.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free scan of the first 50 accounts; ₹399 one-time to export the full checklist and per-service update links.",
+      "mvp": [
+        "Connect IMAP or Gmail read-only and run the parsing in the browser",
+        "Detect signup, receipt and security emails and group them by service",
+        "Rank services by importance (bank, domain registrar, government before newsletters)",
+        "Checklist with a link to each service's change-email page",
+        "Export to CSV or a password-manager import file"
+      ],
+      "competitors": [
+        {
+          "name": "Bitwarden",
+          "url": "https://bitwarden.com",
+          "gap": "Only knows logins you saved; it won't find forgotten accounts."
+        },
+        {
+          "name": "Firefox Relay",
+          "url": "https://relay.firefox.com",
+          "gap": "Hides your address going forward; it doesn't inventory the accounts you already have."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Gmail \"Send as\" ends January 2027",
+          "url": "https://news.ycombinator.com/item?id=50681849",
+          "quote": "basically a month or so to migrate, I don't even remember what I've connected to gmail at this point.",
+          "engagement": "HN thread: 568 points · 307 comments",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Gmail \"Send as\" ends January 2027",
+          "url": "https://news.ycombinator.com/item?id=50682248",
+          "quote": "My personal Gmail and private domain were the same inbox, now that's basically impossible on Gmail.",
+          "engagement": "HN thread: 568 points · 307 comments",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Gmail \"Send as\" ends January 2027",
+          "url": "https://news.ycombinator.com/item?id=50682660",
+          "quote": "This is annoying, especially as a \"paid\" gmail/Google user. I'm unsure how to easily adapt to this.",
+          "engagement": "HN thread: 568 points · 307 comments",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "dormant-account-keepalive-watcher",
+      "title": "Dormant account keep-alive watcher",
+      "category": "Mobile app",
+      "oneLiner": "Tracks the old email, domain and cloud accounts you rarely open and nudges you to log in before the provider deletes or bans them.",
+      "problem": "People are losing decade-old addresses and billing accounts that sat idle. Warnings are missed, go to dead recovery addresses, or never arrive. A dormant account can also be flagged as a bot when you finally sign in.",
+      "targetUsers": "Anyone with old Gmail or Outlook addresses, domains and cloud accounts they keep for recovery, family messages or nostalgia.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 5 accounts; ₹99/month or ₹799/year for unlimited accounts and family sharing.",
+      "mvp": [
+        "Account list with provider, address and recovery email",
+        "Per-provider inactivity rules, for example Google's 2-year policy",
+        "Reminders at 12, 18 and 22 months with the provider's login link",
+        "Optional checklist of recovery phone and email still being valid",
+        "Quarterly check-in push notification"
+      ],
+      "competitors": [
+        {
+          "name": "Google Inactive Account Manager",
+          "url": "https://myaccount.google.com/inactive",
+          "gap": "Decides what happens after inactivity; it does not prevent deletion or flag risk."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Genie 4 is now available (comment thread)",
+          "url": "https://news.ycombinator.com/item?id=50552421",
+          "quote": "I never received a warning or notice on the recovery account. And now that address is forever lost.",
+          "engagement": "HN comment thread",
+          "date": "2026-11-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google account banned due to Gemini usage?",
+          "url": "https://news.ycombinator.com/item?id=50689991",
+          "quote": "My account that I hadn't logged into for a year was banned earlier in the week even though I submitted correct credentials first time including 2FA code",
+          "engagement": "HN thread: 559 points · 365 comments",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Codeberg.org Not Reachable (comment thread)",
+          "url": "https://news.ycombinator.com/item?id=50550948",
+          "quote": "perma-deleted my billing account after few automatic warnings but with the DNS running for 2 more years(why?)",
+          "engagement": "HN comment thread",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "id": "nas-capacity-and-drive-runway-planner",
+      "title": "NAS capacity and drive-runway planner",
+      "category": "Web app",
+      "oneLiner": "Enter your NAS drives and fill rate to see when you run out, which drives are close to failing, and the cheapest way to extend.",
+      "problem": "HDD prices have spiked, so home NAS owners are keeping failing drives running and reusing old small disks. Nobody shows how long their current setup will last or when to buy.",
+      "targetUsers": "Homelab and NAS owners with 4–10 bays.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free web tool; ₹299 one-time for a SMART-import and alerts add-on.",
+      "mvp": [
+        "Manual entry of drives, sizes and used space",
+        "Import SMART and usage data from a CSV or Scrutiny export",
+        "Runway estimate from the measured growth rate",
+        "Compare replace-vs-add scenarios using a price you type in",
+        "Email alert when runway drops under 90 days"
+      ],
+      "competitors": [
+        {
+          "name": "diskprices.com",
+          "url": "https://diskprices.com",
+          "gap": "Lists prices only; it knows nothing about your array."
+        },
+        {
+          "name": "Scrutiny",
+          "url": "https://github.com/AnalogJ/scrutiny",
+          "gap": "Shows SMART health but not capacity runway or buy decisions."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Hard Drive pricing has gotten bad",
+          "url": "https://news.ycombinator.com/item?id=50662114",
+          "quote": "I'm having to get very creative reusing old 4TB drives now",
+          "engagement": "HN thread: 578 points · 498 comments",
+          "date": "2026-11-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Hard Drive pricing has gotten bad",
+          "url": "https://news.ycombinator.com/item?id=50664798",
+          "quote": "my NAS I have shut down because two drives are already showing SMART errors and I can't fucking afford replacement disks.",
+          "engagement": "HN thread: 578 points · 498 comments",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "id": "vendor-docs-offline-rescue",
+      "title": "Vendor docs offline rescue",
+      "category": "Developer tool",
+      "oneLiner": "Turn any documentation site into a searchable offline bundle in one command, before it gets taken down.",
+      "problem": "A popular Arm instruction reference site is being shut down at the vendor's request. Developers asked how to mirror it, and they dislike the vendor's own docs.",
+      "targetUsers": "Systems, embedded and compiler developers who rely on third-party reference sites.",
+      "painScore": 4,
+      "effort": "1–2 weeks",
+      "monetization": "Free CLI; ₹499 one-time for the desktop app with scheduled re-crawls.",
+      "mvp": [
+        "Point at a URL, crawl politely and respect rate limits",
+        "Build a Dash or Zeal compatible docset with full-text search",
+        "Re-crawl and diff to show changed pages",
+        "Save a dated snapshot to local storage"
+      ],
+      "competitors": [
+        {
+          "name": "Dash",
+          "url": "https://kapeli.com/dash",
+          "gap": "Docsets must already exist; it can't turn an arbitrary site into one."
+        },
+        {
+          "name": "ArchiveBox",
+          "url": "https://archivebox.io",
+          "gap": "Archives pages but gives no docset-style search."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Per Arm's request, this site will be discontinued on 4 December 2026",
+          "url": "https://news.ycombinator.com/item?id=50618355",
+          "quote": "literally making arm a worse platform to develop for.",
+          "engagement": "HN thread: 1185 points · 297 comments",
+          "date": "2026-11-23"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Per Arm's request, this site will be discontinued on 4 December 2026",
+          "url": "https://news.ycombinator.com/item?id=50622147",
+          "quote": "Is there a quick way to mirror this or a archive dump?",
+          "engagement": "HN thread: 1185 points · 297 comments",
+          "date": "2026-11-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Per Arm's request, this site will be discontinued on 4 December 2026",
+          "url": "https://news.ycombinator.com/item?id=50618707",
+          "quote": "would it be feasible to ship an open source project that is just a pass thru site",
+          "engagement": "HN thread: 1185 points · 297 comments",
+          "date": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "id": "real-shutdown-no-surprise-updates",
+      "title": "Real shutdown, no surprise updates",
+      "category": "Desktop app",
+      "oneLiner": "A tray button for Windows that shuts down or restarts now, without installing updates or hanging on a message.",
+      "problem": "Windows users report restarts that silently install updates and shutdowns that hang for a long time. The controls exist but are buried in policy settings.",
+      "targetUsers": "Windows 11 desktop and gaming users.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "₹249 one-time purchase with a free trial.",
+      "mvp": [
+        "One-click shutdown or restart that skips pending updates",
+        "Show a warning if updates are pending before you click",
+        "Detect and report a hung shutdown with the process blocking it",
+        "Schedule update installs for a chosen time"
+      ],
+      "competitors": [
+        {
+          "name": "Windows shutdown.exe and Group Policy",
+          "gap": "Powerful but obscure; users say Microsoft keeps making them harder to control."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "\"This message has been on the screen for almost two hours now.\"",
+          "url": "https://news.ycombinator.com/item?id=50694532",
+          "quote": "as if I was the one to choose to update when I selected \"restart\" and it conveniently didn't tell me it would apply updates.",
+          "engagement": "HN thread: 231 points",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "\"This message has been on the screen for almost two hours now.\"",
+          "url": "https://news.ycombinator.com/item?id=50693111",
+          "quote": "Windows 11 has been unable to shut down on my regularly updated gaming desktop most of the time for the last couple years.",
+          "engagement": "HN thread: 231 points",
+          "date": "2026-11-29"
+        }
+      ]
+    }
+  ]
+}
