@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-01",
+  "summary": "Reddit, X and Bluesky were unreachable today, so this report draws only on Hacker News. The strongest themes are fear of being locked out of Google or Apple accounts, the public-address burden on solo app developers, and unmet needs from a piano practice tool and Android onboarding.",
+  "ideas": [
+    {
+      "id": "google-account-ban-insurance",
+      "title": "Google Account Ban Insurance",
+      "category": "Web app",
+      "oneLiner": "Guided setup that keeps an automatic off-Google backup of your account and gives you a ready plan for the day it gets banned.",
+      "problem": "A 595-point thread on a Gemini-related Google account ban shows people treating their Google login as the key to their whole digital life, with appeals that go nowhere. Commenters ask how to back the account up regularly, and the only answer is to request a manual data dump from Google.",
+      "targetUsers": "Ordinary Gmail/YouTube/Drive users, freelancers and small businesses whose email, photos and sign-ins all hang off one Google account.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free checklist; ₹199–₹499/yr for reminders, backup verification and a family plan; one-time 'ban playbook' pack for businesses.",
+      "mvp": [
+        "Step-by-step wizard to schedule recurring Google Takeout exports to a non-Google destination (Dropbox/OneDrive)",
+        "Monthly reminder plus a check that the latest export is complete and openable",
+        "Dependency map: which sites, banks and apps use this Google address to log in",
+        "Guided move to a custom-domain email address with forwarding",
+        "'If you are banned' playbook with the first 24-hour actions"
+      ],
+      "competitors": [
+        {
+          "name": "Google Takeout",
+          "url": "https://takeout.google.com",
+          "gap": "Exports are manual or limited to a schedule Google controls; nothing verifies the backup or shows which logins depend on the account."
+        },
+        {
+          "name": "Generic cloud backup tools",
+          "gap": "Few cover Gmail, Photos, YouTube and Drive together, and none adds a recovery plan for a ban."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Google account banned due to Gemini usage?",
+          "url": "https://news.ycombinator.com/item?id=50688362",
+          "quote": "Is there a way to regularly back up your Google account data in case something like this were to happen?",
+          "engagement": "Thread: 595 points",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google account banned due to Gemini usage?",
+          "url": "https://news.ycombinator.com/item?id=50695077",
+          "quote": "People can't have access to their primary email predicated on regular payments.",
+          "engagement": "Thread: 595 points",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google account banned due to Gemini usage?",
+          "url": "https://news.ycombinator.com/item?id=50694448",
+          "quote": "This is not a helpful an considerate process to what often amounts to \"your digital life keys\" and \"your entire families life keys\"",
+          "engagement": "Thread: 595 points",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google account banned due to Gemini usage?",
+          "url": "https://news.ycombinator.com/item?id=50692937",
+          "quote": "I had my youtube premium (red back then) account banned for violating community guidelines... impossible - account used only to view.",
+          "engagement": "Thread: 595 points",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google account banned due to Gemini usage?",
+          "url": "https://news.ycombinator.com/item?id=50703440",
+          "quote": "I remember reading horror stories from people getting their google business accounts banned. You might as well send your appeals to /dev/null.",
+          "engagement": "Thread: 595 points",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "store-lockout-pwa-lifeboat",
+      "title": "Store Lockout PWA Lifeboat",
+      "category": "Developer tool",
+      "oneLiner": "Generate an installable web-app twin and customer notice page for your Flutter or Next.js app, so a store suspension doesn't cut you off from users.",
+      "problem": "A 678-point Ask HN shows an indie developer whose Apple developer account was suspended for 69 days with support calls that went nowhere. Other developers report the same silence, and the advice that surfaces is to ship a PWA or website instead, which is a manual, one-off project each time.",
+      "targetUsers": "Solo and small-team mobile developers who depend on the App Store or Play Store for all their users and revenue.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one app; $9–$19/month per app for monitoring, hosted fallback page and push setup; one-time ₹4,999 migration kit.",
+      "mvp": [
+        "Checklist that scores which features of your app work as a PWA (offline, web push on iOS, payments)",
+        "Scaffold for a Next.js PWA shell with manifest, service worker and web push keys",
+        "Branded 'we're temporarily off the store' landing page with email capture",
+        "Store status monitor that alerts you when your listing or account state changes",
+        "Template of the user notice and the escalation log to keep while you wait"
+      ],
+      "competitors": [
+        {
+          "name": "PWABuilder",
+          "url": "https://www.pwabuilder.com",
+          "gap": "Packages an existing site for stores, but does not help an app already in the stores plan for the opposite case: losing access."
+        },
+        {
+          "name": "Capacitor / Flutter web",
+          "gap": "Can target the web, but you must rebuild and test the fallback yourself, usually after the lockout starts."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+          "url": "https://news.ycombinator.com/item?id=50699884",
+          "quote": "why not make it a PWA (or just a website) and avoid all the Apple crap? You'd still get offline caching and Web Push on iOS (using your own VAPID keys instead of Apple certs), without giving them an off switch over your app.",
+          "engagement": "Thread: 678 points · 222 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+          "url": "https://news.ycombinator.com/item?id=50697997",
+          "quote": "Relying on an approval-based ecosystem is hoping you'll never be a victim of policy or politics. Diversify your business as much as possible.",
+          "engagement": "Thread: 678 points · 222 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+          "url": "https://news.ycombinator.com/item?id=50697956",
+          "quote": "I had two phone calls with Developer Support. On both, I was told my case would be escalated to senior advisors who could review it, and that someone would follow up with me. Nothing came of it.",
+          "engagement": "Thread: 678 points · 222 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+          "url": "https://news.ycombinator.com/item?id=50698000",
+          "quote": "I paid the money for an Apple dev account 2 months ago, but the dropdown won't accept my tax country correctly. I've sent literally dozens of requests to Apple during this time- no reply.",
+          "engagement": "Thread: 678 points · 222 comments",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "acoustic-piano-sheet-coach",
+      "title": "Acoustic Piano Sheet Coach",
+      "category": "Mobile app",
+      "oneLiner": "A Flutter app that listens to your real piano, follows your own MusicXML or MIDI files, and shows which note you got wrong on the sheet.",
+      "problem": "A Show HN piano practice tool drew requests for exactly this next step: wrong-note feedback on the sheet, uploading MusicXML, microphone detection for pianos without MIDI, and better sheet rendering. One commenter notes sheet music is locked behind paywalls while MIDI files are free.",
+      "targetUsers": "Self-taught and adult piano learners with an acoustic or digital piano and no MIDI cable, and parents whose children practise at home.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free with a few songs; ₹149–₹299/month or ₹1,999 lifetime for unlimited imports, slow-down loops and progress history.",
+      "mvp": [
+        "Import MusicXML and MIDI files and render them as sheet music",
+        "Microphone note detection for single notes, then simple chords",
+        "Mark the wrong note directly on the sheet and replay that bar",
+        "Slow-down and loop a section; wait-for-me mode",
+        "Practice history per piece"
+      ],
+      "competitors": [
+        {
+          "name": "Simply Piano",
+          "url": "https://www.simplypiano.com",
+          "gap": "Subscription app with its own song library; you cannot practise arbitrary files you own."
+        },
+        {
+          "name": "Flowkey",
+          "url": "https://www.flowkey.com",
+          "gap": "Same closed catalogue model; no import of your own sheet music."
+        },
+        {
+          "name": "Piano Marvel",
+          "url": "https://pianomarvel.com",
+          "gap": "A commenter says its sheet rendering and feedback on dynamics could be much better."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Web app to practice piano from a MIDI file",
+          "url": "https://news.ycombinator.com/item?id=50706938",
+          "quote": "really great, was just looking for something exactly like this to try and learn to read notes while also trying to play something. It would be helpful that when playing a wrong note it also showed on the sheet.",
+          "engagement": "Thread: 39 points · 15 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Web app to practice piano from a MIDI file",
+          "url": "https://news.ycombinator.com/item?id=50705215",
+          "quote": "It would be even more useful if the sight reading would let me upload a MusicXML file or something.",
+          "engagement": "Thread: 39 points · 15 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Web app to practice piano from a MIDI file",
+          "url": "https://news.ycombinator.com/item?id=50709307",
+          "quote": "any recommendations for finding sheet music? midi files are readily available from my past experience whereas sheet music was always locked behind a paywall...",
+          "engagement": "Thread: 39 points · 15 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Web app to practice piano from a MIDI file",
+          "url": "https://news.ycombinator.com/item?id=50707993",
+          "quote": "Real merit would be making something like Piano Marvel but improving their rendering of sheet music to be more realistic and adding feedback and visualization of dynamics.",
+          "engagement": "Thread: 39 points · 15 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Web app to practice piano from a MIDI file",
+          "url": "https://news.ycombinator.com/item?id=50706576",
+          "quote": "Is there a way to detect played notes from the microphone, e.g. when using a 'traditional' piano without Midi-output?",
+          "engagement": "Thread: 39 points · 15 comments",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "solo-dev-public-contact-pack",
+      "title": "Solo Dev Public Contact Pack",
+      "category": "SaaS",
+      "oneLiner": "A low-cost business address, forwarded phone number and store-form walkthrough so hobby developers can publish apps without exposing their home.",
+      "problem": "Google will soon publish Android developers' addresses publicly. Hobby developers earning a few hundred dollars a month say home-based side projects are exactly who this hurts, and that registered-agent or mailbox services cost real money before the app has earned anything.",
+      "targetUsers": "Hobby and early-stage indie developers who sell or monetise apps in the EU and don't want a home address and phone number on a public store page.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Affiliate or resale of mailbox and virtual-number partners plus a $29–$49 setup pack; $5–$9/month for managed forwarding and renewal reminders.",
+      "mvp": [
+        "Wizard that collects what Apple and Google actually require and which fields become public",
+        "Vetted mailbox and phone partners compared on price, country and whether stores have accepted them",
+        "Copy-paste answers for the store contact and verification forms",
+        "Mail and call forwarding to one inbox with spam filtering",
+        "Renewal and verification-expiry reminders"
+      ],
+      "competitors": [
+        {
+          "name": "iPostal1",
+          "url": "https://ipostal1.com",
+          "gap": "Sells the mailbox, but not the store-specific guidance or the phone line, and costs a commenter-cited ~$100/year."
+        },
+        {
+          "name": "Anytime Mailbox",
+          "url": "https://www.anytimemailbox.com",
+          "gap": "Same: generic mail service with no developer-specific compliance help."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Google will soon share Android developers' addresses publicly",
+          "url": "https://news.ycombinator.com/item?id=50686775",
+          "quote": "But it fails for single app developers, working from their home, as a side gig making ~ $500 a month who doing it mostly as a hobby.",
+          "engagement": "Thread: 181 points",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google will soon share Android developers' addresses publicly",
+          "url": "https://news.ycombinator.com/item?id=50691901",
+          "quote": "The business doesn’t exist yet - the app stores are gated by a registered agent requirement. There’s no opportunity to see if the business would be successful because you can’t even get the app on the App Store.",
+          "engagement": "Thread: 181 points",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google will soon share Android developers' addresses publicly",
+          "url": "https://news.ycombinator.com/item?id=50707692",
+          "quote": "You can afford a laptop or a phone (necessity) without being comfortable spending O(hundreds) on a registered agent (bureaucracy and frivolity).",
+          "engagement": "Thread: 181 points",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "phone-buddy-guided-tips-for-relatives",
+      "title": "Phone Buddy Guided Tips for Relatives",
+      "category": "Mobile app",
+      "oneLiner": "A short, searchable on-phone tutorial that you can customise and send to a parent, covering the settings people never discover.",
+      "problem": "In an Ask HN about Android shipping with no manual, commenters describe elderly relatives who don't know they can enlarge text or edit the home screen, and who mistake notification dots for a virus. One asks for a tutorial app people can pull up and reread.",
+      "targetUsers": "Adult children setting up phones for parents, and older or first-time smartphone users.",
+      "painScore": 4,
+      "effort": "1–2 weeks",
+      "monetization": "Free base lessons; ₹99/month family plan to send custom lesson bundles and a 'what is this?' screenshot helper.",
+      "mvp": [
+        "Plain-language lessons: text size, home screen, notification dots, quick settings, app drawer",
+        "Tap-to-open the matching system settings screen",
+        "Send a chosen set of lessons to a relative by link",
+        "Search 'what is this?' with common icon explanations",
+        "Large-text, low-clutter interface"
+      ],
+      "competitors": [
+        {
+          "name": "Apple Tips app",
+          "url": "https://support.apple.com/guide/tips/welcome/ios",
+          "gap": "Vendor-specific and generic; the thread's complaint is about Android shipping nothing comparable."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Android takes 14GB on my phone. Why does it not include a manual?",
+          "url": "https://news.ycombinator.com/item?id=50691596",
+          "quote": "You’re right and even a tutorial app would help. Just something you can pull up and remind yourself with sometimes.",
+          "engagement": "Thread: 18 points",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Android takes 14GB on my phone. Why does it not include a manual?",
+          "url": "https://news.ycombinator.com/item?id=50691604",
+          "quote": "I've seen multiple different elderly relatives not know that altering element and text size was possible, that the home pane could be edited or that the coming and going of notification dots on app buttons wasn't a virus.",
+          "engagement": "Thread: 18 points",
+          "date": "2026-11-29"
+        }
+      ]
+    }
+  ]
+}
