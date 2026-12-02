@@ -1,0 +1,451 @@
+{
+  "date": "2026-12-02",
+  "summary": "Reddit, X and Bluesky were unreachable today, so this report is built only from Hacker News threads. The strongest themes were the hidden cost of short LLM prompt-cache lifetimes for agent users, organizers of small contests drowning in AI-generated entries, and the scramble to rotate credentials after a password-manager breach. Smaller consumer annoyances (streaming hunts, TV ads, family photo sharing, cable piles) round out the list.",
+  "ideas": [
+    {
+      "id": "prompt-cache-expiry-clock",
+      "title": "Prompt Cache Clock for AI Coding Agents",
+      "category": "Developer tool",
+      "oneLiner": "A tiny statusline/menu-bar timer that shows when each agent session's prompt cache expires, and optionally keeps it warm.",
+      "problem": "Anthropic's API cache lasts 5 minutes by default, so anyone who pauses to review or answer an agent re-pays full input price on the next turn. Developers juggling several agent chats can't see which caches are about to die, and some only noticed after cache misses had grown to a large share of their bill.",
+      "targetUsers": "Developers paying per token (API/Vertex/Bedrock) or hitting subscription limits with Claude Code, Codex, Cursor and similar agents, especially those running several sessions at once.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free CLI + statusline snippet; $4–6/month Pro for multi-session menu-bar app, notifications, keep-alive pings and a weekly 'money lost to cache misses' report. Team plan per seat.",
+      "mvp": [
+        "Statusline/tmux widget with a live countdown per session (5m / 1h / 30m TTL presets per provider)",
+        "Parse local session logs to detect last-request time and cache read vs write tokens",
+        "Desktop notification 'cache expires in 60s' with one-click keep-alive ping",
+        "Per-session and weekly report of tokens re-cached after expiry and the estimated cost",
+        "Config for subagent vs main-agent TTLs"
+      ],
+      "competitors": [
+        {
+          "name": "tend (open-source tmux CLI)",
+          "url": "https://github.com/rishabhBudhouliya/tend",
+          "gap": "Shows what Cursor agents cost and how big each context has grown, but is not a cache-expiry countdown or keep-alive."
+        },
+        {
+          "name": "Hand-rolled statusline timer",
+          "gap": "One commenter says it is 'obvious' once you put the cache timeout in your statusline, which means everyone else is re-building it by hand and getting subagent TTLs wrong."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "url": "https://news.ycombinator.com/item?id=50719128",
+          "quote": "I did indeed run into this problem when I was steering 4 or 5 chats that would ask for feedback that took a few minutes to provide. Pretty soon you're juggling a bunch of 5 min timers",
+          "engagement": "Thread: 337 points · 149 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "url": "https://news.ycombinator.com/item?id=50719477",
+          "quote": "On subscription (so 1h cache) I run into this being even higher, reaching 50%, before I noticed problem.",
+          "engagement": "Thread: 337 points · 149 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "url": "https://news.ycombinator.com/item?id=50718451",
+          "quote": "This is obvious if you just put cache timeout in your statusline.",
+          "engagement": "Thread: 337 points · 149 comments",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "contest-submission-ai-disclosure-kit",
+      "title": "Submission Kit for Game Jams and Awards in the AI-Slop Era",
+      "category": "SaaS",
+      "oneLiner": "A hosted submission form for jams, awards and fests that collects process evidence and AI-use disclosure, and triages entries for organizers.",
+      "problem": "Organizers of small contests are getting swamped by low-effort AI-generated entries and have no reliable way to tell. Atari's homebrew awards and Valve's Steam Next Fest were both cancelled over this, and detectors give false positives.",
+      "targetUsers": "Volunteer organizers of game jams, homebrew awards, hackathons, art contests and indie showcases.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one event under 100 entries; $19–49 per event; $15/month for recurring organizers. Judge-seat add-on.",
+      "mvp": [
+        "Entry form with required AI-use declaration (none / assisted / generated) per asset type",
+        "Process-evidence upload: repo link with commit history, timelapse, project files, devlog",
+        "Organizer dashboard sorting entries by completeness of evidence and declared AI level",
+        "Separate public brackets or categories by declared AI level",
+        "Duplicate and re-submission detection (same build or assets across entries)",
+        "Judge view with notes and score export"
+      ],
+      "competitors": [
+        {
+          "name": "Generic AI-content detectors",
+          "gap": "Commenters say there is no way to be sure, so detection yields false negatives and, worse, false positives against honest entrants."
+        },
+        {
+          "name": "Google Forms honor-system disclosure",
+          "gap": "No evidence collection, no triage, nothing that helps a volunteer sort hundreds of entries."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Valve cancels Steam Next Fest due to AI slop",
+          "url": "https://news.ycombinator.com/item?id=50710007",
+          "quote": "hosting hackathons, contests and anything with software will get ruined because of turbocharged low quality slop.",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Valve cancels Steam Next Fest due to AI slop",
+          "url": "https://news.ycombinator.com/item?id=50711502",
+          "quote": "Discovering new interesting games is borderline impossible these days. Valve should seriously put the slop games in their own category bin, where they can compete with each other without bothering normal people.",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Atari Homebrew Awards Cancelled",
+          "url": "https://news.ycombinator.com/item?id=50674484",
+          "quote": "there is no good way to 100% being able to tell so there would be a lot of false negatives and, worse yet, false positives.",
+          "engagement": "Thread: 244 points · 327 comments",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Atari Homebrew Awards Cancelled",
+          "url": "https://news.ycombinator.com/item?id=50673937",
+          "quote": "> I was not at all interested in giving awards to the output of large language models, only to humans who coded their own games",
+          "engagement": "Thread: 244 points · 327 comments",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "vault-breach-rotation-triage",
+      "title": "Post-Breach Credential Rotation Triage",
+      "category": "Web app",
+      "oneLiner": "Import a password-manager export locally in the browser and get a prioritized, trackable checklist of which logins to rotate first.",
+      "problem": "After the 1Password incident, users were unsure whether their vaults were taken and faced rotating hundreds of credentials with no order of priority. Some simply postponed it until after the holidays.",
+      "targetUsers": "Password-manager users after a vendor breach, plus freelancers and small teams who need to rotate shared logins.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for up to 50 items; $9 one-time for unlimited; $29/year for a team edition with shared progress and audit export.",
+      "mvp": [
+        "Client-side CSV/JSON import (1Password, Bitwarden, KeePass, Chrome); nothing leaves the browser",
+        "Risk ranking by category: email, banking, domains/registrars, cloud, dev tools, social",
+        "Direct 'change password' and 2FA-settings links per site where known",
+        "Progress tracker with 'rotated on' dates and a printable checklist",
+        "Tick-off flow for TOTP seeds, recovery codes and API keys, not just passwords",
+        "Plain-language incident summary template: what was exposed vs what was not"
+      ],
+      "competitors": [
+        {
+          "name": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com",
+          "gap": "Tells you if an address appeared in a breach, but gives no ordered rotation plan from your own vault."
+        },
+        {
+          "name": "Built-in vault health reports (1Password Watchtower, Bitwarden reports)",
+          "gap": "Flag weak or reused passwords, not 'rotate these first because the vendor was breached'."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: 1Password Security Incident",
+          "url": "https://news.ycombinator.com/item?id=50645537",
+          "quote": "I am going to roll the dice that the attacker doesn't have some unknown way to break the crypto ready to go and wait until after the holidays to rotate every single credential.",
+          "engagement": "Thread: 1,724 points · 738 comments",
+          "date": "2026-11-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: 1Password Security Incident",
+          "url": "https://news.ycombinator.com/item?id=50645064",
+          "quote": "I wish they also had a statement saying clearly that \"your encrypted vault was not downloaded\".",
+          "engagement": "Thread: 1,724 points · 738 comments",
+          "date": "2026-11-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: 1Password Security Incident",
+          "url": "https://news.ycombinator.com/item?id=50646059",
+          "quote": "I wished they continued supporting local vaults as well for those of us who wanted to use iCloud/Dropbox/whatever other means to sync.",
+          "engagement": "Thread: 1,724 points · 738 comments",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "id": "llm-cache-ttl-price-sheet",
+      "title": "LLM Prompt-Cache TTL and Price Sheet with Live Prober",
+      "category": "Web app",
+      "oneLiner": "A maintained table of cache lifetimes, write/read prices and gotchas per provider and model, plus a CLI that measures your real TTL.",
+      "problem": "Cache duration is a big lever in LLM cost estimates, yet people say they can't find it in one place, providers don't always publish it, and some behave dynamically. Subscription vs API and main agent vs subagent TTLs are argued about in comment threads.",
+      "targetUsers": "Developers and small teams budgeting LLM API spend or designing agent loops.",
+      "painScore": 6,
+      "effort": "Weekend",
+      "monetization": "Free reference site; $7/month for alerts when a provider changes TTL or price, plus a hosted prober with history; sponsorship from LLM gateways.",
+      "mvp": [
+        "Static table: provider, model, default TTL, extended TTL and price multiplier, read discount",
+        "'Measure my TTL' script that sends spaced identical prompts and reports cache hits via usage fields or time-to-first-token",
+        "Notes column for subscription vs API vs subagent differences, with source links",
+        "Cost calculator: given your pause pattern, is the longer TTL cheaper?",
+        "Changelog and email alert on changes"
+      ],
+      "competitors": [
+        {
+          "name": "Provider docs (e.g. Claude Code prompt-caching page)",
+          "url": "https://code.claude.com/docs/en/prompt-caching",
+          "gap": "Per-vendor only; no cross-provider comparison and no measured values."
+        },
+        {
+          "name": "OpenRouter cache hit-rate stats",
+          "gap": "Per a commenter, shows hit rates for routed traffic but not a TTL reference."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "url": "https://news.ycombinator.com/item?id=50718344",
+          "quote": "Where can I find cache \"duration\" of different providers? I have never seen such information, despite it being a very big deal in cost estimation.",
+          "engagement": "Thread: 337 points · 149 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "url": "https://news.ycombinator.com/item?id=50718398",
+          "quote": "can't recommend any source that collects them all.",
+          "engagement": "Thread: 337 points · 149 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+          "url": "https://news.ycombinator.com/item?id=50718452",
+          "quote": "Not all providers publish it, and aren't always correct when they do.",
+          "engagement": "Thread: 337 points · 149 comments",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "streaming-rotation-planner-regional",
+      "title": "Streaming Rotation Planner with Regional-Language Search",
+      "category": "Mobile app",
+      "oneLiner": "Add your watchlist and get a month-by-month plan of which single streaming service to subscribe to, when to cancel, and which has the title in your language.",
+      "problem": "Shows keep moving between services, so people hunt for where something went. Aggregators don't always cover every country, and families who want content in a specific language often find the dub or subtitles missing on the service they pay for.",
+      "targetUsers": "Households juggling 2–4 OTT subscriptions, with a focus on India (many regional languages) and other non-US markets.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free with ads-free core; ₹99/month premium for renewal reminders, family sharing and savings reports; affiliate links to bundles and annual plans.",
+      "mvp": [
+        "Watchlist import from titles with availability by country and audio/subtitle language",
+        "Planner: minimum set of services to cover the list over the next N months",
+        "Cancel/renew reminders with dates",
+        "Language filter (Tamil, Hindi, Telugu, etc.) on audio and subtitles",
+        "Notification when a watchlist title leaves or joins a service",
+        "Monthly spend tracker"
+      ],
+      "competitors": [
+        {
+          "name": "JustWatch",
+          "url": "https://www.justwatch.com",
+          "gap": "Answers 'where can I watch this' but doesn't plan subscriptions or cancellations around a whole watchlist."
+        },
+        {
+          "name": "Roku app search",
+          "gap": "A commenter calls it 'pretty decent' for finding which services carry a title, but it is tied to Roku."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Best Buy putting 4k UHD discs back on store shelves",
+          "url": "https://news.ycombinator.com/item?id=50708903",
+          "quote": "Adding/dropping certain shows/movies and then having to hunt for what service they went to",
+          "engagement": "Thread: 688 points · 563 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Best Buy putting 4k UHD discs back on store shelves",
+          "url": "https://news.ycombinator.com/item?id=50709403",
+          "quote": "Ugh, it's been years since I bothered hunting for the right service but I remember it being a pain. I think there was an aggregator site but I don't think it supported Australia was no good to me anyway.",
+          "engagement": "Thread: 688 points · 563 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Best Buy putting 4k UHD discs back on store shelves",
+          "url": "https://news.ycombinator.com/item?id=50712161",
+          "quote": "streaming services more often than not only offer shows and films in English, or in like 5 other languages but not Polish(despite a full translation existing and already on that service elsewhere).",
+          "engagement": "Thread: 688 points · 563 comments",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "smart-tv-ads-off-wizard",
+      "title": "Smart TV Ads-Off Wizard",
+      "category": "Web app",
+      "oneLiner": "Pick your TV brand and model and get exact menu steps to cut home-screen ads, plus a ready-made router/DNS block list.",
+      "problem": "People are fed up with buggy, ad-laden TV operating systems. The vendor toggles are buried or removed on some models, and the workarounds (launchers, DNS blocking) are scattered across forum threads.",
+      "targetUsers": "Owners of Samsung, LG, Mi/Redmi and other smart TVs who aren't technical, and the relatives who get asked to fix them.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free guides; $3 downloadable per-model pack with router configs (Pi-hole, AdGuard Home, OpenWrt); affiliate links to streaming sticks; ₹ pricing for India.",
+      "mvp": [
+        "Brand/model/firmware picker with step-by-step settings screenshots for ad and recommendation toggles",
+        "Generated DNS block list per brand (e.g. vendor ad domains) with copy-paste for common routers",
+        "Launcher recommendations for Android/Google TV models, with side-load steps",
+        "'Reduce data collection' checklist (ACR, personalised ads)",
+        "Community-reported 'worked/didn't work' counter per firmware"
+      ],
+      "competitors": [
+        {
+          "name": "Projectivy Launcher / ATV Launcher / FLauncher",
+          "gap": "Only for Android-based TVs; useless on Tizen and webOS sets."
+        },
+        {
+          "name": "BGR and AdGuard how-to articles",
+          "url": "https://www.bgr.com/2226743/how-to-disable-ads-on-lg-tvs/",
+          "gap": "Static, brand-specific text; don't cover other models or generate network-level blocking."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: Why are TV OS's so bad?",
+          "url": "https://news.ycombinator.com/item?id=50716992",
+          "quote": "Just was struggling with my samsung google monstrosity this morning. Truly bad products. The reason? Enshittification, ad serve, and a large non-technical user base",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Why are TV OS's so bad?",
+          "url": "https://news.ycombinator.com/item?id=50716925",
+          "quote": "So why does it seem like TV's never have good OS's? Is it just because TV producers have always specialized in the hardware and have not invested in the software?",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "family-update-digest-no-meta",
+      "title": "Family Update Digest for People Leaving Instagram and Facebook",
+      "category": "Mobile app",
+      "oneLiner": "A private family circle where posts are bundled into a weekly digest that relatives receive by email or WhatsApp, with no account required to view.",
+      "problem": "People leaving Meta apps want to keep friends and family in the loop without writing a blog, and the usual answers are group chats, texts and postcards, which scatter photos and exclude less technical relatives.",
+      "targetUsers": "Parents, expats and diaspora families who share photos and news with relatives who only use WhatsApp or email.",
+      "painScore": 4,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 10 relatives; ₹149/month or $2.99/month for unlimited members, higher photo quality and a printed annual photo book upsell.",
+      "mvp": [
+        "Post photos/short notes from phone in under 10 seconds",
+        "Automatic weekly digest to email/WhatsApp, viewable without login",
+        "Per-circle privacy (close family vs wider friends)",
+        "Reactions and replies that come back as a message to the poster",
+        "Yearly export as PDF/photo book"
+      ],
+      "competitors": [
+        {
+          "name": "WhatsApp/GroupMe/Signal group chats",
+          "gap": "Photos get buried in chat and there is no digest or archive."
+        },
+        {
+          "name": "Shared photo albums",
+          "gap": "Require the relative to open a link and have no 'what happened this week' summary."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: If you're not on Meta services, How do you share photos and updates?",
+          "url": "https://news.ycombinator.com/item?id=50683437",
+          "quote": "Im trying to figure out how to stay in the loop with friends and family that doesnt involve instagram or facebook, at the same time i dont want to write a blog or that, what have others done?",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: If you're not on Meta services, How do you share photos and updates?",
+          "url": "https://news.ycombinator.com/item?id=50684465",
+          "quote": "iMessages (sms, rcs) and Signal group chats and voice notes. Postcards and snail mail letters with printed photos when time permits.",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: If you're not on Meta services, How do you share photos and updates?",
+          "url": "https://news.ycombinator.com/item?id=50684185",
+          "quote": "My family has a long-running GroupMe chat.",
+          "date": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "cable-adapter-inventory-android",
+      "title": "Cable and Adapter Finder for Android",
+      "category": "Mobile app",
+      "oneLiner": "Scan or tag each cable, record connector, length, speed and location, then search 'USB-C to HDMI 2m' and see the drawer it's in.",
+      "problem": "Home and workshop cable piles become unsearchable, and people improvise with zip bags, categories across several drawers, or sorting by weight.",
+      "targetUsers": "Tinkerers, remote workers, small offices and repair shops with boxes of cables, chargers and adapters.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "Free up to 50 items; ₹199 one-time or $4.99 for unlimited, label printing and shared household inventory.",
+      "mvp": [
+        "Add cable by photo plus connector pickers (A/C/Micro/HDMI/DP, etc.)",
+        "Fields for length, data/power rating, location and 'works/flaky'",
+        "Search by 'from' and 'to' connector",
+        "Printable QR labels for bags and drawers",
+        "Lent-out tracking",
+        "Android first, with CSV export"
+      ],
+      "competitors": [
+        {
+          "name": "CableBox (iOS/iPad)",
+          "url": "https://apps.apple.com/us/app/cablebox/id6670453037",
+          "gap": "Apple-only; free tier limited to one box with 10 cables."
+        },
+        {
+          "name": "WireNest",
+          "url": "https://apps.apple.com/lb/app/wirenest/id6772140963",
+          "gap": "iOS listing; broader planning tool rather than a quick cable finder."
+        },
+        {
+          "name": "Digital Drawer",
+          "url": "https://www.producthunt.com/products/digital-drawer",
+          "gap": "General tech inventory, not tuned to connector search."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you sort your cables?",
+          "url": "https://news.ycombinator.com/item?id=50716514",
+          "quote": "Whenever I need a specific type of cable it feels hopeless to find any.",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: How do you sort your cables?",
+          "url": "https://news.ycombinator.com/item?id=50716681",
+          "quote": "Not perfect and takes one too many drawers",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: How do you sort your cables?",
+          "url": "https://news.ycombinator.com/item?id=50716668",
+          "quote": "I just use zip lock storage bags for each (general) category - USB-A, USB-C, HDMI, DisplayPort, headphones, power adapters.",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: How do you sort your cables?",
+          "url": "https://news.ycombinator.com/item?id=50717237",
+          "quote": "For me I must admit I sometims sort them by the kilo",
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}
