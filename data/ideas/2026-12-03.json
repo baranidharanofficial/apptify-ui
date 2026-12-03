@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-03",
+  "summary": "Reddit, X and Bluesky were blocked today, so this report rests on Hacker News threads from the past week. The strongest themes were families worried about AI voice-clone scams, small businesses exposed to LLM vendor suspensions, and hiring managers drowning in AI-written applications. Evidence for each idea is thinner than usual because every source is from one platform.",
+  "ideas": [
+    {
+      "id": "family-safe-word-app",
+      "title": "Family Safe Word: Anti-Deepfake Check-In for Parents",
+      "category": "Mobile app",
+      "oneLiner": "A dead-simple phone app that sets up and rehearses a family challenge question or phrase, so anyone can verify a 'it's me, I need money' call.",
+      "problem": "AI voice clones make 'your grandchild is in trouble' calls convincing. Commenters on a 419-point HN thread agree a shared secret is the right idea, but the proposed TOTP-style setup is too complicated for elderly relatives and fails when the phone is lost, so families improvise questions with no reminders, no rotation and no practice.",
+      "targetUsers": "Adult children (25–50) protecting ageing parents; families with teens; small friend groups. Strong fit for Indian families with parents on WhatsApp, where impersonation scams are common.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one family circle; ₹99–149/month or ~$3/month family plan for unlimited circles, scheduled rehearsals, and caregiver view. Optional one-time gift pack.",
+      "mvp": [
+        "Create a family circle and pick a challenge question or phrase from friendly templates (works offline, no codes to read aloud)",
+        "Printable/shareable 'fridge card' plus a lock-screen widget showing the question and the call-back steps",
+        "Quarterly 'drill' reminder that sends a practice challenge to each member",
+        "Elder mode: big text, one-tap 'someone is asking me for money' screen with a hang-up-and-call-back script",
+        "Phrase rotation after any suspected leak, shared securely via invite link"
+      ],
+      "competitors": [
+        {
+          "name": "Free advice (ESET, Stay Safe Online, Fortune)",
+          "url": "https://www.staysafeonline.org/campaigns/safeword",
+          "gap": "Tells families to pick a safe word, but a search found no dedicated app that helps set up, store, rehearse or rotate it."
+        },
+        {
+          "name": "Password-manager vault notes",
+          "gap": "Experts suggest storing the word there, yet grandparents will not open a vault in the middle of a scary call, and it does nothing to rehearse the habit."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Your family should have a shared two-factor authentication code",
+          "url": "https://news.ycombinator.com/item?id=50690379",
+          "quote": "This seems overly complicated and doesn't solve for any situation where my phone is out of commission (dead battery, dropped in a lake).",
+          "engagement": "Thread: 419 points · 144 comments",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Your family should have a shared two-factor authentication code",
+          "url": "https://news.ycombinator.com/item?id=50691941",
+          "quote": "Seems complicated to set up and susceptible to device loss (or claimed device loss).",
+          "engagement": "Thread: 419 points · 144 comments",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Your family should have a shared two-factor authentication code",
+          "url": "https://news.ycombinator.com/item?id=50698343",
+          "quote": "I don't think elderly people can reliably follow any kind of authentication process.",
+          "engagement": "Thread: 419 points · 144 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Your family should have a shared two-factor authentication code",
+          "url": "https://news.ycombinator.com/item?id=50688748",
+          "quote": "How would a normal person defend themselves? How would you defend younger family members?",
+          "engagement": "Thread: 419 points · 144 comments",
+          "date": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "llm-suspension-fallback-for-support-bots",
+      "title": "Suspension-Proof Fallback for LLM Support Bots",
+      "category": "SaaS",
+      "oneLiner": "A drop-in layer that answers the most common support intents (like 'where is my order?') deterministically and fails over to another model when your LLM vendor suspends or throttles you.",
+      "problem": "Small shops that put one LLM vendor in front of customer support get hit twice: a suspension or verification wall takes the bot down at the worst time, and the vendor's own support is slow to respond. Commenters also point out that most support volume is a few repetitive, deterministic questions that never needed a model in the first place.",
+      "targetUsers": "Small e-commerce and SaaS teams running AI support widgets or order-status bots; agencies maintaining these for clients.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "$19–49/month per store (based on conversations/month), $99/month agency plan. Free tier for 500 conversations.",
+      "mvp": [
+        "Intent router that handles order status, returns policy and opening hours from templates plus your store API, with no model call",
+        "Health check that detects 401/403/suspension/verification errors and rate limits from the primary provider",
+        "Automatic failover to a second provider or a 'leave your email, a human will reply' flow",
+        "Dashboard showing what share of tickets were answered without an LLM, plus a cost estimate",
+        "Shopify/WooCommerce order lookup connectors"
+      ],
+      "competitors": [
+        {
+          "name": "Generic LLM gateways/routers (e.g. LiteLLM, OpenRouter)",
+          "gap": "Route between models, but from their descriptions do not provide a deterministic non-LLM first line or support-specific fallback copy. Not verified in depth."
+        },
+        {
+          "name": "Intercom / Zendesk AI agents",
+          "gap": "Add the vendor dependency rather than remove it, and priced for larger teams."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Anthropic suspended us in the busiest week of the year",
+          "url": "https://news.ycombinator.com/item?id=50720006",
+          "quote": "I would strongly discourage building (or buying) a customer support system that handles such enormously common requests with any kind of messaging as its first line.",
+          "engagement": "Thread: 501 points · 364 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Anthropic suspended us in the busiest week of the year",
+          "url": "https://news.ycombinator.com/item?id=50721167",
+          "quote": "Anthropic is brilliant at making frontier AIs ... and they're like a hundred years behind when it comes to customer service.",
+          "engagement": "Thread: 501 points · 364 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Anthropic suspended us in the busiest week of the year",
+          "url": "https://news.ycombinator.com/item?id=50725459",
+          "quote": "This verification goes to a page where I have to either upgrade to paid account, or link third-party clouds where I am using Claude (I actually don't).",
+          "engagement": "Thread: 501 points · 364 comments",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "small-team-resume-flood-triage",
+      "title": "Resume Flood Triage for Small Hiring Teams",
+      "category": "SaaS",
+      "oneLiner": "A cheap screening inbox that clusters near-identical AI-written applications, flags overemployment and identity red flags, and gives a hiring manager a short list to read.",
+      "problem": "A hiring manager reports 1,200 applicants for one remote junior role, nearly all AI-written resumes that perfectly match the job description, and they had to use AI just to score them. Another commenter says overemployment attempts, with senior people applying to junior roles, are 'insane' and getting worse. Small teams have no HR tooling for this.",
+      "targetUsers": "Startup founders, engineering managers and agency owners hiring remote roles without a recruiter; small HR consultancies.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "$29–79 per open role per month, or $199/month unlimited for agencies. Free for roles under 50 applicants.",
+      "mvp": [
+        "Email/form intake that parses resumes and cover letters from an application inbox or Google Form",
+        "Similarity clustering that groups applications that mirror the job post or each other",
+        "Red-flag checklist: seniority far above the role, duplicate contact details, mismatched location/time zone",
+        "Short-list view ranked by your own must-have criteria, with the reason for every score",
+        "One-click structured screening questions that are hard to answer with a pasted resume"
+      ],
+      "competitors": [
+        {
+          "name": "Breezy HR",
+          "url": "https://breezy.hr/resources/ebooks/fake-job-applicants",
+          "gap": "Markets AI spam catching, but as part of a full ATS subscription; the vendor's own claims were not independently verified."
+        },
+        {
+          "name": "Fingerprint (bot application fraud detection)",
+          "url": "https://fingerprint.com/blog/job-application-fraud-detection/",
+          "gap": "A developer-facing fraud API for bot-driven applications, not a ready-made inbox for a founder with 1,200 resumes."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: B.C. home suspected of hosting North Korean 'laptop farm' raided by RCMP",
+          "url": "https://news.ycombinator.com/item?id=50739688",
+          "quote": "1200 applicants applied. Most of the resumes and cover letters are written with AI and perfectly match the job description.",
+          "engagement": "Thread: 152 points · 156 comments",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: B.C. home suspected of hosting North Korean 'laptop farm' raided by RCMP",
+          "url": "https://news.ycombinator.com/item?id=50739823",
+          "quote": "The number of attempts at overemployment is insane and it's only been getting worse.",
+          "engagement": "Thread: 152 points · 156 comments",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "app-review-queue-companion",
+      "title": "App Review Companion for Solo iOS Developers",
+      "category": "Web app",
+      "oneLiner": "Track every App Store submission, log reviewer messages and wait times, and draft evidence-backed replies so slow or confusing reviews stop eating weeks.",
+      "problem": "Developers say legitimate apps sit in the queue for weeks and go through several rounds of vague issue reports, while scam apps get through. Others struggle even to get a dev account for private TestFlight builds. Solo developers keep this history in their heads and in email.",
+      "targetUsers": "Solo and small-team iOS/Flutter developers, agencies shipping client apps.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 1 app; $5–9/month for unlimited apps, reply templates and review-time analytics.",
+      "mvp": [
+        "Submission timeline with status, wait time and reviewer message pasted or forwarded from email",
+        "Reply drafter that cites the guideline number and attaches your test account and demo steps",
+        "Pre-submission checklist for common rejection reasons (login demo, privacy labels, metadata)",
+        "Personal review-time stats per app and per rejection reason",
+        "Export of the full history for an appeal or escalation"
+      ],
+      "competitors": [
+        {
+          "name": "App Store Connect / Resolution Center",
+          "gap": "Shows messages but no analytics, templates or cross-app history."
+        },
+        {
+          "name": "Fastlane / generic release checklists",
+          "gap": "Automate uploading, not the human back-and-forth with reviewers."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+          "url": "https://news.ycombinator.com/item?id=50715364",
+          "quote": "These apps pass review while valid apps sit in the queue for weeks and are put through 3-4 rounds of back and forth \"issue reports\" written by AIs.",
+          "engagement": "Thread: 429 points · 184 comments",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+          "url": "https://news.ycombinator.com/item?id=50715261",
+          "quote": "Meanwhile I want to open a private dev account and I am having the most difficult time of my life.",
+          "engagement": "Thread: 429 points · 184 comments",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "pqc-plain-language-check",
+      "title": "Am I Quantum-Safe? Plain-Language PQC Checkup",
+      "category": "Web app",
+      "oneLiner": "Enter your domains and servers; get a short, prioritised list of what actually needs attention for post-quantum crypto and what does not.",
+      "problem": "After the NSA advisory, commenters are confused: some ask basic questions about whether post-quantum matters at all, one asks how to configure web servers for it, and others say it changes nothing for most people or will take decades. Existing scanners list algorithms but do not tell a small team what to do first.",
+      "targetUsers": "Small-company sysadmins, homelabbers, agencies hosting client sites, and indie developers running their own VPS.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free single-domain check; $9–19/month for monitoring multiple hosts, change alerts and a client-ready PDF report.",
+      "mvp": [
+        "TLS check per domain: version, key exchange, whether a hybrid PQ key exchange is negotiated",
+        "SSH check for key exchange algorithm support",
+        "Plain-language verdict separating 'harvest now, decrypt later' exposure (key exchange) from signature risk",
+        "Copy-paste config snippets for nginx, Caddy and OpenSSH",
+        "Monthly re-scan with an email when something changes"
+      ],
+      "competitors": [
+        {
+          "name": "DigiCert TLS quantum readiness check",
+          "url": "https://www.digicert.com/pqc-checker",
+          "gap": "Checks TLS 1.3 and PQ key exchange for one site; does not cover your SSH or give a prioritised plan (per its description)."
+        },
+        {
+          "name": "pqcscan (open source)",
+          "url": "https://www.helpnetsecurity.com/2025/07/14/pqcscan-open-source-post-quantum-cryptography-scanner/",
+          "gap": "CLI that lists SSH/TLS algorithms advertised, aimed at people comfortable with JSON output."
+        },
+        {
+          "name": "ImmuniWeb SSL Security Test",
+          "url": "https://www.helpnetsecurity.com/2025/09/19/immuniweb-ssl-security-test/",
+          "gap": "Web test against NIST quantum-resistant standards; one-off rather than monitored."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: NSA advises immediate transition to post-quantum cryptography",
+          "url": "https://news.ycombinator.com/item?id=50733387",
+          "quote": "How to configure our web servers to do PQC Post-quantum Cryptography?",
+          "engagement": "Thread: 1664 points · 878 comments",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: NSA advises immediate transition to post-quantum cryptography",
+          "url": "https://news.ycombinator.com/item?id=50734365",
+          "quote": "I'm ignorant here. Is there an advantage to post-quantum cryptography assuming quantum computers remain impractical?",
+          "engagement": "Thread: 1664 points · 878 comments",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: NSA advises immediate transition to post-quantum cryptography",
+          "url": "https://news.ycombinator.com/item?id=50731795",
+          "quote": "Rebuilding everything for PQC will take decades.",
+          "engagement": "Thread: 1664 points · 878 comments",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "nis2-registration-tracker",
+      "title": "NIS2 Registration Tracker for Small EU Providers",
+      "category": "SaaS",
+      "oneLiner": "A checklist-and-reminder tool that tracks which EU countries a small online service must register in, with portal links, deadlines and incident-report contacts.",
+      "problem": "A founder wrote that offering a €1 email inbox would mean registering in about 25 national portals under 25 versions of the same directive. Commenters say lawyers cannot give firm answers on new legislation and that the paperwork load is heavy. Trackers exist for the law itself, but a small provider still has to manage its own registrations.",
+      "targetUsers": "Small EU hosting, email, SaaS and newsletter providers, and the freelancers who advise them.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "€19–39/month per company; €99/month for consultants managing several clients. Not legal advice; sells organisation and reminders.",
+      "mvp": [
+        "Country list with registration portal links, status and your own notes per country",
+        "Deadline and renewal reminders, plus a log of IP-range and contact changes that need updating",
+        "Incident-report contact sheet per country",
+        "Scope questionnaire that exports a summary to share with a lawyer",
+        "Template register of what was filed, when, and by whom"
+      ],
+      "competitors": [
+        {
+          "name": "ECSO NIS2 Transposition Tracker",
+          "url": "https://ecs-org.eu/media_tag/nis2-directive/",
+          "gap": "Tracks country-level law, registration processes and deadlines, but is a reference page rather than a company's own to-do list."
+        },
+        {
+          "name": "nisd2.eu registration portals list",
+          "url": "https://nisd2.eu/en/nis2-registration-portals",
+          "gap": "Lists portals; does not track what you have filed or changed."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Why I can't sell you a €1 email inbox",
+          "url": "https://news.ycombinator.com/item?id=50691477",
+          "quote": "There is too much over regulation about anything, including these new cyber security rules that doesn't address the issue and make only company produce (or well, use AI agent tokens to produce) useless paperwork that nobody will never really read just to be compliant.",
+          "engagement": "Thread: 997 points · 491 comments",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Why I can't sell you a €1 email inbox",
+          "url": "https://news.ycombinator.com/item?id=50698909",
+          "quote": "The reason you can't find a good answer is because - there isn't one.",
+          "engagement": "Thread: 997 points · 491 comments",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Why I can't sell you a €1 email inbox",
+          "url": "https://news.ycombinator.com/item?id=50695164",
+          "quote": "There's not a ton a lawyer can really advise you on when it comes to relatively new legislation of this variety.",
+          "engagement": "Thread: 997 points · 491 comments",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "id": "ai-built-site-finish-board",
+      "title": "Finish-My-AI-Site: Micro-Gig Board for Freelancers",
+      "category": "Web app",
+      "oneLiner": "A board where small businesses post narrow 'finish what my AI built' jobs and freelancers with AI tools take them on fixed prices.",
+      "problem": "Freelance web developers report general work drying up, with one saying that few projects are posted on their freelance platform since October. Others note low-budget customers now build with an LLM and the only thing that stops them is a freelancer with an LLM. A narrow, fixed-price niche could replace open-ended bidding. Evidence of willingness to pay is weak.",
+      "targetUsers": "Freelance web developers and small-business owners with half-working AI-generated sites.",
+      "painScore": 4,
+      "effort": "1 month+",
+      "monetization": "10% fee on fixed-price jobs, or $15/month for freelancers to see leads. Needs liquidity on both sides.",
+      "mvp": [
+        "Job form that captures the site URL, repo, and what is broken, with a quick automated audit",
+        "Fixed-price packages (forms, payments, SEO basics, deploy fixes)",
+        "Freelancer profile with sample before/after fixes",
+        "Escrow-style milestone payment",
+        "Lead alerts by stack"
+      ],
+      "competitors": [
+        {
+          "name": "Upwork / Fiverr",
+          "gap": "Open-ended bidding with many applicants; commenters say project volume has fallen."
+        },
+        {
+          "name": "Local agencies",
+          "gap": "Priced above what low-budget clients want to pay for small fixes."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: The end of freelance web development",
+          "url": "https://news.ycombinator.com/item?id=50735755",
+          "quote": "Freelance web development largely died around 10 years ago, then what of it was left was obliterated by AI around 6-12 months ago.",
+          "engagement": "Thread: 376 points · 330 comments",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: The end of freelance web development",
+          "url": "https://news.ycombinator.com/item?id=50736482",
+          "quote": "There are so few projects posted, that I am not sure if I will be able to get new clients and it may only be a matter of time before the current ones catch up.",
+          "engagement": "Thread: 376 points · 330 comments",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: The end of freelance web development",
+          "url": "https://news.ycombinator.com/item?id=50737673",
+          "quote": "The horrible truth, though, is that the only thing that stops a low-budget customer with an LLM is a freelance developer with an LLM.",
+          "engagement": "Thread: 376 points · 330 comments",
+          "date": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}
