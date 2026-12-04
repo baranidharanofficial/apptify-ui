@@ -1,0 +1,514 @@
+{
+  "date": "2026-12-04",
+  "summary": "Reddit and Bluesky were unreachable today, so this report draws on Hacker News threads from the last week. Strongest themes: people leaving Adobe Acrobat after perpetual licences were deactivated, Facebook and Meetup losing their grip on local events, WordPress freelancers facing a wave of PHP end-of-life, and growing distrust of handing bank data to AI vendors.",
+  "ideas": [
+    {
+      "id": "flat-pdf-markup-and-sign-in-browser",
+      "title": "Local-only PDF markup and sign tool for ex-Acrobat users",
+      "category": "Web app",
+      "oneLiner": "A fast, private, one-time-price PDF editor for the 90% jobs: mark up flat PDFs, fill, sign, merge, reorder. It runs entirely in the browser.",
+      "problem": "Adobe deactivated Acrobat Pro 2020 perpetual licences and told customers the licences are no longer supported. People who paid for software saw it stop working. Many professionals only need to mark up and sign flat PDFs, yet Acrobat is priced and designed for much more. Free OSS tools are seen as unpolished or incomplete, and AI-built clones are described as not fully done.",
+      "targetUsers": "Freelancers, small-office admins, lawyers, accountants, teachers and students who handle contracts, forms and scanned documents.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free for basic markup, with a one-time Rs 1,499 / $19 licence for sign, redact, OCR and batch tools. No subscription, which is the main selling point. Optional team licence.",
+      "mvp": [
+        "Open a PDF locally in the browser (pdf.js plus pdf-lib), with no upload",
+        "Highlight, draw, text box, stamp and shape markup on flat or scanned PDFs",
+        "Draw, type or upload a signature and place it with date fields",
+        "Merge, split, reorder and rotate pages",
+        "Fill AcroForm fields and flatten on export",
+        "Installable PWA that works offline"
+      ],
+      "competitors": [
+        {
+          "name": "Adobe Acrobat",
+          "url": "https://www.adobe.com/acrobat.html",
+          "gap": "Overpriced and subscription-based, and just broke some customers' perpetual licences. Commenters call it one of the worst apps they have used."
+        },
+        {
+          "name": "Stirling-PDF",
+          "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+          "gap": "Powerful and self-hostable, but it is a tool collection rather than a polished markup-and-sign workflow. It needs a server for non-technical users."
+        },
+        {
+          "name": "PDF Expert",
+          "url": "https://pdfexpert.com",
+          "gap": "Mentioned as better than Acrobat, but Apple-only and subscription-priced."
+        },
+        {
+          "name": "PDF-XChange",
+          "url": "https://www.tracker-software.com",
+          "gap": "Recommended as a cheaper replacement, but Windows-only with a dated interface."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "url": "https://news.ycombinator.com/item?id=50747416",
+          "quote": "These perpetual licenses are no longer supported",
+          "engagement": "299 points · 215 comments on the thread",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported (comment)",
+          "url": "https://news.ycombinator.com/item?id=50750955",
+          "quote": "It is incredibly overpriced, users almost uniformly hate it only slightly less than its existing competition, and it often seems to be getting worse over time.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported (comment)",
+          "url": "https://news.ycombinator.com/item?id=50753591",
+          "quote": "in my industry, it's used more than anything to create, edit, and mark up flat PDFs.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported (comment)",
+          "url": "https://news.ycombinator.com/item?id=50749430",
+          "quote": "I needed to make a PDF. I tried out Adobe's software. It was like being held hostage and the software was awful.",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "wordpress-php-eol-client-site-readiness",
+      "title": "PHP end-of-life and plugin readiness board for WordPress freelancers",
+      "category": "SaaS",
+      "oneLiner": "Connect your client WordPress sites and see which will break or become unpatchable when the host drops old PHP. Get a ready-to-send quote and upgrade checklist per site.",
+      "problem": "More than half of WordPress sites reportedly run a PHP version that is end-of-life by January. Hosts lag, plugins such as WooCommerce and Contact Form 7 are raising their minimum PHP, and WordPress will not update a plugin on too-old PHP, so sites silently stop getting plugin security fixes. Freelancers who built the sites have no retainer and no billable time to chase this, and clients will not pay for it unless it is made concrete.",
+      "targetUsers": "Freelance WordPress developers, tiny agencies and small-business owners with a legacy WordPress site, including Indian agencies that serve many small clients.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 3 sites. $9/month for up to 25 sites and $29/month for 100, with a white-label client report as the upsell.",
+      "mvp": [
+        "Lightweight WP plugin or read-only token that reports PHP version, plugin and theme versions, and each plugin's minimum PHP",
+        "Per-site risk score with a date for when the plugin stops receiving updates because of PHP",
+        "Compare against the host's available PHP versions and the PHP EOL calendar",
+        "One-click client email or PDF that explains the risk and quotes an upgrade fee",
+        "Weekly digest of sites that newly became at-risk"
+      ],
+      "competitors": [
+        {
+          "name": "WP Umbrella",
+          "url": "https://wp-umbrella.com",
+          "gap": "Shows whether each site runs the recommended PHP version, but does not map plugin PHP minimums to a will-stop-updating date or produce client-facing quotes."
+        },
+        {
+          "name": "MainWP",
+          "url": "https://mainwp.com",
+          "gap": "Can display PHP version per site. It is a general management dashboard, not an EOL risk-and-quote workflow."
+        },
+        {
+          "name": "PHP Compatibility Checker (WP Engine)",
+          "url": "https://wordpress.org/plugins/php-compatibility-checker/",
+          "gap": "Free scanner, but its listing says it is no longer actively maintained and it only tests one site at a time."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
+          "url": "https://news.ycombinator.com/item?id=50685138",
+          "quote": "A guy who commissioned a WP website and didn't secure a retainer, is likely to pay between 20 to 100 USD to have somebody update it.",
+          "engagement": "285 points on the thread",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Elephant in the Server Room (comment)",
+          "url": "https://news.ycombinator.com/item?id=50685689",
+          "quote": "as a freelancer I simply don't get the billable time to fix what \"ain't broke\"",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Elephant in the Server Room (comment)",
+          "url": "https://news.ycombinator.com/item?id=50689108",
+          "quote": "WordPress won't update a plugin if the PHP is too old, so those sites just stay on the old plugin version.",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Elephant in the Server Room (comment)",
+          "url": "https://news.ycombinator.com/item?id=50692139",
+          "quote": "The security implications of PHP + Wordpress + Plugins is just a nightmare to keep up to date.",
+          "date": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "community-event-page-for-small-organizers",
+      "title": "Event pages and reminders for small community organizers, off Facebook and Meetup",
+      "category": "SaaS",
+      "oneLiner": "A cheap, WhatsApp-friendly event page, RSVP and reminder tool for people who run recurring local events and are squeezed by Meetup fees and Facebook's pay-to-reach algorithm.",
+      "problem": "Organizers say Facebook events now get no reach unless you pay, and Meetup is raising fees on the people who keep communities running. Facebook's own events page is described as dead or abysmal for real-world use. Organizers are left with no owned audience and no good way to reach their regulars.",
+      "targetUsers": "Run-club leads, hobby meetup hosts, workshop organizers, local community and college-club organizers, and small event businesses.",
+      "painScore": 7,
+      "effort": "1 month+",
+      "monetization": "Free for under 50 members. $8/month for unlimited members, reminders by email and WhatsApp link, and recurring events. Ticketing at 2% plus gateway fees.",
+      "mvp": [
+        "Shareable event page with RSVP, waitlist and capacity",
+        "Recurring-event templates (every second Saturday, and so on)",
+        "Member list the organizer owns, with CSV export and no lock-in",
+        "Reminder messages through email and a one-tap WhatsApp share link",
+        "Public group page that is indexable by Google"
+      ],
+      "competitors": [
+        {
+          "name": "Meetup",
+          "url": "https://www.meetup.com",
+          "gap": "Organizers complain about rising fees under new ownership. Many communities moved to chat apps."
+        },
+        {
+          "name": "Luma",
+          "url": "https://lu.ma",
+          "gap": "Growing as a Meetup alternative, but commenters note the network effect is still missing and it is strongest in tech circles."
+        },
+        {
+          "name": "Gatherist",
+          "gap": "Called a decent Meetup competitor, but with no network effect."
+        },
+        {
+          "name": "Partiful",
+          "url": "https://partiful.com",
+          "gap": "Great for private parties, not designed for recurring public community events."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50735080",
+          "quote": "Now, the same events get nothing unless they pay.",
+          "engagement": "183 points · 231 comments on the thread",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50742865",
+          "quote": "My biggest gripe with them is that they charge the people who keep the community going and since they got bought out by Bending Spoons they're upping the fees and squeezing people even more.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50735387",
+          "quote": "Facebook feels entirely dead for real world use outside of Facebook Marketplace.",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "local-first-money-questions-no-bank-handover",
+      "title": "Ask-your-money assistant that never gets your bank login",
+      "category": "Mobile app",
+      "oneLiner": "On-device finance Q&A over your own SMS, CSV and statement data, including cash and reimbursements, without giving any AI vendor your bank credentials.",
+      "problem": "AI assistants are now offering to connect to your bank through aggregators, and many people do not want to hand that data to an AI company. Others worry about account bans over what a transaction reveals. Even people who do connect still have to clean and categorize cryptic merchant names, and bank tools miss cash payments and reimbursement claims.",
+      "targetUsers": "Privacy-conscious salaried users and families in India and elsewhere who want answers like what am I forgetting to cancel, without sharing bank access.",
+      "painScore": 7,
+      "effort": "1 month+",
+      "monetization": "Free tracker. Rs 99/month or Rs 799/year for the on-device AI assistant, subscription detection, and household and reimbursement tracking. Bring-your-own-key option for cloud models.",
+      "mvp": [
+        "Import from bank SMS (Android), CSV and PDF statements, all parsed on device",
+        "Merchant cleanup that learns once and applies everywhere",
+        "Manual entry for cash, UPI and reimbursable expenses",
+        "Chat over your own ledger using an on-device or bring-your-own-key model",
+        "Subscription and forgotten-recurring-charge detector"
+      ],
+      "competitors": [
+        {
+          "name": "Actual Budget",
+          "url": "https://actualbudget.org",
+          "gap": "Local-first and privacy-friendly, but manual envelope budgeting with bank sync that needs setup. It has no natural-language assistant."
+        },
+        {
+          "name": "Monarch / YNAB",
+          "url": "https://www.ynab.com",
+          "gap": "Cloud services that rely on bank aggregators, and the categorization toil remains."
+        },
+        {
+          "name": "Koshly, Cashiro and PennyWise AI",
+          "url": "https://github.com/sarim2000/pennywiseai-tracker",
+          "gap": "On-device SMS parsers exist, so tracking alone is crowded. Gaps are cash and reimbursement handling, household views, and trustworthy private Q&A."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Personal Finance in Claude (comment)",
+          "url": "https://news.ycombinator.com/item?id=50754595",
+          "quote": "how safe is it to trust a company with access to all my bank accounts",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Personal Finance in Claude (comment)",
+          "url": "https://news.ycombinator.com/item?id=50754611",
+          "quote": "So how long before Anthropic bans my account because they saw a bank charge hit my account for Gemini or OpenAI?",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Personal Finance in Claude (comment)",
+          "url": "https://news.ycombinator.com/item?id=50754803",
+          "quote": "Sometimes transactions come across as \"ABC Corp\" and you need to google who the hell ABC corp is to figure out what the transaction even is. I don't want to do that work.",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Personal Finance in Claude (comment)",
+          "url": "https://news.ycombinator.com/item?id=50755263",
+          "quote": "pay cash for babysitting, gardening, and a grad student to coach math, which don't show up in your bank's tools",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Personal Finance in Claude (comment)",
+          "url": "https://news.ycombinator.com/item?id=50755015",
+          "quote": "I can't wait to have a trustworthy and private local LLM that I can simply offload this task to.",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "vendor-sunset-watch-for-your-stack",
+      "title": "Vendor sunset watch: get warned before an API, feature or licence you depend on dies",
+      "category": "Developer tool",
+      "oneLiner": "Paste your stack or connect your repo. It watches vendor changelogs and announcements and alerts you with dates when an API, feature or licence you use is being shut down.",
+      "problem": "In one week developers saw the NYT API shut down, Gmail Send-as end in January 2027, and Acrobat perpetual licences stop activating. Small developers and tiny teams find out late, from a news thread, and have no migration time. Official deprecation notices are scattered across emails, blog posts and docs pages.",
+      "targetUsers": "Indie developers, small agencies and small SaaS teams that rely on third-party APIs and Google or Adobe features.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 10 tracked vendors. $7/month for unlimited tracking, Slack and email alerts, and repo scanning for the endpoints you actually call.",
+      "mvp": [
+        "Curated feed of shutdowns and deprecations for popular APIs and SaaS features, with end dates",
+        "Pick the vendors you use and get email or Slack alerts",
+        "Repo or package-lock scan that maps vendors and endpoints to your code",
+        "Countdown dashboard sorted by days left",
+        "Suggested alternatives for each sunset"
+      ],
+      "competitors": [
+        {
+          "name": "endoflife.date",
+          "url": "https://endoflife.date",
+          "gap": "Excellent for software versions, but not for API endpoints, SaaS features and licence changes, and not personalised to your stack."
+        },
+        {
+          "name": "Vendor changelogs and RSS",
+          "gap": "Scattered, noisy, and inconsistent. A web search found no general-purpose multi-vendor deprecation tracker."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "The New York Times is shutting down their API (comment)",
+          "url": "https://news.ycombinator.com/item?id=50740970",
+          "quote": "Small devs lose the most here and the big players will just sign a licence deal. It was one of the few news APIs you could use for free.",
+          "engagement": "84 points on the thread",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "The New York Times is shutting down their API (comment)",
+          "url": "https://news.ycombinator.com/item?id=50739134",
+          "quote": "Great. One more API going away.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Gmail \"Send as\" ends January 2027 (comment)",
+          "url": "https://news.ycombinator.com/item?id=50683415",
+          "quote": "really surprised at how many people relied on these Google features",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "url": "https://news.ycombinator.com/item?id=50747416",
+          "quote": "We have a few Acrobat Pro 2020 licences, and service is currently disrupted.",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "paid-subscriber-no-upsell-extension",
+      "title": "Paid-subscriber peace: hide upsells, app banners and ad junk on sites you already pay for",
+      "category": "Browser extension",
+      "oneLiner": "A tiny extension with per-site rules that removes upgrade modals, download-our-app nags and layout-jumping ad slots on news and media sites where you are already a paying subscriber.",
+      "problem": "Paying subscribers say they still get upsell modals that lock the page and ads with no ad-free option. More broadly, readers hate popups, content that jumps as ads load, and links that open new tabs. Generic ad blockers handle ads, not the always-changing upsell and app-promo overlays.",
+      "targetUsers": "Paying readers of news and magazine sites, and heavy web readers who use Chrome, Firefox or Safari.",
+      "painScore": 6,
+      "effort": "Weekend",
+      "monetization": "Free with 20 curated sites. $3/month or $24/year for community rules sync, custom selectors and a scroll-lock fixer. Possible B2B deal with publishers who want a clean experience for subscribers.",
+      "mvp": [
+        "Rule format of site, CSS selectors and scroll-unlock for overlays",
+        "Starter rule pack for 20 big news and media sites",
+        "One-click Hide this element picker that saves a rule locally",
+        "Optional only-when-logged-in mode so it does not touch free readers' paywall flows",
+        "Shareable rule packs via a public GitHub repo"
+      ],
+      "competitors": [
+        {
+          "name": "uBlock Origin cosmetic filters",
+          "url": "https://ublockorigin.com",
+          "gap": "Powerful, but users must write and maintain selectors themselves, and filter lists lag behind constantly changing overlays."
+        },
+        {
+          "name": "Fanboy's Annoyance List",
+          "gap": "Broad list covering many annoyances, not tuned per site for paid-subscriber experiences."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "The New York Times is shutting down their API (comment)",
+          "url": "https://news.ycombinator.com/item?id=50739321",
+          "quote": "I'm a paid subscriber and I'm still constantly barraged with upsell requests that I can't turn off and that lock the page until they're clicked away.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "The New York Times is shutting down their API (comment)",
+          "url": "https://news.ycombinator.com/item?id=50740286",
+          "quote": "I emailed them about getting ads even though I was a paid subscriber",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What would make ads on a web site more tolerable? (comment)",
+          "url": "https://news.ycombinator.com/item?id=50713640",
+          "quote": "No pop-ups. No content jumping while I scroll. And one thing I hate: a new tab opening when I click somewhere else on the page.",
+          "date": "2026-12-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What would make ads on a web site more tolerable? (comment)",
+          "url": "https://news.ycombinator.com/item?id=50711919",
+          "quote": "ads make websites terrible slow. You open a page and ads load the last, content jumps to make space for ads. Popups. Autoplay.",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "tonight-nearby-events-digest-with-registration-flag",
+      "title": "Tonight-near-me events digest that flags which events need registration",
+      "category": "Mobile app",
+      "oneLiner": "A simple mobile app that aggregates local events from several sources, filters by your neighbourhood and tonight, and tells you which ones need advance sign-up.",
+      "problem": "People want a daily list of events they would enjoy. Some now ask ChatGPT to scan the web, but it does not tell them which events need registration or approval. Facebook Events is described as terrible at filtering by tonight or city, and even Meta's upcoming IRL app is already criticised for lacking a within-city filter.",
+      "targetUsers": "City dwellers looking for weeknight and weekend plans, newcomers and remote workers who want to meet people.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free with a daily digest. Rs 79/month for personalised alerts and friends sharing. Promoted listings for venues later.",
+      "mvp": [
+        "Ingest public events from Luma, Meetup pages, Eventbrite and venue calendars for one pilot city",
+        "Tonight and this weekend views with a travel-time filter",
+        "Flag per event: walk in, register, or approval needed",
+        "Daily push or email digest tuned by tags you follow",
+        "Add to calendar and share to WhatsApp"
+      ],
+      "competitors": [
+        {
+          "name": "Facebook Events",
+          "url": "https://www.facebook.com/events",
+          "gap": "Users say it is hard to filter to tonight in your city and that search is poor."
+        },
+        {
+          "name": "Luma",
+          "url": "https://lu.ma",
+          "gap": "Good discovery in tech and startup circles, but narrower for general weeknight activities."
+        },
+        {
+          "name": "Meetup",
+          "url": "https://www.meetup.com",
+          "gap": "Seen as safe but boring for some audiences, and carries a fee-driven organizer exodus."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50734706",
+          "quote": "I asked chatgpt to scan the internet daily for events I might like, optimized it a few days and now get really good suggestions every day.",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50740584",
+          "quote": "ChatGPT finds the events, but I don't always know which events I actually need to register and get approval for and which ones I can just decide day of to show up",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50737716",
+          "quote": "it's been absolutely NOT easy to filter the events that are literally happening in tonight in this city",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Meta Announces IRL App (comment)",
+          "url": "https://news.ycombinator.com/item?id=50740059",
+          "quote": "No way to filter by city (within the Bay)?",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-first-group-memory-keeper",
+      "title": "Group memory keeper that lives in WhatsApp for clubs and discussion groups",
+      "category": "AI tool",
+      "oneLiner": "Forward or connect a group chat and meeting notes. It builds a searchable archive of decisions, ideas and the monthly calendar, so members never need to move to a new platform.",
+      "problem": "Small discussion groups, clubs and societies cannot get members to leave WhatsApp, Facebook or email for a wiki or forum, so good ideas and decisions are forgotten after meetings. Old forums have been replaced by Facebook groups that people do not trust or use. A tool that makes the archive without asking people to switch platforms is missing.",
+      "targetUsers": "Hobby clubs, resident welfare associations, alumni groups, local societies and volunteer groups, especially chat-first communities in India.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one group. Rs 199/month per group for AI summaries, decision log and calendar sync. Annual plans for associations.",
+      "mvp": [
+        "Import an exported WhatsApp chat or forward messages to a bot or email address",
+        "Weekly digest that lists decisions, open questions and upcoming dates",
+        "Searchable archive page with a private link per group",
+        "Meeting-notes upload that is merged into the same timeline",
+        "Auto-generated monthly calendar post"
+      ],
+      "competitors": [
+        {
+          "name": "Notion, Trello and hosted wikis",
+          "gap": "Members will not move off WhatsApp or Facebook, so these tools stay empty."
+        },
+        {
+          "name": "Facebook Groups",
+          "gap": "Reported as never taking off for former forum communities, with low trust."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Did social media kill personal spaces on the internet? (comment)",
+          "url": "https://news.ycombinator.com/item?id=50724216",
+          "quote": "We can't keep discussions alive, and great ideas and comments are just forgotten after (real) meetings or the rare zoom.",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Did social media kill personal spaces on the internet? (comment)",
+          "url": "https://news.ycombinator.com/item?id=50732256",
+          "quote": "A forum I was on was being shutdown and we tried making a Facebook group to keep everyone together. It never took off.",
+          "date": "2026-12-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Did social media kill personal spaces on the internet? (comment)",
+          "url": "https://news.ycombinator.com/item?id=50722693",
+          "quote": "I was on so many forums back in the day. Almost all have shut down or become Facebook groups or similar.",
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}
