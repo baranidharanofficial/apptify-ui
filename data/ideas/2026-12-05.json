@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-05",
+  "summary": "A thin day: only Hacker News was reachable (Reddit, X, Bluesky and others returned 403), so every source is an HN thread. Strongest themes: providers pulling back things people paid for (Audible downloads, Acrobat perpetual licences), cloud and AI billing alerts that arrive hours too late, YouTube Premium counting sleeping tabs as active streams, and job seekers hearing nothing back from 500-applicant pools.",
+  "ideas": [
+    {
+      "id": "hard-spend-cap-gateway",
+      "title": "Hard Spend Cap Gateway for Cloud and LLM Calls",
+      "category": "Developer tool",
+      "oneLiner": "A tiny proxy that counts every API call's cost in real time and cuts traffic when your daily budget is hit, instead of emailing you hours later.",
+      "problem": "Provider budget alerts run off lagging billing pipelines, so a runaway loop can burn tens of thousands of dollars before anyone is told. Developers say hyperscalers offer no real-time hard cap and every team ends up hand-building its own counter.",
+      "targetUsers": "Solo developers and small teams calling LLM or cloud APIs from background jobs, cron tasks or agents.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free self-hosted core; $9–19/month hosted gateway with Slack/WhatsApp alerts and multi-project budgets; $49/month team tier.",
+      "mvp": [
+        "Drop-in HTTP proxy (OpenAI, Anthropic, Gemini-compatible) that logs tokens and cost per call",
+        "Daily and monthly hard cap that returns 429 once reached",
+        "Per-key and per-project budgets",
+        "Runaway-loop detector (spend rate spike) that trips the breaker early",
+        "Push or email alert at 50/80/100% of budget"
+      ],
+      "competitors": [
+        {
+          "name": "LiteLLM budgets",
+          "url": "https://docs.litellm.ai/docs/proxy/users",
+          "gap": "Powerful but heavy to self-host and configure; aimed at platform teams rather than a solo dev who wants one cap in five minutes."
+        },
+        {
+          "name": "Helicone",
+          "url": "https://www.helicone.ai",
+          "gap": "Focused on observability and analytics; budget enforcement is not its core and it covers LLM calls only, not general cloud spend."
+        },
+        {
+          "name": "Provider budget alerts (GCP/AWS)",
+          "gap": "Alerts rely on delayed billing data and don't stop requests, which is exactly what the $76K thread complains about."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+          "url": "https://news.ycombinator.com/item?id=50763793",
+          "quote": "An alert that arrives 10 hours late is basically an obituary. We have a small budget on our build project that turns billing off when it's hit. But cost data is delayed too, so I don't fully trust it. Does anyone know a real hard cap?",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+          "url": "https://news.ycombinator.com/item?id=50761300",
+          "quote": "None of the hyperscalers offer realtime billing alerts or caps. They design it so that it is your responsibility to build realtime logging if that's what you need (and of course you need it).",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+          "url": "https://news.ycombinator.com/item?id=50761505",
+          "quote": "Provider alerts are fine as a second signal, but they come out of billing pipelines that can lag for hours, which is exactly when a runaway loop does its damage.",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "audiobook-library-keeper",
+      "title": "Audiobook Library Keeper for DRM-Free Purchases",
+      "category": "Mobile app",
+      "oneLiner": "One phone app that holds your audiobooks bought from DRM-free stores and local files, with sync across devices and no dependence on a single vendor's app.",
+      "problem": "Audible removed the download option for some purchased audiobooks, and people feel their library is rented, not owned. Others complain that Apple Books won't sync audiobook files. Existing self-host options need a server and technical setup.",
+      "targetUsers": "Heavy audiobook listeners who want to own files, plus people leaving Audible for Libro.fm, Downpour or Google Play.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for local library; one-time $9.99 unlock for cross-device sync and chapter/position backup, or $2/month for cloud sync.",
+      "mvp": [
+        "Import M4B/MP3 files from phone storage, Files, or cloud folders",
+        "Resume position, chapters, sleep timer and speed control",
+        "Sync listening position and bookmarks across phone and tablet",
+        "Store-import helpers for DRM-free sellers (Libro.fm, Downpour)",
+        "Library backup/export to a folder you control"
+      ],
+      "competitors": [
+        {
+          "name": "Audiobookshelf",
+          "url": "https://www.audiobookshelf.org",
+          "gap": "Excellent but needs a self-hosted server; non-technical listeners won't set it up."
+        },
+        {
+          "name": "Libation",
+          "url": "https://github.com/rmcrackan/Libation",
+          "gap": "Desktop tool that strips Audible DRM; legally murky, requires signing into Amazon, and does nothing to give a good phone listening experience."
+        },
+        {
+          "name": "Libro.fm / Downpour",
+          "url": "https://libro.fm",
+          "gap": "DRM-free stores, but their apps are store-tied and don't unify purchases from other places."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Audible removes download option for purchased audiobooks",
+          "url": "https://news.ycombinator.com/item?id=50684501",
+          "quote": "Went ahead and cancelled Audible today. If I'm paying for the audiobook, I expect to be able to download the media permanently. Any other service contract is ridiculous.",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Audible removes download option for purchased audiobooks",
+          "url": "https://news.ycombinator.com/item?id=50678372",
+          "quote": "I noticed this the other day, I had 1x credit so purchased an audiobook and then found the download button missing.",
+          "date": "2026-11-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Audible removes download option for purchased audiobooks",
+          "url": "https://news.ycombinator.com/item?id=50685262",
+          "quote": "I think they a/b tested this change on me a month ago. Then I went back to one of the mentioned third party tools only to discover that one of the books it had downloaded in the past couldn't be accessed at all anymore.",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What Are You Working On (December 2026)",
+          "url": "https://news.ycombinator.com/item?id=50767863",
+          "quote": "https://getbeamy.app/ because Apple wouldn’t sync my audiobook files for me in the Books app.",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "idle-streaming-tab-closer",
+      "title": "Idle Tab Closer for YouTube Premium Device Limits",
+      "category": "Browser extension",
+      "oneLiner": "A Chrome extension that closes or freezes YouTube tabs when the laptop sleeps or the tab idles, so they stop counting as active streaming devices.",
+      "problem": "YouTube Premium users report playback paused with 'too many devices streaming' because a forgotten YouTube tab on a sleeping laptop counts as an active device. Support's answer is to close all tabs manually.",
+      "targetUsers": "YouTube Premium and YouTube Music subscribers who use several devices and leave tabs open.",
+      "painScore": 6,
+      "effort": "Weekend",
+      "monetization": "Free with a one-time $3 tip/pro unlock for Firefox, Edge and per-site rules, or $12 lifetime for other streaming sites.",
+      "mvp": [
+        "Detect YouTube tabs that are paused or idle for N minutes and close or discard them",
+        "Close tabs on system sleep or lid-close",
+        "One-click 'release all streaming tabs' button",
+        "Allowlist for tabs you want kept",
+        "Extend to Spotify Web, Netflix and Prime Video"
+      ],
+      "competitors": [
+        {
+          "name": "Auto Tab Discard",
+          "gap": "General-purpose tab suspender; doesn't know about streaming-device limits or force-release YouTube sessions."
+        },
+        {
+          "name": "OneTab",
+          "url": "https://www.one-tab.com",
+          "gap": "Manual tab collapser; it doesn't act on sleep or idle state automatically."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: YouTube browser tab counts as active stream?",
+          "url": "https://news.ycombinator.com/item?id=50767728",
+          "quote": "Recently, YouTube has been stopping playback due to \"too many devices streaming\".",
+          "date": "2026-12-04",
+          "engagement": "5 points · 1 comment"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: YouTube browser tab counts as active stream?",
+          "url": "https://news.ycombinator.com/item?id=50767796",
+          "quote": "If, FSM forbid, I leave even one Youtube tab open in Chrome on my work Mac[1], and close the lid on the Mac - which should put it to sleep - and then open Youtube on another device, I inevitably start getting the \"Playback Paused\" bullshit.",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "job-seeker-ghosting-tracker",
+      "title": "Job Application Follow-Up and Ghosting Tracker",
+      "category": "Mobile app",
+      "oneLiner": "A phone app that tracks every application, nudges you to follow up on a schedule, and tells you when a company is statistically ghosting you.",
+      "problem": "Candidates apply into pools of hundreds, rarely hear back, and can't tell whether to keep waiting. Recruiters admit they see 500+ applications per role, so replies are slow or never come.",
+      "targetUsers": "Job seekers in tech and other fields applying to dozens of roles at once, including India-based freshers and experienced hires.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 15 active applications; $4/month for unlimited, email/Gmail auto-import and follow-up templates.",
+      "mvp": [
+        "Add an application in two taps (share a job link from LinkedIn or Naukri)",
+        "Follow-up reminders at day 7, 14 and 21 with ready-to-send message drafts",
+        "Auto-mark 'likely ghosted' after a set silence period",
+        "Weekly stats: applications sent, replies, interview rate",
+        "Gmail forwarding rule to auto-update status from replies"
+      ],
+      "competitors": [
+        {
+          "name": "Huntr",
+          "url": "https://huntr.co",
+          "gap": "Kanban-style web tracker; heavy for quick mobile use and doesn't focus on follow-up timing or ghost detection."
+        },
+        {
+          "name": "Teal",
+          "url": "https://www.tealhq.com",
+          "gap": "Resume-builder first, with tracking bundled in; tracking features gated behind a subscription."
+        },
+        {
+          "name": "Simplify",
+          "url": "https://simplify.jobs",
+          "gap": "Autofill-centric; little help deciding when to chase or move on."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Who is hiring? (December 2026)",
+          "url": "https://news.ycombinator.com/item?id=50744776",
+          "quote": "Hi, when can we expect applications to be reviewed? I hope candidates won't be ghosted, as with many other job postings.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "HN Jobs Trends",
+          "url": "https://news.ycombinator.com/item?id=50766621",
+          "quote": "I am in the job search process right now and it is a very frustrating experience. The companies that seem like great matches do not reply to my emails (previously I'd hear back ~50% of the time)",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "The end of freelance web development",
+          "url": "https://news.ycombinator.com/item?id=50744887",
+          "quote": "for every interview application I submitted, I heard nothing back.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "HN Jobs Trends",
+          "url": "https://news.ycombinator.com/item?id=50767067",
+          "quote": "My company wanted to hire a couple software devs. We posted on a job board (not here) and quickly got 500+ applications for each one.",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "perpetual-license-vault",
+      "title": "Perpetual License and Installer Vault",
+      "category": "Desktop app",
+      "oneLiner": "A desktop app that archives your purchased installers, serial keys and proof of purchase, and checks whether each licence still activates before you need it.",
+      "problem": "Adobe Acrobat Pro 2020 perpetual licences stopped activating after support ended, leaving paying customers locked out (Adobe later called it a bug). People who bought 'perpetual' software worry any vendor server can switch it off.",
+      "targetUsers": "Freelancers, small offices and IT admins who rely on perpetual-licence desktop software.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 10 licences; $19 one-time Pro with unlimited entries, activation health checks and encrypted backup.",
+      "mvp": [
+        "Encrypted local vault for installers, keys, invoices and screenshots of activation",
+        "Add software by drag-and-drop with vendor and expiry/EOL date",
+        "Scheduled 'does it still launch/activate' reminder checklist",
+        "End-of-support alerts per product",
+        "Export a proof-of-purchase bundle for refund or dispute claims"
+      ],
+      "competitors": [
+        {
+          "name": "Password managers (1Password, Bitwarden)",
+          "url": "https://bitwarden.com",
+          "gap": "Can store serial keys but not installers, EOL dates or activation health checks."
+        },
+        {
+          "name": "Adobe volume licensing portal",
+          "gap": "Vendor-controlled; it's exactly the dependency users distrust."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "url": "https://news.ycombinator.com/item?id=50747416",
+          "quote": "We have a few Acrobat Pro 2020 licences, and service is currently disrupted. I've contacted Adobe Support. Their official response is \"These perpetual licenses are no longer supported\" and they offer no remedy to restore activations.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "url": "https://news.ycombinator.com/item?id=50752727",
+          "quote": "No license server is effectively no permission. If Adobe sold a perpetual license, they should make it perpetual or refund the purchase.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "url": "https://news.ycombinator.com/item?id=50752924",
+          "quote": "a perpetual license requiring ongoing support (license server) to function is problematic, especially outside the support period.",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+          "url": "https://news.ycombinator.com/item?id=50752878",
+          "quote": "As an Adobe employee, I was able to buy multiple perpetual licenses to their products. They eventually disabled each and every one.",
+          "date": "2026-12-03"
+        }
+      ]
+    }
+  ]
+}
