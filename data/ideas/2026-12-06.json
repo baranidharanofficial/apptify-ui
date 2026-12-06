@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-06",
+  "summary": "Reddit, X and Bluesky were unreachable today, so this report rests on Hacker News threads only. The strongest theme is people stuck behind AI support bots and silent account suspensions with no way to reach a human, followed by Arc-browser refugees, AI scam-call fatigue, and small sellers copying WhatsApp chats by hand.",
+  "ideas": [
+    {
+      "id": "human-escalation-desk",
+      "title": "Human Escalation Desk",
+      "category": "Web app",
+      "oneLiner": "A case tracker and escalation ladder for when Apple, Google or Microsoft locks you out and no human replies.",
+      "problem": "Developers and small businesses lose accounts (Apple Developer, Microsoft 365 admin) and get looped through bots and canned replies. They have no record of what they sent and no idea who to escalate to next. California is now moving to require human support, but nothing helps people actually use that right.",
+      "targetUsers": "Indie developers, freelancers and small business owners who depend on one big platform account, including Indian app developers publishing to the App Store and Play Store.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free case log. Rs 299 per case for letter packs and regulator contact kits, or Rs 499/month for a watch mode that nags at set intervals.",
+      "mvp": [
+        "Case timeline: log every email, call and ticket number with timestamps and attach screenshots",
+        "Escalation ladder templates per platform (Apple Developer, Google Play, Microsoft 365, Meta, Stripe) with named channels such as executive email and regulator complaint routes",
+        "Auto-drafted escalation letters that cite the exact timeline and the wait so far",
+        "Follow-up reminders at 3, 7 and 14 days with a one-page summary export",
+        "Public-statute cheat sheet by country (California human-support law, EU DSA, India consumer helpline)"
+      ],
+      "competitors": [
+        {
+          "name": "GetHuman",
+          "url": "https://gethuman.com",
+          "gap": "Gives phone-tree shortcuts and call-backs but does not track a case, draft escalations or help once a bot loop or suspension has begun. Its iOS app is rated 2.0 out of 5."
+        },
+        {
+          "name": "ChatGPT or Claude as a letter writer",
+          "gap": "Can draft a letter, but keeps no case timeline, no per-platform escalation paths and no reminders."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "California to require businesses to provide customers with human support",
+          "url": "https://news.ycombinator.com/item?id=50772356",
+          "quote": "I've been locked out of the admin account for one of my Microsoft 365 tenants for 72 hours now because I misconfigured MFA settings, and I've been unable to reach a human being to fix this problem.",
+          "engagement": "California human-support thread",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+          "url": "https://news.ycombinator.com/item?id=50697956",
+          "quote": "I had two phone calls with Developer Support. On both, I was told my case would be escalated to senior advisors who could review it, and that someone would follow up with me. Nothing came of it.",
+          "engagement": "704 points · 229 comments (thread)",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+          "url": "https://news.ycombinator.com/item?id=50698111",
+          "quote": "I've been trying to pay for a Developer Account enrollment for over 2 months. I'm at about 30+ emails with Apple Developer support and still no closer to being able to pay.",
+          "engagement": "Same thread",
+          "date": "2026-11-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "California to require businesses to provide customers with human support",
+          "url": "https://news.ycombinator.com/item?id=50774974",
+          "quote": "i need a human not because you couldn't solve my problem but because they won't let you have the tools you need to do so.",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "arc-style-tabs-extension",
+      "title": "Arc-style Saved Tabs Sidebar Extension",
+      "category": "Browser extension",
+      "oneLiner": "A Chrome side-panel extension that gives tabs Arc's saved-versus-temporary split while keeping real bookmarks.",
+      "problem": "Arc is in maintenance and users are hunting for a replacement. The one idea they all love, tabs and bookmarks merged into one list, is exactly what the clones get wrong. Commenters say they cannot turn pinned tabs back into ordinary bookmarks, and the closest alternative is buggy.",
+      "targetUsers": "Heavy tab users on Chrome or Edge who liked Arc but do not want to switch browsers.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free core. Rs 399/year Pro for cross-device sync, auto-archive rules and workspace export.",
+      "mvp": [
+        "Side panel with Saved and Temporary sections; drag a tab to save it and reset it to its saved URL",
+        "Spaces: named groups per project or life area, each with its own saved list",
+        "Auto-archive temporary tabs after a set idle time, with an undo list",
+        "One-click convert any saved tab to or from a traditional bookmark",
+        "Import Arc's exported pinned tabs from the bookmarks HTML"
+      ],
+      "competitors": [
+        {
+          "name": "Zen Browser",
+          "url": "https://zen-browser.app",
+          "gap": "Needs a browser switch, and comparisons report no true Arc-style two-layer favorites and pins, no built-in auto-archive and no command bar."
+        },
+        {
+          "name": "Sidebery",
+          "gap": "Firefox-only add-on, and users say add-ons are not as integrated as native vertical tabs."
+        },
+        {
+          "name": "Helium",
+          "url": "https://helium.computer",
+          "gap": "Minimal Chromium fork with no saved-tab model."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "A curated selection of Arc-inspired browsers",
+          "url": "https://news.ycombinator.com/item?id=50692586",
+          "quote": "That was the one part of Arc that didn't quite click with me. I think somewhat merging the concept of tabs and bookmarks makes sense, but it drove me nuts that I couldn't turn pinned tabs into \"traditional\" bookmarks",
+          "engagement": "Arc-inspired browsers thread",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "A curated selection of Arc-inspired browsers",
+          "url": "https://news.ycombinator.com/item?id=50692686",
+          "quote": "This was also my biggest issue with Arc when I tried it, I just couldn't get into how they did tabs-bookmarks.",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "A curated selection of Arc-inspired browsers",
+          "url": "https://news.ycombinator.com/item?id=50692555",
+          "quote": "The main Arc feature, to me, was combining tabs and bookmarks into a single thing.",
+          "date": "2026-11-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Browser After Arc",
+          "url": "https://news.ycombinator.com/item?id=50777453",
+          "quote": "I’m using YAB at the moment and it’s buggy/slow and albeit frustrating, comes closest to Arc.",
+          "engagement": "Ask HN, 4 points",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "expecting-a-call-mode",
+      "title": "Expecting-a-Call Mode for Android",
+      "category": "Mobile app",
+      "oneLiner": "Silence every unknown caller by default, but open short windows for the delivery, doctor or bank call you are waiting for.",
+      "problem": "AI-driven scam calls now arrive from endless fresh numbers, so blocklists fail. The only fix users have is silencing everyone not in contacts, which also silences the courier, clinic or loan officer they actually need.",
+      "targetUsers": "Android users who get daily spam calls, especially in India where delivery, bank and OTP calls are routine.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free with ads-free basics. Rs 149/month or Rs 999/year for scheduled windows, caller-pattern rules and family sharing.",
+      "mvp": [
+        "Default mode: silence and log unknown numbers (Android call screening role)",
+        "Expecting-a-call button: allow unknowns for 30 min, 2 hours or until a chosen time",
+        "Pattern allow rules such as same exchange prefix as a saved number or a known delivery or bank short code",
+        "Missed-call inbox that groups unknowns so you can add a number after the fact",
+        "Family mode that sets this up on a parent's phone"
+      ],
+      "competitors": [
+        {
+          "name": "Oblio One",
+          "url": "https://play.google.com/store/apps/details?id=com.oblioone",
+          "gap": "Has a whitelist and a one-tap quick suspend, but no timed windows or caller-pattern rules, and little traction in India."
+        },
+        {
+          "name": "Truecaller",
+          "url": "https://www.truecaller.com",
+          "gap": "Relies on a spam database that loses to rotating numbers, and a competitor's blog says it lacks allow lists."
+        },
+        {
+          "name": "Silence: Block Unknown Callers",
+          "gap": "Open source blocker with no confirmed temporary-allow feature."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+          "url": "https://news.ycombinator.com/item?id=50777665",
+          "quote": "I'm averaging close to 10 calls a day from AI scammers, most of them pretending to be loan offers, all of them from different random numbers",
+          "engagement": "AI scam economy thread",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+          "url": "https://news.ycombinator.com/item?id=50777665",
+          "quote": "all I can do is ignore/silence any call from anyone not already in my contacts list.",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment",
+          "url": "https://news.ycombinator.com/item?id=50776979",
+          "quote": "20 spam calls this week from the same \"person\" with different phone numvers on my voicemail",
+          "engagement": "Same thread",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-chat-to-sheet-recipes",
+      "title": "WhatsApp Chat-to-Sheet Recipes",
+      "category": "Web app",
+      "oneLiner": "Paste or upload a WhatsApp export and get a clean orders or bookings sheet from a saved recipe.",
+      "problem": "Small businesses run on WhatsApp threads and then re-type them into spreadsheets. General AI agents are slow and overkill for a repeatable job, and they cannot read your WhatsApp. People describe it as something between an agent and a workflow.",
+      "targetUsers": "Indian micro-sellers, caterers, tailors, tutors and home bakers who take orders and bookings over WhatsApp.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 50 messages a month. Rs 299/month for unlimited exports, Google Sheets sync and multiple recipes.",
+      "mvp": [
+        "Upload the exported WhatsApp .txt or zip and pick a recipe such as Orders, Bookings or Payments",
+        "LLM extraction into columns (name, item, quantity, date, amount) with a review table before saving",
+        "Saved recipe per business so the next export runs in one click",
+        "Duplicate detection across exports and a Google Sheets or CSV output",
+        "Rupee amount and Indian date format handling"
+      ],
+      "competitors": [
+        {
+          "name": "WhatsOrder",
+          "gap": "Captures orders from chats into a dashboard but wants customers to follow its flow rather than parse your existing free-text threads."
+        },
+        {
+          "name": "Neartail WhatsApp Form",
+          "gap": "Replaces chats with a Google Form, which does not help with orders already arriving as free text."
+        },
+        {
+          "name": "Ordlyo",
+          "url": "https://www.producthunt.com/products/ordlyo",
+          "gap": "Still a landing page validating demand."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Do you find LLMs inefficient for non-coding work?",
+          "url": "https://news.ycombinator.com/item?id=50763257",
+          "quote": "There is still a lot of copying from WhatsApp messages.",
+          "engagement": "Ask HN, 3 points",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Do you find LLMs inefficient for non-coding work?",
+          "url": "https://news.ycombinator.com/item?id=50765741",
+          "quote": "a lot of repeat tasks like this are somewhere between an agent and a workflow",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Do you find LLMs inefficient for non-coding work?",
+          "url": "https://news.ycombinator.com/item?id=50770994",
+          "quote": "It is kind of frustrating when you know some task should not be so hard to the agent you're using just an hour ago for something else",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "stale-ai-memory-pruner",
+      "title": "Stale AI Memory Pruner",
+      "category": "AI tool",
+      "oneLiner": "Review, expire and prune what ChatGPT, Claude and coding agents have remembered about you.",
+      "problem": "Assistant memories only grow. Users export them to edit and find pages of irrelevant or out-of-context notes, and there is no automatic fading of facts that stopped being true.",
+      "targetUsers": "Heavy ChatGPT and Claude users and developers whose agents keep project memory files.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free local tool. Rs 249/month for scheduled cleanups and a cloud-synced rule set.",
+      "mvp": [
+        "Import memory exports or memory markdown files",
+        "Score each memory as stale, contradicted or project-specific and show a diff",
+        "Expiry dates and a keep-forever pin",
+        "One-click cleaned export to paste back",
+        "Weekly digest of what to review"
+      ],
+      "competitors": [
+        {
+          "name": "Built-in memory settings in ChatGPT and Claude",
+          "gap": "Manual delete only, no staleness scoring, no expiry."
+        },
+        {
+          "name": "mem0",
+          "url": "https://mem0.ai",
+          "gap": "A developer memory layer, not a cleanup tool for a user's existing assistant memory."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "The bitter lesson for agent memory",
+          "url": "https://news.ycombinator.com/item?id=50780340",
+          "quote": "These things just love to add and add but never remove.",
+          "engagement": "Agent memory thread",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "The bitter lesson for agent memory",
+          "url": "https://news.ycombinator.com/item?id=50779960",
+          "quote": "it would be nice to have the memories that just don't apply anymore eventually get deleted automatically",
+          "engagement": "Same thread",
+          "date": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
