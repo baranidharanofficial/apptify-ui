@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-07",
+  "summary": "Reddit, X and Bluesky were unreachable today, so this report rests on Hacker News threads only. The strongest themes are fatigue with undisclosed AI-written articles and videos, the slow death of open feeds (Reddit RSS gone, no way to drop YouTube Shorts), and reviewers drowning in large AI-written pull requests. A smaller, concrete gap is tooling to move SSH configs to post-quantum key exchange. Fewer ideas than usual are published because every one needed 2+ verified sources.",
+  "ideas": [
+    {
+      "id": "ai-slop-source-filter",
+      "title": "Slop Filter: Hide AI-Written Blogs and YouTube Channels",
+      "category": "Browser extension",
+      "oneLiner": "A browser extension that labels and hides sites and channels that publish undisclosed AI-written text or AI-generated video, using one shared community blocklist.",
+      "problem": "Readers say they can no longer tell whether a post or video was written by a person. Existing detectors score one page at a time, so you re-check every new post. Nobody keeps a per-domain or per-channel record you can filter on, and AI-voiced YouTube channels pass as real people.",
+      "targetUsers": "Developers, researchers and heavy readers of blogs, Hacker News links and YouTube tech channels who want to spend their time on human-written work.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for the shared blocklist and manual flags. Rs 199/month or Rs 1,499/year for automatic scoring of every page, YouTube channel scans and sync across devices.",
+      "mvp": [
+        "One-click flag: mark any domain or YouTube channel as AI-written or AI-voiced, with an optional note",
+        "Shared community list with vote counts, showing a badge on links in search results, Hacker News, Reddit and X",
+        "Hide or dim mode for flagged domains and channels in YouTube feeds and Google results",
+        "Optional per-page AI score from a detector API for sites nobody has voted on yet",
+        "Personal allow list so a trusted author is never hidden"
+      ],
+      "competitors": [
+        {
+          "name": "Pangram AI Detection",
+          "url": "https://www.pangram.com/solutions/chrome-extension",
+          "gap": "Checks text you highlight or pages one at a time. It does not keep a per-site or per-channel record you can filter on, and it does not cover AI-voiced YouTube channels."
+        },
+        {
+          "name": "GPTZero extension",
+          "url": "https://gptzero.me/chrome",
+          "gap": "Gives sentence-level scores on a page you open, but has no shared blocklist and does not remove flagged sources from your feeds."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: When did YouTube's local AI community become AI-generated?",
+          "url": "https://news.ycombinator.com/item?id=50783500",
+          "quote": "I dont have a problem with AI-generated videoes if they are labelled as such. But purposefully deceiving your audience seems gross to me.",
+          "engagement": "Ask HN thread",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on a long AI-written blog post thread",
+          "url": "https://news.ycombinator.com/item?id=50789497",
+          "quote": "It's so frustrating because some people put hours of research and decades of experience into a topic and then just try and use AI to clean up their writing, and others just one-shot a prompt, and it's impossible to tell which you're getting.",
+          "engagement": "Comment thread",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on a long AI-written blog post thread",
+          "url": "https://news.ycombinator.com/item?id=50789489",
+          "quote": "I'd much rather have shorter blog posts that are human-written, with all of their foibles...",
+          "engagement": "Comment thread",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Thread about AI-generated tech YouTube channels",
+          "url": "https://news.ycombinator.com/item?id=50779356",
+          "quote": "I'm sick of the Claude generated ai tech channels.",
+          "engagement": "Comment thread",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778210",
+          "quote": "it feels like yet another AI-researched \"awesome list\" with aggregated information that is immediately stale and less trustable than what I would get from my own agent.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "managed-feed-bridge-reddit-youtube-no-shorts",
+      "title": "FeedFixer: Managed Feeds for Reddit, YouTube Without Shorts and Sites With No RSS",
+      "category": "SaaS",
+      "oneLiner": "A hosted service that gives you clean RSS/Atom URLs for Reddit, YouTube channels without Shorts, and any site that has no feed, and keeps them working when the source changes.",
+      "problem": "People who read through RSS keep losing sources. Reddit has switched its feeds off, YouTube feeds include Shorts with no filter, and sites that block scraping mean you have to patch your own bridge again and again. The open-source bridges work, but you have to host and repair them yourself.",
+      "targetUsers": "RSS users on NetNewsWire, Feedly, Inoreader, FreshRSS, Miniflux or newsboat who follow Reddit and YouTube and do not want to run a server.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 5 feeds. Rs 149/month for 100 feeds, with a Rs 399/month tier for custom CSS-selector feeds and faster refresh. Annual discount.",
+      "mvp": [
+        "Paste a subreddit or search URL and get a working feed URL",
+        "Paste a YouTube channel and get a videos-only feed with Shorts and optionally livestreams removed",
+        "Selector-based builder: point at the headline and link on any page to create a feed, with a live preview",
+        "Health checks that email you when a source breaks, plus automatic retries",
+        "Export all your feeds as OPML for your reader"
+      ],
+      "competitors": [
+        {
+          "name": "RSS-Bridge / RSSHub (self-hosted)",
+          "url": "https://github.com/RSS-Bridge/rss-bridge",
+          "gap": "Free, but you host, update and fix it yourself, and breakages when a site changes are your problem."
+        },
+        {
+          "name": "RSS.app",
+          "url": "https://rss.app",
+          "gap": "Hosted, but priced around $8/month and not aimed at removing Shorts or surviving Reddit's feed shutdown."
+        },
+        {
+          "name": "ElfHosted managed RSS-Bridge",
+          "url": "https://store.elfhosted.com/rssbridge",
+          "gap": "Managed RSS-Bridge in early access. It hosts the open-source bridge as-is and does not add Shorts filtering or break alerts."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778281",
+          "quote": "For Reddit, RSS does not work any more and they got rid of it",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778554",
+          "quote": "The point of RSS is to make things easier, if a website doesn't want you to access its data easily, you can only constantly adapt to how they'll try to block you, which is not fun to do.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50779033",
+          "quote": "Unfortunately there's no way to filter out shorts yet.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778278",
+          "quote": "If only every website out there would support it.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "taste-ranked-rss-reader-for-personal-blogs",
+      "title": "Small Web Reader: Taste-Ranked RSS With Independent-Blog Discovery",
+      "category": "Web app",
+      "oneLiner": "An RSS reader that learns what you open, puts the best items first, and suggests individual writers instead of big publishers.",
+      "problem": "Heavy RSS users cannot review every item, and search inside readers returns big outlets instead of the individual engineers and writers they actually enjoy. Nobody can tell whether a feed gives full posts, summaries or a paywall until after subscribing.",
+      "targetUsers": "Developers and curious readers who follow 100+ feeds and want a short, ranked list instead of an unread count.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "Free up to 50 feeds. Rs 249/month for ranking, discovery and full-text fetching, with an optional one-time self-host licence.",
+      "mvp": [
+        "Import OPML and fetch full text where a feed only gives a summary",
+        "Learn from opens, skips and stars to put a ranked top-10 above the normal unread list",
+        "Discovery page that recommends personal blogs based on what you keep, filtered to individual authors",
+        "Feed quality label: full post, summary only or paywalled, and whether there is a comments feed",
+        "Daily digest email with the ranked list"
+      ],
+      "competitors": [
+        {
+          "name": "NewsBlur",
+          "url": "https://newsblur.com",
+          "gap": "Has trainable highlight and hide filters, but you have to set up and train them by hand, and it does not focus on finding individual writers."
+        },
+        {
+          "name": "Current",
+          "url": "https://www.techcrunch.com/2026/02/19/current-is-a-new-rss-reader-thats-more-like-a-river-than-an-inbox/",
+          "gap": "Separates individual voices from publishers, but is built around a river view rather than a learned ranking from your own reading."
+        },
+        {
+          "name": "Feedly",
+          "url": "https://feedly.com",
+          "gap": "Search for a topic returns companies, not independent authors, which is the exact complaint."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778871",
+          "quote": "I do wish there was an RSS reader that had a good discoverability feature.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778871",
+          "quote": "I have always found individual engineer's blog's to be far more interesting.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50778892",
+          "quote": "I am thinking I want something to offer me a reordering that is based on my preferences at some point. I don't always have time to review them all and pick and choose.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS Still Works",
+          "url": "https://news.ycombinator.com/item?id=50779082",
+          "quote": "Perhaps a \"feed rank\" score within a new type of feed directory could work well here.",
+          "engagement": "RSS Still Works · 348 points",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "ssh-config-pq-upgrader",
+      "title": "ssh-pq: Post-Quantum Upgrade Helper for Your SSH Config",
+      "category": "Developer tool",
+      "oneLiner": "A CLI that reads your ssh config, probes each known host and rewrites it to the strongest post-quantum key exchange that host supports.",
+      "problem": "Admins with long, hand-built ssh configs do not know which hosts support the new hybrid key exchange, and pinned algorithm lists copied from old hardening guides can silently force classical-only connections. Post-quantum support is split across OpenSSH versions, so people want a tool to do the work.",
+      "targetUsers": "Sysadmins, SREs and developers who manage many SSH hosts, including mixed fleets of old and new servers.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free and open source CLI. Rs 499/month team tier for fleet reports, CI checks on config changes and a shared policy file.",
+      "mvp": [
+        "Parse ~/.ssh/config and known_hosts and list every host",
+        "Probe each host for supported key exchange algorithms using the local ssh client",
+        "Dry-run diff showing what would change per host, with a clear reason",
+        "Apply changes to a copy of the config with automatic backup and one-command rollback",
+        "Flag pinned KexAlgorithms lines that block post-quantum exchange"
+      ],
+      "competitors": [
+        {
+          "name": "ssh-audit",
+          "url": "https://github.com/jtesta/ssh-audit",
+          "gap": "Audits a server's algorithms and gives recommendations, but does not rewrite your client config host by host."
+        },
+        {
+          "name": "OpenSSH 10.1+ warnings",
+          "url": "https://www.openssh.com/pq.html",
+          "gap": "Warns when a connection is not post-quantum, but does not tell you how to fix a complicated config across many hosts."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Post-quantum SSH thread",
+          "url": "https://news.ycombinator.com/item?id=50783433",
+          "quote": "I wish there was a utility that would rewrite my (rather complicated) ssh config with all the latest PQC stuff or whatever is available until it’s ready.",
+          "engagement": "Comment thread",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Post-quantum SSH thread",
+          "url": "https://news.ycombinator.com/item?id=50783433",
+          "quote": "Ideally it would ssh to my known hosts and configure my ssh to the best it can do considering what’s available at the far end.",
+          "engagement": "Comment thread",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Post-quantum migration thread",
+          "url": "https://news.ycombinator.com/item?id=50770927",
+          "quote": "OpenSSH 8.5+ (SNTRUP, enable manually), 9.9+ (ML-KEM, check config), 10.6+ (mldsa44+ed25519) which just came out in Oct 2026, and this is pretty much the only PQ auth an average person can use.",
+          "engagement": "Comment thread",
+          "date": "2026-12-05"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Post-quantum SSH thread",
+          "url": "https://news.ycombinator.com/item?id=50782473",
+          "quote": "It's annoying that there is existent P521 support but it can't hybrid with it.",
+          "engagement": "Comment thread",
+          "date": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "layered-pr-review-for-large-ai-diffs",
+      "title": "Layered Review: Summary-First Pull Request Viewer for Big AI Diffs",
+      "category": "Developer tool",
+      "oneLiner": "A GitHub pull request viewer that shows a high-level summary first, then drills into grouped file changes, so you catch design problems before reading every line.",
+      "problem": "Reviewers say large features with many changed files are hard to review and that human review does not keep pace with AI-written code. Tests alone do not answer the review question, and AI review bots give mixed results. The raw diff view shows everything at one level.",
+      "targetUsers": "Small teams and solo maintainers on GitHub who receive big AI-assisted pull requests, including open-source maintainers who cannot pay for enterprise review suites.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "Free for public repositories. Rs 399 per user per month for private repositories, with a Rs 4,999/month team tier.",
+      "mvp": [
+        "GitHub App that adds a Layers tab to each pull request",
+        "Group changed files into 3–7 logical changes with a one-paragraph summary each",
+        "Checklist per layer so you can mark design, behaviour and tests as reviewed",
+        "Highlight files with large changes but no matching test changes",
+        "Export the review checklist as a PR comment"
+      ],
+      "competitors": [
+        {
+          "name": "CodeRabbit Change Stack",
+          "url": "https://www.coderabbit.ai/blog/introducing-change-stack-the-first-ai-native-code-review-interface",
+          "gap": "Already groups files into layers with summaries. This is the main competitor, so the gap is price, simplicity and a reviewer checklist for small teams and open source."
+        },
+        {
+          "name": "Graphite",
+          "url": "https://graphite.com",
+          "gap": "Fixes size by stacking smaller PRs, which only works if the whole team adopts that workflow."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are PRs still the right way to review AI written code?",
+          "url": "https://news.ycombinator.com/item?id=50783399",
+          "quote": "when there's a big feature with lots of files changed, it gets hard.",
+          "engagement": "Ask HN · 26 points",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are PRs still the right way to review AI written code?",
+          "url": "https://news.ycombinator.com/item?id=50783399",
+          "quote": "for big features, the view of changes could be split into several \"layers\". First you go over a high-level summary, and only then down to the low-level diff view.",
+          "engagement": "Ask HN · 26 points",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are PRs still the right way to review AI written code?",
+          "url": "https://news.ycombinator.com/item?id=50784267",
+          "quote": "It’s impossible to move fast with human PR review now.",
+          "engagement": "Ask HN · 26 points",
+          "date": "2026-12-06"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are PRs still the right way to review AI written code?",
+          "url": "https://news.ycombinator.com/item?id=50782745",
+          "quote": "(optional: AI bot automatically reviews the PR and leaves some comments - mixed experience with these so far)",
+          "engagement": "Ask HN · 26 points",
+          "date": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
