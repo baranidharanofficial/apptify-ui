@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-08",
+  "summary": "Reddit, X and Bluesky were unreachable today (blocked or returned nothing), so this report rests on Hacker News comments only and has just three ideas, each backed by at least three verified comments. The strongest themes: people finding out from Have I Been Pwned that a company breached them while the company never notified them, developers and users confused by macOS permission prompts that grant far more than an app needs, and small-site owners fighting swarms of residential-proxy scrapers.",
+  "ideas": [
+    {
+      "id": "breach-notice-gap-tracker",
+      "title": "Breach Receipts: Track Which Companies Breached You and Never Told You",
+      "category": "Web app",
+      "oneLiner": "Connect your email aliases, match breach alerts to the service you gave each alias to, and keep a dated record of whether that company ever notified you.",
+      "problem": "After the DoorDash breach, many people learned of it from Have I Been Pwned, not from DoorDash, even though DoorDash was the only service they had given that address to. There is no record on their side of what the company did or did not send, and people who use many aliases cannot remember which address went to which service.",
+      "targetUsers": "Privacy-minded people who use per-service email aliases or catch-all domains, and anyone who may later need proof of non-notification for a complaint or claim.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for up to 10 aliases. Rs 149/month or Rs 1,199/year for unlimited aliases, automatic HIBP domain checks, and a PDF evidence export.",
+      "mvp": [
+        "Alias ledger: alias, service it was given to, date added (paste or CSV import)",
+        "Check aliases against the Have I Been Pwned API and link each hit to the service",
+        "Notification log: mark whether you got a notice, with a date and a saved copy of the email",
+        "Dated evidence export (PDF) listing breach, breach date, and 'no notice received'",
+        "Email reminder to rotate the password and delete the account for each breached service"
+      ],
+      "competitors": [
+        {
+          "name": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com",
+          "gap": "Tells you an address was in a breach, but does not know which service you gave it to or whether that company notified you."
+        },
+        {
+          "name": "Mozilla Monitor",
+          "url": "https://monitor.mozilla.org",
+          "gap": "Breach alerts only; no per-service alias ledger and no record of the company's notification."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+          "url": "https://news.ycombinator.com/item?id=50795790",
+          "quote": "I have a couple doordash accounts on different domain names, both with HIBP domain monitoring. I received HIBP warnings for both addresses this morning. Doordash is the only entity I have ever given either address to. Door dash did not bother notifying either one....",
+          "engagement": "528 points · 155 comments (thread)",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+          "url": "https://news.ycombinator.com/item?id=50795614",
+          "quote": "I just checked HIBP and my email history and I also was affected but not contacted by DoorDash.",
+          "engagement": "528 points · 155 comments (thread)",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+          "url": "https://news.ycombinator.com/item?id=50796527",
+          "quote": "I recently started making non Gmail accounts, but already it's a struggle remembering what mails have gone where when.",
+          "engagement": "528 points · 155 comments (thread)",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+          "url": "https://news.ycombinator.com/item?id=50798077",
+          "quote": "There's also no record on the customer side like with email, users can't go back to review the message or forward it to a lawyer.",
+          "engagement": "528 points · 155 comments (thread)",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "mac-permission-auditor-and-explainer",
+      "title": "Permission Lens: See What Each Mac App Can Really Do",
+      "category": "Desktop app",
+      "oneLiner": "A menu-bar Mac app that lists every app holding Accessibility, Full Disk Access or Screen Recording, says in plain words what that grants, and flags AI agents and apps that probably don't need it.",
+      "problem": "macOS 27.3 added a stronger Accessibility warning, and the discussion shows both sides stuck: a long-time app developer says it is very hard to explain the permission to non-technical users, while users want to avoid giving broad access to AI-driven apps and complain that apps get far more access than they need. Nobody offers one place that shows who holds what and what it means.",
+      "targetUsers": "Mac users who run AI agents or utility apps, and indie Mac developers who need to explain permissions to their own users.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free scan and report. Rs 799 one-time (about $9) for continuous monitoring, change alerts, and a shareable explainer page developers can link from their own onboarding.",
+      "mvp": [
+        "List apps holding Accessibility, Full Disk Access, Screen Recording and Input Monitoring",
+        "Plain-language explanation of each permission with a risk label",
+        "Flag known AI-agent and automation apps holding broad permissions",
+        "Alert when a new app gains a broad permission",
+        "One-click shortcut to the exact System Settings pane to revoke it"
+      ],
+      "competitors": [
+        {
+          "name": "macOS Privacy & Security settings",
+          "gap": "Shows the toggles per permission type but not a cross-app view, plain explanations, or alerts on change."
+        },
+        {
+          "name": "Objective-See tools (OverSight, KnockKnock)",
+          "url": "https://objective-see.org",
+          "gap": "Aimed at security specialists; not an explain-it-to-me view of permission grants."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
+          "url": "https://news.ycombinator.com/item?id=50755760",
+          "quote": "it's been very hard to explain how to grant accessibility permissions to non-technical users.",
+          "engagement": "367 points (thread)",
+          "date": "2026-12-04"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
+          "url": "https://news.ycombinator.com/item?id=50753626",
+          "quote": "So far I've avoided granting the accessibility permission to anything AI driven",
+          "engagement": "367 points (thread)",
+          "date": "2026-12-03"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
+          "url": "https://news.ycombinator.com/item?id=50760417",
+          "quote": "Most apps NEVER need full disk access.",
+          "engagement": "367 points (thread)",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "residential-proxy-shield-for-small-sites",
+      "title": "Resi-Shield: Residential-Proxy Blocklist and Rules for Small Sites",
+      "category": "Developer tool",
+      "oneLiner": "A daily-updated list of residential-proxy backhaul IPs and domains, with ready-made nginx, Caddy and Cloudflare rules for self-hosters who can't pay for enterprise bot management.",
+      "problem": "Residential proxies hide scrapers behind home IPs, so blocking the exit addresses doesn't work. Self-hosters report swarms of low-volume clients with fake browser user-agents hitting their forges, and others are hand-maintaining block lists of backhaul IPs and domains with regular expressions.",
+      "targetUsers": "Self-hosters and small-site owners running Gitea, Forgejo, wikis or blogs who see load from scrapers, plus indie developers who want a drop-in rule set.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free weekly list. Rs 499/month (about $6) for the daily feed, a signed API, and auto-generated rules for nginx, Caddy, Cloudflare and iptables.",
+      "mvp": [
+        "Curated list of backhaul IPs and domains with source and last-seen date",
+        "Generators for nginx, Caddy, Cloudflare rules and nftables sets",
+        "Log analyzer: paste an access log and see how many requests came from listed backhaul infrastructure",
+        "Daily-updated signed feed with a changelog",
+        "False-positive report form"
+      ],
+      "competitors": [
+        {
+          "name": "Anubis",
+          "url": "https://github.com/TecharoHQ/anubis",
+          "gap": "Proof-of-work challenge for suspected bots; adds friction for real visitors and does not identify proxy infrastructure."
+        },
+        {
+          "name": "Cloudflare Bot Management",
+          "url": "https://www.cloudflare.com/application-services/products/bot-management/",
+          "gap": "Targeted at larger sites and sits behind a third party, which many self-hosters want to avoid."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Exit Signs: A deep dive into the backhaul infrastructure of residential proxies",
+          "url": "https://news.ycombinator.com/item?id=50797553",
+          "quote": "even if you can't block exits directly, they all phone home to ~3,900 backhaul IPs.",
+          "engagement": "159 points (thread)",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Exit Signs: A deep dive into the backhaul infrastructure of residential proxies",
+          "url": "https://news.ycombinator.com/item?id=50801195",
+          "quote": "I block the entire domains listed by using regular expressions to ensure that all sub-domains are also blocked.",
+          "engagement": "159 points (thread)",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Exit Signs: A deep dive into the backhaul infrastructure of residential proxies",
+          "url": "https://news.ycombinator.com/item?id=50803504",
+          "quote": "the traffic I see from residential proxies is swarms of clients that make small numbers of requests each, using fake browser user-agents.",
+          "engagement": "159 points (thread)",
+          "date": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}
