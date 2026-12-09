@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-09",
+  "summary": "Only Hacker News was reachable today, so this is a short report. The strongest themes: locked-down Android attestation breaking bank and health apps for people who modify their phones, communities vanishing into unsearchable Discord servers, and AI-chat users worrying about what they already told chatbots.",
+  "ideas": [
+    {
+      "id": "will-my-bank-app-work-android-check",
+      "title": "Will My Bank App Work? Android Attestation Self-Check and Compatibility Board",
+      "category": "Mobile app",
+      "oneLiner": "One tap shows what Play Integrity and accessibility settings your phone presents to banking apps, then matches it against a crowd-sourced board of which banks and government apps work on which setups.",
+      "problem": "Banks, health-insurance and government apps increasingly refuse to run on custom ROMs, on phones with accessibility services enabled, or next to sideloaded apps, and the failure message tells you nothing. People find out only after they are locked out, and a developer running their own app on their own phone gets the same treatment.",
+      "targetUsers": "Android users on GrapheneOS, /e/OS, LineageOS or rooted phones; developers and power users who run self-built or sideloaded apps with accessibility permissions; anyone considering a phone switch who needs their bank app to keep working.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free checker and read access to the board. Rs 99 one-time or Rs 49/quarter for alerts when a bank you track changes its attestation rules, plus a pre-purchase compatibility report for a specific phone and ROM.",
+      "mvp": [
+        "Local self-check screen: Play Integrity verdict, whether accessibility services are active, installed-from-unknown-source apps, bootloader state",
+        "Plain-language explanation of which of these a banking app is likely to object to",
+        "Crowd-sourced reports: bank or app, country, phone and ROM, working or broken, date",
+        "Per-country board starting with India, with an 'apps I use' watchlist",
+        "Notify me when a report flips for an app on my watchlist"
+      ],
+      "competitors": [
+        {
+          "name": "PrivSec.dev banking apps compatibility list",
+          "url": "https://privsec.dev/banking",
+          "gap": "Maintained list for GrapheneOS users from user reports; GrapheneOS itself says it cannot guarantee its accuracy, and it does not look at your own phone's state or cover sideloaded self-built apps."
+        },
+        {
+          "name": "GrapheneOS usage guide (banking apps section)",
+          "url": "https://grapheneos.org/usage",
+          "gap": "Official guidance for one OS only; no live per-app reports and no tool that tells you what your phone is presenting."
+        }
+      ],
+      "sources": [
+        {
+          "id": 50772000,
+          "platform": "Hacker News",
+          "title": "Google Play Integrity locks out alternative operating systems",
+          "url": "https://news.ycombinator.com/item?id=50772000",
+          "quote": "My Bank doesn't do TAN anymore, I habe to confirm transactions through the app. In Germany, health insurance cards ate being deprecated in favor of identifier apps. I'm a bit worried that I will be locked out. Currently everything works on /e/ os, but I have had problems before.",
+          "engagement": "890 points · 487 comments (thread)",
+          "date": "2026-12-05"
+        },
+        {
+          "id": 50775417,
+          "platform": "Hacker News",
+          "title": "Google Play Integrity locks out alternative operating systems",
+          "url": "https://news.ycombinator.com/item?id=50775417",
+          "quote": "I don’t know why the assumption is phones need to be more locked down and I shouldn’t be allowed to modify my own operating system and still be allowed to access my bank.",
+          "engagement": "890 points · 487 comments (thread)",
+          "date": "2026-12-05"
+        },
+        {
+          "id": 50791073,
+          "platform": "Hacker News",
+          "title": "How to use private apps without Play Protect nightmare? (Android)",
+          "url": "https://news.ycombinator.com/item?id=50791073",
+          "quote": "banking apps keep throwing alerts and they do not allow sending a transaction if the app has the accessibility permissions. How do I overcome this situation? How can I make sure my own app is recognized as safe in my own Android mobile.",
+          "engagement": "Ask HN post · 2 points",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "community-knowledge-rescue-for-discord-help-channels",
+      "title": "Help-Channel Rescue: Turn Discord Q&A Into a Searchable Site Before It Disappears",
+      "category": "Web app",
+      "oneLiner": "Connect a bot to a server's help channels and publish each solved thread as a static, Google-indexable page, with an AI-written guide that drops the 'thanks!' noise.",
+      "problem": "Communities keep moving from forums to Discord, where nothing is searchable from outside and the knowledge disappears if the server is closed. The War Thunder forum shutdown this week made people notice: players who want to find an answer cannot find one on the open web.",
+      "targetUsers": "Moderators and owners of game, open-source and hobby Discord servers, and the members who keep answering the same questions.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one server and 3 channels. Rs 799/month per server for unlimited channels, custom domain, AI guide pages, and a full export (HTML and JSON) so the archive survives even if the server does not.",
+      "mvp": [
+        "Discord bot with per-channel opt-in (owners choose which channels are public)",
+        "Solved-thread detection and static page generation with a sitemap",
+        "Member opt-out and delete-my-messages request handling",
+        "LLM-written guide per topic that merges long threads and removes noise",
+        "One-click full export to HTML and JSON"
+      ],
+      "competitors": [
+        {
+          "name": "Answer Overflow",
+          "url": "https://github.com/AnswerOverflow/AnswerOverflow",
+          "gap": "Open-source service that makes Discord threads Google-searchable, but indexing is Google's call and runs roughly every 24 hours; it does not turn long threads into guides or give owners a full portable archive."
+        },
+        {
+          "name": "Discord's own server indexing",
+          "url": "https://support.discord.com",
+          "gap": "Opt-in per channel by server owners and, per commenters in the thread, disliked by members who do not want messages indexed, so few servers will switch it on."
+        }
+      ],
+      "sources": [
+        {
+          "id": 50811859,
+          "platform": "Hacker News",
+          "title": "The War Thunder Forum Closure",
+          "url": "https://news.ycombinator.com/item?id=50811859",
+          "quote": "Turns out Discord servers are entirely not Google-indexed. Ok so this sucks. I used to play these games or mods that had helpful forums, and they all moved to Discord, where it's impossible to find anything.",
+          "engagement": "136 points · 236 comments (thread)",
+          "date": "2026-12-08"
+        },
+        {
+          "id": 50815235,
+          "platform": "Hacker News",
+          "title": "The War Thunder Forum Closure",
+          "url": "https://news.ycombinator.com/item?id=50815235",
+          "quote": "I cannot depend on Discord to find answers to problems I'm having, at least not that I'm aware of.",
+          "engagement": "136 points · 236 comments (thread)",
+          "date": "2026-12-08"
+        },
+        {
+          "id": 50807624,
+          "platform": "Hacker News",
+          "title": "The War Thunder Forum Closure",
+          "url": "https://news.ycombinator.com/item?id=50807624",
+          "quote": "Since we have LLM now, it'd be great to have one summarize all the important information from forums/chats and filter out the noise...",
+          "engagement": "136 points · 236 comments (thread)",
+          "date": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-history-exposure-audit",
+      "title": "What Did I Tell ChatGPT? A Local Exposure Audit of Your Chat History",
+      "category": "Web app",
+      "oneLiner": "Drop in your exported chat history and, entirely in the browser, see what sensitive details you have shared, which could be tied to your real identity, and what to delete or turn off.",
+      "problem": "People keep feeding chatbots health, body, vehicle and project details, then worry afterwards. Memory features and proactive agents make it worse, because old prompts get reused later. Private AI alternatives are weaker, so people neither stop nor feel safe.",
+      "targetUsers": "Privacy-aware ChatGPT, Claude and Gemini users, especially paying subscribers whose billing details tie chats to their real names.",
+      "painScore": 6,
+      "effort": "Weekend",
+      "monetization": "Free one-time audit. Rs 199/month for repeat audits across providers, a sensitive-topic watchlist, and a reminder to re-export and re-scan every month.",
+      "mvp": [
+        "Import the official chat export (ChatGPT JSON first); everything runs client-side with no upload",
+        "Detect categories: health, body data, location, vehicle, employer, family, finance, credentials",
+        "Identity-linkage score: how much would identify you if combined with billing name",
+        "Per-conversation delete or redact checklist and steps to turn off memory",
+        "Shareable-nothing report: nothing leaves the device"
+      ],
+      "competitors": [
+        {
+          "name": "Prompt-redaction browser extensions (Rescriber, Offsend, Keystone Privacy Shield and others)",
+          "url": "https://chromewebstore.google.com/detail/rescriber/oglddlncokahjddccgjnnpdlgdbijcbl",
+          "gap": "They mask data before sending, going forward. None tell you what you already shared in months of history."
+        },
+        {
+          "name": "Provider privacy settings (memory off, data controls)",
+          "gap": "Switches only. They do not show what is in your history or how identifying it is."
+        }
+      ],
+      "sources": [
+        {
+          "id": 50814983,
+          "platform": "Hacker News",
+          "title": "Ask HN: Have you given up on privacy to use AI?",
+          "url": "https://news.ycombinator.com/item?id=50814983",
+          "quote": "Is this too much info to give a tool like ChatGPT when it could be tied to my real name (as I pay for ChatGPT Plus and they have my personal billing info)?",
+          "engagement": "Ask HN post · 5 points",
+          "date": "2026-12-08"
+        },
+        {
+          "id": 50769858,
+          "platform": "Hacker News",
+          "title": "My OpenAI Dot made a discovery without me asking",
+          "url": "https://news.ycombinator.com/item?id=50769858",
+          "quote": "revealed how exposed all my behavior data is.",
+          "engagement": "Comment in HN thread",
+          "date": "2026-12-05"
+        },
+        {
+          "id": 50815292,
+          "platform": "Hacker News",
+          "title": "Ask HN: Have you given up on privacy to use AI?",
+          "url": "https://news.ycombinator.com/item?id=50815292",
+          "quote": "I lie non-stop to all of the LLMs somewhat like the game two truths and a lie, except that I play 80+ lies and a truth.",
+          "engagement": "Comment in HN thread",
+          "date": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "search-console-why-explainer-for-small-sites",
+      "title": "Why Did My Clicks Vanish? Search Console Explainer for Small Sites",
+      "category": "SaaS",
+      "oneLiner": "Upload Search Console exports and get a plain-English diagnosis: AI-answer cannibalisation, new-site honeymoon drop, or a real indexing problem, with the next step for each.",
+      "problem": "Small site owners see impressions with almost no clicks, or a sudden collapse after a good first two weeks, with no errors reported anywhere. They cannot tell whether Google answers the query itself, whether the site is in its normal new-site churn, or whether something is broken.",
+      "targetUsers": "Solo makers of tool sites, data sites and niche content sites who live on Google traffic.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one site and one monthly report. Rs 499/month for weekly monitoring across 5 sites, query-level alerts when impressions hold but CTR collapses, and a what-to-change list.",
+      "mvp": [
+        "Search Console CSV or API import",
+        "Query clusters flagged as 'impressions without clicks'",
+        "Timeline view that separates new-site pattern from a real drop",
+        "Checklist for indexing, canonicals and sitemap issues",
+        "Weekly email with the three most important changes"
+      ],
+      "competitors": [
+        {
+          "name": "Google Search Console",
+          "url": "https://search.google.com/search-console",
+          "gap": "Reports impressions and clicks but gives no reason for a drop; both posters here saw no errors and still no explanation."
+        },
+        {
+          "name": "Ahrefs Webmaster Tools",
+          "url": "https://ahrefs.com/webmaster-tools",
+          "gap": "Site audit and backlink data, but it is not built to explain why queries stopped converting into clicks."
+        }
+      ],
+      "sources": [
+        {
+          "id": 50809671,
+          "platform": "Hacker News",
+          "title": "Wikipedia pageviews in R: statistics articles lost >50% of readers in 4 years",
+          "url": "https://news.ycombinator.com/item?id=50809671",
+          "quote": "In Google Search Console I can see that the celebrity height pages get about half of the site's impressions, but almost no clicks, because Google's AI Overview gives \"how tall is X\" directly in the search results.",
+          "engagement": "102 points · 93 comments (thread)",
+          "date": "2026-12-08"
+        },
+        {
+          "id": 50798770,
+          "platform": "Hacker News",
+          "title": "Ask HN: Google stop showing my new site after 12 days, why?",
+          "url": "https://news.ycombinator.com/item?id=50798770",
+          "quote": "There are no errors in Search Console. The site is 50 tools in 21 languages, 1160 pages. Is this a normal story for all sites, or did Google ban me?",
+          "engagement": "Ask HN post · 1 point",
+          "date": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}
