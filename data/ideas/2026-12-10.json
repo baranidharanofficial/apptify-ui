@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-10",
+  "summary": "Reddit and Bluesky were blocked today, so evidence comes from Hacker News and Apple's developer forums. Strongest themes: new developers stuck for weeks in silent Apple enrollment queues, people still unable to find a structured home for life-admin lists, and readers wanting an ebook app that doesn't die, nag, or show ads.",
+  "ideas": [
+    {
+      "id": "apple-enrollment-escalation-tracker",
+      "title": "Apple Enrollment Escalation Tracker",
+      "category": "Web app",
+      "oneLiner": "A case timeline and escalation-pack builder for developers stuck in Apple Developer Program enrollment limbo.",
+      "problem": "Founders and solo developers report enrollment sitting 'pending' for weeks while support gives only auto-replies. There is no single place to log case numbers, document submissions and follow-ups, or to see which escalation routes others actually used.",
+      "targetUsers": "Indie developers and small startups enrolling in the Apple Developer Program, especially as organizations or from outside the US.",
+      "painScore": 7,
+      "effort": "Weekend",
+      "monetization": "Free tracker with a one-time paid escalation pack (about $9) that generates dated follow-up emails, a document checklist and Feedback Assistant text; optional sponsor of community-submitted timelines.",
+      "mvp": [
+        "Case timeline with enrollment ID, case numbers and every contact logged",
+        "Document checklist by account type (individual vs organization, D-U-N-S)",
+        "Auto-generated follow-up email and Feedback Assistant drafts with correct dates",
+        "Anonymous community wait-time stats by country and account type",
+        "Reminder when a follow-up is due"
+      ],
+      "competitors": [
+        {
+          "name": "Apple Developer Forums",
+          "url": "https://developer.apple.com/forums/",
+          "gap": "Apple Developer Support replies that account matters are out of scope for the forums; threads are anecdotes with no structure or resolution tracking."
+        },
+        {
+          "name": "Generic ticket trackers (Notion, Trello)",
+          "gap": "Not tailored to Apple's process and give no wait-time benchmarks or escalation templates."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Apple ignored our developer enrollment for 47 days. Google took a day",
+          "url": "https://news.ycombinator.com/item?id=50821249",
+          "quote": "The iOS app is built and can't ship. I'm not asking for special treatment, just for someone to look at the documents Apple asked for and tell us if anything is missing.",
+          "date": "2026-12-09"
+        },
+        {
+          "platform": "Apple Developer Forums",
+          "title": "Enrollment stuck on “Your enrollment could not be completed” after ID verification, no response from Support",
+          "url": "https://developer.apple.com/forums/thread/857647",
+          "quote": "It has been about a week and nothing has changed. The enrollment page still shows the same message, and I haven’t been charged."
+        },
+        {
+          "platform": "Apple Developer Forums",
+          "title": "41 Days of Apple Developer Enrollment — I Feel Like an Unpaid Tester",
+          "url": "https://developer.apple.com/forums/thread/855226",
+          "quote": "I am now 41 days into enrolling my U.S. LLC in the Apple Developer Program, and I am beyond frustrated. I am angry.",
+          "date": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "id": "structured-life-admin-lists",
+      "title": "Life-Admin Tracker with Real Structure",
+      "category": "Mobile app",
+      "oneLiner": "A tracker for job applications, gift lists, deadlines and offers with typed fields, statuses and links, without spreadsheet or note-app tinkering.",
+      "problem": "People keep interlinked personal items (applications, gifts, deadlines, bank bonuses) in spreadsheets, which act badly as databases, or in note apps that lack enforced structure, and end up spending time on setup instead of tracking.",
+      "targetUsers": "Job seekers, deal and bonus hunters, and organized-but-not-technical people who outgrew spreadsheets.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 3 trackers; ₹149/month or ₹1,199/year for unlimited trackers, reminders and sync.",
+      "mvp": [
+        "Template trackers (job hunt, gifts, bonuses, deadlines) with typed fields",
+        "Status pipeline view and per-item reminders",
+        "Link items across trackers (gift to person to deadline)",
+        "Import from CSV or Google Sheets",
+        "Offline-first with simple sync"
+      ],
+      "competitors": [
+        {
+          "name": "Airtable",
+          "url": "https://airtable.com",
+          "gap": "Powerful but heavy; users still end up yak-shaving schemas for personal use."
+        },
+        {
+          "name": "Obsidian",
+          "url": "https://obsidian.md",
+          "gap": "Flexible, but the asker found it lacks enforced structure and good list handling."
+        },
+        {
+          "name": "Notion",
+          "url": "https://notion.so",
+          "gap": "Databases need manual setup and are slow on mobile."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you organise your knowledge?",
+          "url": "https://news.ycombinator.com/item?id=50831517",
+          "quote": "I sometimes resort to Excel, but it doesn't work that well as a database, and I end up yak-shaving too much. Gave Obsidian a shot as well, but have found that I need something that enforces more structure and can better accomodate lists.",
+          "date": "2026-12-10"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Free Bank Money – how I earned $8300 opening US bank accounts",
+          "url": "https://news.ycombinator.com/item?id=50795469",
+          "quote": "I was tired of sites that rank offers by affiliate payout, showing me promotions I wasn't actually eligible for, and keeping track of everything in a spreadsheet.",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "portable-ebook-library-reader",
+      "title": "Portable Ad-Free Ebook Reader",
+      "category": "Mobile app",
+      "oneLiner": "An ebook and comics reader that keeps your library and purchases portable so a delisted app can't strand your books.",
+      "problem": "Readers say they have searched for years for a good EPUB app, pay for one, then lose it when it is delisted, while default e-reader UIs are slow and full of ads.",
+      "targetUsers": "Heavy readers with DRM-free EPUB, PDF and CBZ libraries on Android and iOS.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "One-time ₹499 unlock, with optional paid cloud sync; no ads.",
+      "mvp": [
+        "EPUB, PDF and CBZ rendering with fast layout",
+        "Open library format (plain files) plus export of annotations and progress",
+        "Per-book typography overrides",
+        "Text-to-speech with offline voices",
+        "Backup and restore to a new phone in one step"
+      ],
+      "competitors": [
+        {
+          "name": "Platen Reader",
+          "gap": "New free open-source reader for iOS and Mac only, with early-stage feedback on TTS and controls."
+        },
+        {
+          "name": "KOReader",
+          "url": "https://koreader.rocks",
+          "gap": "Strong on Kindle but needs jailbreaking and has a utilitarian UI."
+        },
+        {
+          "name": "Kindle app",
+          "gap": "Ads on the home screen and a sluggish UI, per reader complaints."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Solitaire shows ads on Windows 11, charges $19.99 a year to remove them",
+          "url": "https://news.ycombinator.com/item?id=50829084",
+          "quote": "I've been searching for an epub reader app that didn't suck. For years. I'm willing to pay (and I even found one and paid for it, only for it to be delisted and stranded on a phone I upgraded from).",
+          "date": "2026-12-09"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Using Kindle Paperwhite first gen (5th gen) in 2026",
+          "url": "https://news.ycombinator.com/item?id=50786075",
+          "quote": "KOReader is brutally superior to the default AD-ridden UI, which besides shoving ads into your face 24/7, is sluggish and takes much longer to render everything.",
+          "date": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
