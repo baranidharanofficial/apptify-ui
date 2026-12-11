@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-11",
+  "summary": "Access was limited today (Reddit, Bluesky, X and Play Store searches were blocked or empty), so this report draws only on Hacker News threads from the last 48 hours. Strongest themes: rental-car damage disputes with no good evidence trail, people still wanting one-click newsletter unsubscribing in a modern email client, and developers juggling several AI coding agents that each forget project context.",
+  "ideas": [
+    {
+      "id": "rental-car-condition-proof-and-dispute-pack",
+      "title": "Rental Car Condition Proof & Dispute Pack",
+      "category": "Mobile app",
+      "oneLiner": "A guided pickup/return walk-around that captures tamper-evident photos and builds a dispute-ready PDF.",
+      "problem": "A 575-point HN thread on a rental-car damage-fee horror story is full of travellers saying they now photograph everything because companies bill for damage that was already there, report returned cars as stolen, or lose track of check-ins. Even a rental-company founder says inflated damage reclaim ratios are normal in the industry. Travellers take random photos, then cannot find them or prove when they were taken when a bill arrives weeks later.",
+      "targetUsers": "Occasional and frequent car-rental customers, especially travellers renting abroad, and Indian users renting self-drive cars (Zoomcar, Revv, Drivezy) who face similar damage deductions.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 1 rental per month; ₹149 / $2.99 per month or ₹799 / $9.99 per year for unlimited rentals, cloud backup and the dispute letter generator. Optional one-off 'trip pack' purchase.",
+      "mvp": [
+        "Guided 360° walk-around with on-screen angle prompts (all panels, wheels, glass, odometer, fuel gauge, interior)",
+        "Photos stamped with time, GPS and a hash, stored offline first then backed up",
+        "Side-by-side pickup vs return comparison view with manual damage markers",
+        "One-tap PDF report plus pre-written dispute letter template",
+        "Reminder to get the agent's check-in receipt and a photo of it"
+      ],
+      "competitors": [
+        {
+          "name": "Proofr",
+          "url": "https://apps.apple.com/us/app/proofr-ai-damage-scan/id6745433033",
+          "gap": "iOS-focused AI damage scan; no evidence that rental companies accept the output, and Hertz's own AI scanners reportedly override customer evidence."
+        },
+        {
+          "name": "Damage iD",
+          "url": "https://apps.apple.com/us/app/damage-id/id1024284443",
+          "gap": "Aimed at fleet and dealer workflows rather than the individual renter's dispute story."
+        },
+        {
+          "name": "Record360",
+          "url": "https://apps.apple.com/ca/app/record360/id890582784",
+          "gap": "B2B inspection tool sold to rental businesses, not to customers."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Worst Car Rental Ever (comment)",
+          "url": "https://news.ycombinator.com/item?id=50847405",
+          "quote": "I will no longer leave a car rental office without my own photos, a printed receipt, and all concerns resolved, because once you leave you are garbage at best and a defendant at worst.",
+          "engagement": "575 points · 335 comments (thread)",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Worst Car Rental Ever (comment)",
+          "url": "https://news.ycombinator.com/item?id=50846363",
+          "quote": "Damage reclaim ratio (reclaims divided by actual damage costs) above 120% is normal and celebrated as an internal KPI.",
+          "engagement": "575 points · 335 comments (thread)",
+          "date": "2026-12-10"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Worst Car Rental Ever (comment)",
+          "url": "https://news.ycombinator.com/item?id=50845344",
+          "quote": "with the big companies like Avis they will always try to charge you for damage no matter how many insurance policies you bought from them.",
+          "engagement": "575 points · 335 comments (thread)",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "private-newsletter-unsubscribe-and-triage-inbox",
+      "title": "Private One-Click Unsubscribe & Newsletter Triage",
+      "category": "Browser extension",
+      "oneLiner": "A local-first tool that finds every marketing sender in Gmail/Outlook, unsubscribes in one click and rolls the rest into a digest.",
+      "problem": "Users reviewing new email clients keep asking for the same two things: one-click unsubscribe from newsletters and local-model email classification, without sending their inbox to a third party. Existing unsubscribers have a trust problem (Unroll.me sold data) or paywall the useful parts.",
+      "targetUsers": "Gmail and Outlook users with inboxes full of promotions, privacy-conscious professionals, and freelancers who rely on email.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free scan and 10 unsubscribes; $3–5 per month or $29 per year for unlimited unsubscribes, auto-rules and digest. Lifetime licence option for the privacy-minded audience.",
+      "mvp": [
+        "Gmail/Outlook sign-in with metadata-only scan done in the browser",
+        "Sender list ranked by volume with one-click unsubscribe (List-Unsubscribe header plus fallback link follow)",
+        "Auto-archive or delete existing mail from unsubscribed senders",
+        "Weekly digest of newsletters you chose to keep",
+        "Verification that the sender actually stopped"
+      ],
+      "competitors": [
+        {
+          "name": "Leave Me Alone",
+          "url": "https://leavemealone.com",
+          "gap": "Only unsubscribes from senders that follow proper protocols, doesn't clear existing mail, and keeps rollups and screener behind the paid plan."
+        },
+        {
+          "name": "Clean Email",
+          "url": "https://clean.email/unsubscriber",
+          "gap": "Broad inbox-cleaner subscription; users who only want unsubscribing pay for much more."
+        },
+        {
+          "name": "Unroll.me",
+          "url": "https://clean.email/best-unroll-me-alternative",
+          "gap": "Trust damaged by past data-selling reports; still limited on what it can unsubscribe."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents (comment)",
+          "url": "https://news.ycombinator.com/item?id=50816845",
+          "quote": "If its possible, a filter and automation feature to unsubscribe every marketing emails would be amazing",
+          "engagement": "54 points · 35 comments (thread)",
+          "date": "2026-12-09"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Our next chapter: Thunderbird Technologies Corporation (comment)",
+          "url": "https://news.ycombinator.com/item?id=50767148",
+          "quote": "I also want modern features like local model email classification, one-click unsubscribe from newsletters...",
+          "engagement": "245 points · 179 comments (thread)",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "multi-agent-repo-context-and-handoff-board",
+      "title": "Multi-Agent Repo Context & Handoff Board",
+      "category": "Developer tool",
+      "oneLiner": "A shared, agent-agnostic notes file and MCP server so Claude Code, Codex and Cursor know the rules, past decisions and who is editing what.",
+      "problem": "Developers running several coding agents on one repo say every session starts from zero: the stated rules, why an approach was chosen and what another agent is mid-way through changing all get lost. Some build their own memory databases because they are tired of re-supplying context.",
+      "targetUsers": "Solo developers and small teams using two or more AI coding agents on the same codebase.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Open-source CLI plus MCP server; paid hosted sync and team dashboard at $8–15 per developer per month.",
+      "mvp": [
+        "Repo-local decisions and rules log in Markdown, read by any agent through MCP",
+        "Active-work claims so an agent can see which files another agent is editing",
+        "Auto-generated per-agent instruction files (CLAUDE.md, AGENTS.md, Cursor rules) from one source",
+        "Decision capture prompt at the end of a session",
+        "Simple staleness marker so old decisions can be reviewed"
+      ],
+      "competitors": [
+        {
+          "name": "midbrain",
+          "url": "https://www.midbrain.ai",
+          "gap": "General agent memory; no clear story for live coordination between agents on one repo."
+        },
+        {
+          "name": "CROW (open-source memory)",
+          "gap": "Notes-folder memory via MCP; focused on recall, not on claims or handoff between concurrent agents."
+        },
+        {
+          "name": "Antfly",
+          "url": "https://github.com/antflydb/antfly",
+          "gap": "Heavier trace-search infrastructure aimed at teams with their own servers."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you give coding agent memory accross session",
+          "url": "https://news.ycombinator.com/item?id=50798246",
+          "quote": "I switch between Claude Code, Codex and Cursor, most of the time few agents running together on the same repo. Each one starts every session knowing nothing: the rules I've stated, why we picked an approach, what another agent is in the middle of changing.",
+          "engagement": "2 points · 9 comments (thread)",
+          "date": "2026-12-07"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you give coding agent memory accross session (comment)",
+          "url": "https://news.ycombinator.com/item?id=50834077",
+          "quote": "I was continually annoyed with having to provide context (sometimes even during the same session when the LLM would forget earlier parts of the conversation).",
+          "engagement": "2 points · 9 comments (thread)",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "one-button-publish-for-non-engineer-writers",
+      "title": "One-Button Publish for Non-Engineer Writers",
+      "category": "SaaS",
+      "oneLiner": "Write in a notes app or docs editor, press publish, and get a fast custom-domain site that looks exactly like the draft.",
+      "problem": "People say friction is what kills regular publishing: static-site generators need git workflows and one device, WordPress is disliked, and self-hosting needs cognitive load. Commenters say they would pay for a stable system, and that non-engineers cannot be asked to use git.",
+      "targetUsers": "Writers, consultants, indie founders and Indian creators who want a blog or digital garden on their own domain without managing hosting.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "$5–8 per month per site with custom domain; free tier on a subdomain with a small badge.",
+      "mvp": [
+        "Publish from a Markdown folder or Google Docs/Notion page with one click",
+        "WYSIWYG match: preview equals the published page",
+        "Custom domain with automatic HTTPS",
+        "Works from phone and any device without git",
+        "Basic RSS feed and analytics"
+      ],
+      "competitors": [
+        {
+          "name": "Obsidian Publish",
+          "url": "https://obsidian.md/publish",
+          "gap": "Only for Obsidian users and priced per site; not an option for people who write elsewhere."
+        },
+        {
+          "name": "Ghost",
+          "url": "https://ghost.org",
+          "gap": "Self-hosting adds work, and managed hosting is priced above hobby-blog budgets."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "I'm funding my open source CMS with $300K (comment)",
+          "url": "https://news.ycombinator.com/item?id=50836015",
+          "quote": "I believe a big thing about creating and publishing content frequently is a low friction to do it. Ideally, you want to just create content and hit a button and have it live in a way that matches how it looked like when you created it.",
+          "engagement": "35 points · 56 comments (thread)",
+          "date": "2026-12-10"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "I'm funding my open source CMS with $300K (comment)",
+          "url": "https://news.ycombinator.com/item?id=50835940",
+          "quote": "If you build a blog for anyone that is not an engineer, they will have a hard time understanding why they can't just type and click publish. Why on earth are we requiring git workflows to non engineers?",
+          "engagement": "35 points · 56 comments (thread)",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "vet-visit-question-and-cost-planner",
+      "title": "Vet Visit Question & Cost Planner",
+      "category": "Mobile app",
+      "oneLiner": "Helps pet owners prepare for vet visits, compare estimates and decide between insurance and self-funding using their own pet's history.",
+      "problem": "A 428-point thread on rising vet prices shows owners who cannot get a straight answer on whether an expensive test will change treatment, and who cannot tell whether insurance would have paid off. They want better data to make cost decisions.",
+      "targetUsers": "Pet owners in cities where vet clinics are consolidating, including growing urban pet-owner markets in India.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free basic tracker; ₹99 / $2.99 per month for multi-pet history, estimate comparison and insurance break-even reports. Possible affiliate referrals for insurance.",
+      "mvp": [
+        "Pet profile with visit, treatment and receipt log",
+        "Pre-visit question checklist, including 'how likely is this test to change the plan?'",
+        "Estimate photo capture and line-item comparison against previous visits",
+        "Insurance vs self-funding break-even calculator using real spending history",
+        "Shareable summary for second-opinion clinics"
+      ],
+      "competitors": [
+        {
+          "name": "Insurer and calculator sites (MetLife, MiniWebtool, others)",
+          "gap": "Generic calculators, many from insurers, that do not use the owner's actual vet history or help with in-visit decisions."
+        },
+        {
+          "name": "Pawprice",
+          "url": "https://getpawprice.netlify.app",
+          "gap": "Procedure price estimator, but not a personal record or decision-support tool."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Private equity is making pet care worse, vets and owners say (comment)",
+          "url": "https://news.ycombinator.com/item?id=50843230",
+          "quote": "They'd never be able to answer a question like, \"how likely is it that doing the $1000 test that you're proposing will change our default course of action? 50%? 1%?\" I wish there was some way to get vet data, deidentify it wrt the owners, and release it to the commons so pet owners could make better decisions.",
+          "engagement": "428 points · 311 comments (thread)",
+          "date": "2026-12-10"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Private equity is making pet care worse, vets and owners say (comment)",
+          "url": "https://news.ycombinator.com/item?id=50846334",
+          "quote": "The combined cost of both stays is around $6000 total, which is coincidentally almost exactly the amount of premiums I would've paid over the 12 years I have owned him",
+          "engagement": "428 points · 311 comments (thread)",
+          "date": "2026-12-10"
+        }
+      ]
+    }
+  ]
+}
