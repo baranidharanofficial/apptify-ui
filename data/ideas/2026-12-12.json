@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-12",
+  "summary": "Reddit, X, Threads and LinkedIn were not reachable today, so this report draws only on Hacker News, and only four ideas had two or more verified sources. The strongest theme is money and rights quietly slipping away inside platforms: a GitHub Sponsors fee bug, Stripe freezing funds and charging fees it shouldn't, arbitration clauses buried in terms updates, and prepaid AI credits that stop working when a plan lapses.",
+  "ideas": [
+    {
+      "id": "payout-fee-audit-and-freeze-exposure-watchdog",
+      "title": "Payout Watchdog: fee audit and frozen-balance alerts for indie sellers",
+      "category": "SaaS",
+      "oneLiner": "Import payout reports from Stripe, GitHub Sponsors, Razorpay, Gumroad and others, flag fees that don't match the published rate, and warn when too much money sits in one processor.",
+      "problem": "Creators and small businesses trust processor accounting that they cannot audit. This week a GitHub Sponsors bug was found taking about 94% of a $1k donation, apparently since 2024, and nobody caught it because payouts are a black box. Separately, Stripe was reported charging fees on invoices paid by direct wire, and freezing a $226k balance for months with no explanation.",
+      "targetUsers": "Solo developers, open-source maintainers, freelancers and small SaaS owners who take money through one or two processors.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one processor with monthly reconciliation. Paid at roughly $9–15/month for multiple sources, scheduled audits and alerts. Optionally a one-off audit report.",
+      "mvp": [
+        "Upload or connect payout and transaction CSVs from Stripe, GitHub Sponsors, Razorpay and Gumroad",
+        "Compare the fee actually taken per transaction against the published fee schedule and flag mismatches",
+        "Highlight fees charged on payments that did not go through the processor",
+        "Balance exposure alert when more than a set amount or number of days of revenue sits in one processor",
+        "One-click evidence pack (PDF) of discrepancies to attach to a support ticket"
+      ],
+      "competitors": [
+        {
+          "name": "Baremetrics / ChartMogul",
+          "url": "https://baremetrics.com",
+          "gap": "They analyse revenue and churn from processor data and take the processor's numbers as correct. They are not built to check whether the fee deducted was right."
+        },
+        {
+          "name": "Stripe Dashboard reports",
+          "url": "https://stripe.com/docs/reports",
+          "gap": "The processor reports on itself, so a bug in its own fee logic goes unflagged, and it gives no cross-processor view."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+          "url": "https://news.ycombinator.com/item?id=50837791",
+          "quote": "apparently been live since 2024 and nobody caught it because there's no way to audit how much money actually flows through GitHub Sponsors when all the accounting is a black box.",
+          "engagement": "3084 points · 155 comments (thread)",
+          "date": "2026-12-10"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Stripe closed our account, keeping $226k we added to Global Payouts",
+          "url": "https://news.ycombinator.com/item?id=50855370",
+          "quote": "Stripe shut our account down and has held the $226k balance for 4+ months.",
+          "engagement": "40 points · 15 comments",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Stripe closed our account, keeping $226k we added to Global Payouts (comment)",
+          "url": "https://news.ycombinator.com/item?id=50859030",
+          "quote": "Despite their documentation stating explicitly otherwise stripe charged me their percent for the invoices that customers didn't pay me through Stripe.",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "tos-change-and-arbitration-opt-out-tracker",
+      "title": "Terms Change Tracker with arbitration opt-out reminders",
+      "category": "Mobile app",
+      "oneLiner": "Forward the 'we've updated our terms' emails to the app. It summarises what changed, spots arbitration and class-action waivers, and tracks the opt-out deadline with a ready-to-send letter.",
+      "problem": "Services are adding binding arbitration clauses and updating privacy policies in waves. The opt-out is usually a written notice within about 30 days, buried deep in the terms. People notice a pile of update emails, can't tell what changed and don't know that a deadline exists.",
+      "targetUsers": "Ordinary consumers and privacy-minded people with dozens of accounts, plus freelancers who rely on a few critical services.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 5 tracked services. Around ₹149/month or $2/month for unlimited tracking, diffs of terms and letter generation.",
+      "mvp": [
+        "Share-sheet or forwarding address to ingest an update email or terms URL",
+        "LLM summary of what changed, with arbitration, class-action waiver and data-sharing clauses highlighted",
+        "Extract the opt-out window and method, then set a reminder before the deadline",
+        "Generate the opt-out email or letter with the user's account details filled in",
+        "A simple list of opted-out and pending services"
+      ],
+      "competitors": [
+        {
+          "name": "Terms of Service; Didn't Read",
+          "url": "https://tosdr.org",
+          "gap": "It rates the terms of popular services but does not watch your accounts, track deadlines or help you act on an opt-out."
+        },
+        {
+          "name": "Generic subscription and privacy trackers",
+          "gap": "They focus on charges or data deletion, not on legal clauses with a time limit."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Should I opt out of arbitration in these TOS changes?",
+          "url": "https://news.ycombinator.com/item?id=50856773",
+          "quote": "The difficulty level of even getting to this piece of information borders between annoying and fully obfuscated from normal users",
+          "engagement": "1 point",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: I've noticed a sudden uptick in change in privacy policies",
+          "url": "https://news.ycombinator.com/item?id=50861423",
+          "quote": "I've received multiple notices of changes in privacy policies by various organizations I have an account with, ranging from Lyft, PayPal, Peacock, and the New York Public Library among others.",
+          "engagement": "3 points",
+          "date": "2026-12-12"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "A bill to provide for federal oversight of frontier AI (comment)",
+          "url": "https://news.ycombinator.com/item?id=50834596",
+          "quote": "I bet buried in the TOS is a binding arbitration agreement that forces users to waive their rights to file a class action suit.",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "ai-plan-credit-and-quota-ledger",
+      "title": "AI plan ledger: credits, quotas and what you lose when you cancel",
+      "category": "Web app",
+      "oneLiner": "A dashboard where you log your AI subscriptions and prepaid credits. It shows what expires, what only works on an active plan, and how fast your quota burns, so you cancel or switch at the right moment.",
+      "problem": "AI vendors change plan rules constantly. Purchased credits become unusable after you stop paying, credits get restricted to one proprietary tool, and a new model can burn a whole quota in hours. Users find out after the money is spent and end up juggling several providers by feel.",
+      "targetUsers": "Developers and power users paying for 2–4 AI subscriptions or API credit packs at once.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "Free tier for 3 providers. A $3–5/month plan adds email alerts and shared team views. Affiliate revenue is possible but would hurt trust.",
+      "mvp": [
+        "Manual entry of plan price, renewal date, credit balance and credit expiry per provider",
+        "A rule note per provider, such as 'credits only usable with an active paid plan', shown before cancelling",
+        "Alerts for credit expiry and the last day to use credits before a plan lapses",
+        "Weekly quota-burn log entered by the user, with a simple projection of when the quota runs out",
+        "Monthly cost summary across all AI tools"
+      ],
+      "competitors": [
+        {
+          "name": "Generic subscription trackers (Rocket Money, Bobby and similar)",
+          "gap": "They track the renewal charge only. They know nothing about credit rules, usage caps or per-provider cancellation traps."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Perplexity will block your purchased credits when you stop paying for a plan",
+          "url": "https://news.ycombinator.com/item?id=50837451",
+          "quote": "When my membership expired, I decided not to renew. But it comes with strings attached: I can no longer use the purchased credits.",
+          "engagement": "1 point",
+          "date": "2026-12-10"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "DeepSeek weighs $250B IPO, filing by February (comment)",
+          "url": "https://news.ycombinator.com/item?id=50856297",
+          "quote": "Then they decided to make the bulk of credits only usable via their proprietary Vibe harness. I remembered why I don't use cloud subscriptions, and cancelled.",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task (comment)",
+          "url": "https://news.ycombinator.com/item?id=50860701",
+          "quote": "It gobbled through the quota in hours which left me hanging dry when I was working with it on some data modeling.",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "ai-generated-ui-accessibility-gate",
+      "title": "A11y Gate: accessibility checks built for AI-generated UI",
+      "category": "Developer tool",
+      "oneLiner": "A CLI and CI check that runs on every AI-agent-produced page or component, fixes missing ARIA and keyboard issues, and gives a plain-language report on what a screen-reader user would hit.",
+      "problem": "AI coding agents ship far more screens, faster, and developers admit accessibility is out of sight and out of mind. Commenters worry the share of accessible pages is falling, while blind and low-vision users face barriers on most sites.",
+      "targetUsers": "Solo developers and small teams who build with AI agents (Next.js and Flutter web in particular) and have no accessibility specialist.",
+      "painScore": 4,
+      "effort": "1–2 weeks",
+      "monetization": "Open-source CLI. A paid hosted CI action and PR-comment bot at roughly $10–29/month per repo.",
+      "mvp": [
+        "CLI that runs axe-core on a local URL or Storybook and groups failures by component",
+        "Keyboard-only walkthrough check for focus order and traps",
+        "Suggested patch for common issues (labels, roles, alt text) as a diff the agent can apply",
+        "GitHub Action that comments on PRs with a pass or fail and a short screen-reader style summary",
+        "A prompt snippet to paste into agent instructions so new code starts accessible"
+      ],
+      "competitors": [
+        {
+          "name": "axe DevTools / Lighthouse / WAVE",
+          "url": "https://www.deque.com/axe/",
+          "gap": "They detect issues, but they are not designed around agent-written code loops, and many failures still need a human to interpret and fix."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "A kind thing more people should do (comment)",
+          "url": "https://news.ycombinator.com/item?id=50860226",
+          "quote": "What's the state of a11y in 2026? Are AI coding agents making things better or worse?",
+          "engagement": "90 points (thread)",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "A kind thing more people should do (comment)",
+          "url": "https://news.ycombinator.com/item?id=50860489",
+          "quote": "Developers are pretty awful about accessibility almost across the board, I think mostly just because it is out-of-sight/out-of-mind.",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "A kind thing more people should do (comment)",
+          "url": "https://news.ycombinator.com/item?id=50861612",
+          "quote": "The number one kind thing all devs can do is make their sites and app WCAG compliant so that screen readers can help blind and low vision users navigate them easily and quickly.",
+          "date": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}
