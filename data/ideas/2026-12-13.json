@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-13",
+  "summary": "A thin day: Reddit, Bluesky, Mastodon, Stack Exchange and Indie Hackers were all blocked from this environment, and Hacker News was the only platform with verifiable posts. The two themes with real evidence were parents struggling to safely repurpose old phones and tablets for kids, and developers who cannot digest the long plans AI coding agents produce. Only ideas with two or more verified sources are included.",
+  "ideas": [
+    {
+      "id": "hand-me-down-kid-device-lockdown-wizard",
+      "title": "Hand-Me-Down Kid Device Lockdown Wizard",
+      "category": "Mobile app",
+      "oneLiner": "A guided checklist that turns an old Android phone or tablet into a locked-down, ad-filtered kid device without exposing the parent's main Google account.",
+      "problem": "Parents give kids old phones and tablets to play free games, but the setup advice is scattered across forum threads. Commenters warn against signing the device into the parent's main Google account, and recommend a throwaway kid account, DNS filtering such as NextDNS, a separate network, and hiding the app store. Each step lives in a different settings screen, and none of it is verified for the specific old device.",
+      "targetUsers": "Parents of kids aged 4 to 12 who reuse old Android phones and tablets, plus relatives setting up devices for kids.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free checklist, then a one-time ₹299/$4.99 unlock for per-model profiles, DNS filter presets and a family PDF report. Optional ₹99/month for update alerts when a device stops receiving security patches.",
+      "mvp": [
+        "Step-by-step wizard: create a child Google account, remove the parent's account, set Play Store restrictions",
+        "One-tap NextDNS or other DNS blocklist setup with ad and adult-content presets",
+        "Device audit screen showing Android version, last security patch date and a risk rating",
+        "Pre-install checklist for hiding the app store and disabling sideloading, browser and in-app web views",
+        "Printable family device rules sheet"
+      ],
+      "competitors": [
+        {
+          "name": "Google Family Link",
+          "url": "https://families.google/familylink/",
+          "gap": "Reviews describe it as limited and easy to bypass. It does not audit an old device's patch level or tell you to keep the parent's account off it."
+        },
+        {
+          "name": "Qustodio / Norton Family / Bark",
+          "gap": "Paid monitoring subscriptions aimed at older kids. They do not give a one-time setup for an offline-by-default kid game device."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How unsafe are old devices?",
+          "url": "https://news.ycombinator.com/item?id=50870574",
+          "quote": "Do NOT, under any circumstances, connect them to your main Google account. If they're connected create a new account for them tomorrow. Do configure a DNS provider with a strict blocklist (e.g https://nextdns.io/ ) and put them on a seperate VLAN.",
+          "engagement": "Ask HN thread, 42 comments",
+          "date": "2026-12-12"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How unsafe are old devices?",
+          "url": "https://news.ycombinator.com/item?id=50871033",
+          "quote": "Would highly recommend looking into ways that you could keep your kids gaming devices offline by default and \"sideload\" those games so that you don't expose them to those malverts.",
+          "engagement": "Ask HN thread, 42 comments",
+          "date": "2026-12-12"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Parents of HN, how do you guide your kids into digital life?",
+          "url": "https://news.ycombinator.com/item?id=50854381",
+          "quote": "I have iPads set up with Apple Configurator and iCloud accounts tied to my family account. I'd rather get this all set up now.",
+          "engagement": "Ask HN thread, 134 comments, 259 points",
+          "date": "2026-12-11"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Parents of HN, how do you guide your kids into digital life?",
+          "url": "https://news.ycombinator.com/item?id=50860585",
+          "quote": "A PC only, parental control via NextDNS. Tiktok/Snapchat/Instagram/Discord blocked. Limited screen time on school nights.",
+          "engagement": "Ask HN thread, 134 comments, 259 points",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "ai-agent-plan-digest-and-sign-off",
+      "title": "AI Agent Plan Digest and Sign-Off",
+      "category": "Developer tool",
+      "oneLiner": "Paste or pipe an AI coding agent's plan and get a short, structured digest with decisions, risks and open questions to approve before the agent runs.",
+      "problem": "Developers say agent plans are walls of text that are hard to follow, so some skip them and review the code instead. Those who do read them rely on long manual routines such as side chats, explaining the plan back and asking for counterexamples. Nothing turns a plan into a quick, repeatable sign-off.",
+      "targetUsers": "Developers using Claude Code, Cursor, Codex CLI or similar agents, especially solo builders without a reviewer.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free local CLI with a bring-your-own-key option. A $9/month hosted version adds plan history, team templates and a sign-off log.",
+      "mvp": [
+        "Paste or pipe a plan from a markdown file and get a one-screen digest: goal, files touched, decisions, risks, assumptions",
+        "Auto-generated questions the developer must answer before approving",
+        "Plan-versus-diff check that flags files changed outside the approved plan",
+        "Saved sign-off record kept in the repo",
+        "Plain-language mode that explains jargon in the plan"
+      ],
+      "competitors": [
+        {
+          "name": "Plannotator",
+          "url": "https://plannotator.ai",
+          "gap": "Offers a PR-style annotation UI for plans. It does not condense a plan into a digest of decisions and open questions, and it does not check the final diff against the plan."
+        },
+        {
+          "name": "Built-in plan modes in coding agents",
+          "gap": "They produce the plan but leave comprehension to the reader. One commenter said the plan text made them question their own judgment."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you even read through the plan generated by LLMs?",
+          "url": "https://news.ycombinator.com/item?id=50870434",
+          "quote": "I don't read its plans and the wall of text it throws at me. I am not able to follow the logic. The more I read it, the less sense it makes.",
+          "engagement": "Ask HN thread, 6 comments",
+          "date": "2026-12-12"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you even read through the plan generated by LLMs?",
+          "url": "https://news.ycombinator.com/item?id=50867388",
+          "quote": "Open a side-chat. Go through each section, ask questions in the side chat if needed. Explain back your understanding. Challenge the design, why decisions were made. Have it challenge YOUR decisions.",
+          "engagement": "Ask HN thread, 6 comments",
+          "date": "2026-12-12"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are PRs still the right way to review AI written code?",
+          "url": "https://news.ycombinator.com/item?id=50781600",
+          "quote": "If I get a large-ish PR to review I generally go chat with the author to see if they are able to articulate what's happening in it and why. Not really reviewing code these days, but reviewing the human haha.",
+          "engagement": "Ask HN thread, 49 comments",
+          "date": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}
