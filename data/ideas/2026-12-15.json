@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-15",
+  "summary": "Reddit, X, Bluesky and Stack Exchange were blocked today, so this report is Hacker News only and shorter than usual. Themes: spreadsheet tools that choke on messy CSV imports, AI assistants that can't span several Google accounts, and ad-ridden casual games.",
+  "ideas": [
+    {
+      "id": "csv-import-preflight-in-browser",
+      "title": "CSV Import Preflight",
+      "category": "Web app",
+      "oneLiner": "Drop in any messy CSV or bank export, auto-fix encoding, delimiter and dates, filter rows, then download a clean CSV or XLSX.",
+      "problem": "Free spreadsheet apps import CSVs badly: wrong default code page, no row filtering at import, and no repeatable cleanup. People fall back to custom Python scripts just to normalise bank exports.",
+      "targetUsers": "LibreOffice and Google Sheets users, freelancers and small-business owners handling bank, store and CRM exports; personal-finance trackers.",
+      "painScore": 6,
+      "effort": "Weekend",
+      "monetization": "Free for small files; ₹199/month or $4/month Pro for large files, saved cleanup recipes and batch mode. Everything runs client-side, which is the privacy selling point.",
+      "mvp": [
+        "Auto-detect encoding, delimiter and quoting, with a live preview",
+        "Date and number locale fixer (DD/MM vs MM/DD, 1,23,456 vs 123,456)",
+        "Row filter and column pick/rename before export",
+        "Save a cleanup recipe and re-run it on next month's export",
+        "Export to clean CSV or XLSX, all processed in-browser"
+      ],
+      "competitors": [
+        {
+          "name": "Excel Power Query",
+          "url": "https://support.microsoft.com/power-query",
+          "gap": "Powerful but needs paid Excel; commenters say LibreOffice has nothing comparable at import time."
+        },
+        {
+          "name": "OpenRefine",
+          "url": "https://openrefine.org",
+          "gap": "Heavy desktop install with a steep learning curve for casual users."
+        },
+        {
+          "name": "LibreOffice Calc import dialog",
+          "gap": "Cited as horrible: legacy code page default, no filtering at import."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Record number of downloads and donations for LibreOffice (comment)",
+          "url": "https://news.ycombinator.com/item?id=50812891",
+          "quote": "I once tried to import CSV into their spreadsheet. I expected it to be nice as smooth, as this should be an already solved problem. But the experience was horrible. Nothing worked out of the box, including ancient code page being the default.",
+          "date": "2026-12-08"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech (comment)",
+          "url": "https://news.ycombinator.com/item?id=50830151",
+          "quote": "LibreOffice doesn't offer even something as simple as filtering rows by column value during import.",
+          "date": "2026-12-09"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Personal Finance in Claude (comment)",
+          "url": "https://news.ycombinator.com/item?id=50759002",
+          "quote": "Initially it just started as python scripts that normalized my bank exports and then added new records to a CSV ledger.",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "multi-google-account-ai-assistant",
+      "title": "Many-Inbox AI Assistant",
+      "category": "AI tool",
+      "oneLiner": "An assistant that works across all your Gmail, Calendar and Drive accounts (work, personal, side-project) in one chat.",
+      "problem": "AI assistants and connectors tie to one Google account. People with several inboxes and calendars can't ask a single question across them, and that blocks switching tools.",
+      "targetUsers": "Freelancers, founders and consultants with 2–5 Google accounts; Indian professionals mixing work and personal Workspace accounts.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Freemium: 2 accounts free; $8/month for unlimited accounts, daily digest and send-as rules.",
+      "mvp": [
+        "OAuth connect for multiple Google accounts with per-account scopes",
+        "Unified search and summary across inboxes and calendars",
+        "Cross-account conflict detection for events",
+        "Draft replies that send from the correct account",
+        "Read-only mode by default with explicit send approval"
+      ],
+      "competitors": [
+        {
+          "name": "Minimail",
+          "gap": "A commenter asked how it differs from existing options; positioning is unclear and it targets agents more than people."
+        },
+        {
+          "name": "Composio",
+          "url": "https://composio.dev",
+          "gap": "Developer-oriented integration layer, not a finished multi-account assistant."
+        },
+        {
+          "name": "Claude and Gemini Google connectors",
+          "gap": "Users report they are limited to a single account."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Gemini Agent (comment)",
+          "url": "https://news.ycombinator.com/item?id=50894501",
+          "quote": "I would love to use Gemini given that I have a Pixel... but multi-account access for Google is why I'm sticking with Claude.",
+          "date": "2026-12-14"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents (comment)",
+          "url": "https://news.ycombinator.com/item?id=50833784",
+          "quote": "I am really looking for a tool to handle emails and help me send them with ease. the claude connector works but it is limited to a single acc atm.",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "no-ads-pay-once-solitaire-pack",
+      "title": "Quiet Cards",
+      "category": "Mobile app",
+      "oneLiner": "A polished Flutter solitaire pack with no ads, no tracking and a single one-time purchase.",
+      "problem": "Microsoft's Solitaire now shows ads and charges $19.99 a year to remove them. Users hit unskippable full-screen ads, and people looking for a pay-once, ad-free version for family members struggle to find one.",
+      "targetUsers": "Older adults and casual players who play card games daily, and the family members who set up their phones.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "Free with Klondike; one-time ₹149–₹299 unlock for all variants, themes and stats. No subscription.",
+      "mvp": [
+        "Klondike with draw-1 and draw-3 plus undo",
+        "Large-card accessibility mode and high-contrast themes",
+        "Spider and FreeCell as unlockable variants",
+        "Offline play, no analytics SDKs",
+        "Daily deal with a local streak counter"
+      ],
+      "competitors": [
+        {
+          "name": "Microsoft Solitaire Collection",
+          "gap": "Ads plus a $19.99/year subscription to remove them."
+        },
+        {
+          "name": "Solitaired",
+          "url": "https://solitaired.com",
+          "gap": "Web-based and ad-supported; one commenter moved there after an unskippable ad."
+        },
+        {
+          "name": "Free Solitaire (Steam)",
+          "gap": "Free and ad-free, but PC-only, so the mobile gap remains."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Solitaire shows ads on Windows 11, charges $19.99 a year to remove them (comment)",
+          "url": "https://news.ycombinator.com/item?id=50826763",
+          "quote": "I started playing this on win 11 to pass time and keep the brain active,had ads below and right of it, fine, got hit with a full screen unskipabke ad, uninstalled immediately.",
+          "date": "2026-12-09"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What are you working on? (December 2026) (comment)",
+          "url": "https://news.ycombinator.com/item?id=50885791",
+          "quote": "building a free solitaire app for my wife since she can't find a proper solitaire app that's just free or costs a one time payment that doesn't have ads",
+          "date": "2026-12-14"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Solitaire shows ads on Windows 11, charges $19.99 a year to remove them (comment)",
+          "url": "https://news.ycombinator.com/item?id=50826876",
+          "quote": "Twenty? A year? Bah. Even when I sold shareware for that, it was to buy forever.",
+          "date": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}
