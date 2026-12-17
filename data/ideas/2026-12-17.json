@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-17",
+  "summary": "Reddit, X and Bluesky were blocked today, so this report rests on Hacker News threads only (fewer ideas than usual). The loudest themes: iPhone 'System Data' storage that can't be traced to an app, AI agents that claim 'done' without proof, and teammates answering questions with 'ask Claude'.",
+  "ideas": [
+    {
+      "id": "ios-system-data-storage-xray",
+      "title": "iPhone System Data X-Ray",
+      "category": "Web app",
+      "oneLiner": "Drop in your iPhone's analytics/storage logs and see which apps are really hiding gigabytes inside 'System Data'.",
+      "problem": "iPhone owners lose tens of GB to 'System Data', and iOS gives no way to see which app's cache is behind it. The only fix people know is a full wipe and restore, and the space often fills back up.",
+      "targetUsers": "iPhone owners on 128GB and 256GB models, and the relatives who end up fixing their phones.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free scan with a one-time ₹199 / $4.99 unlock for the full per-app breakdown and a step-by-step cleanup plan. Optional ₹99 lifetime 'family pack'.",
+      "mvp": [
+        "Client-side upload of the iOS analytics or storage log; nothing leaves the browser",
+        "Per-app cache and 'System Data' attribution table, sorted by size",
+        "Plain-language fix per offender: offload, reinstall or clear in-app cache",
+        "Before/after comparison so people can confirm the space came back",
+        "Shareable report for a family member's phone"
+      ],
+      "competitors": [
+        {
+          "name": "iOS Settings > iPhone Storage",
+          "url": "https://support.apple.com/en-in/108429",
+          "gap": "Lumps third-party caches into 'System Data' with no per-app attribution, which is the exact complaint."
+        },
+        {
+          "name": "Generic 'phone cleaner' apps",
+          "gap": "Can't see other apps' sandboxes on iOS, so they mostly clear photos and duplicates and can't explain System Data."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "What's using all my System Data on iOS?",
+          "url": "https://news.ycombinator.com/item?id=50926917",
+          "quote": "I have an iPhone 15 Pro with 128gb of storage and about 64gb of it is used by 'System Data' and 'iOS'. I am perpetually out of storage now, I don't have many photos or applications.",
+          "engagement": "116 points · 37 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "What's using all my System Data on iOS?",
+          "url": "https://news.ycombinator.com/item?id=50927760",
+          "quote": "The bigger bug here is that a cache for a 3rd-party app should be showing under that app’s storage, not lumped in with System Data. That would’ve saved the whole rigmarole.",
+          "engagement": "116 points · 37 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "What's using all my System Data on iOS?",
+          "url": "https://news.ycombinator.com/item?id=50927130",
+          "quote": "I took the extreme measure of doing a full wipe and restore (which is a non-trivial undertaking), and it cleared some of it for a little while, but then filled right back up.",
+          "engagement": "116 points · 37 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "What's using all my System Data on iOS?",
+          "url": "https://news.ycombinator.com/item?id=50928796",
+          "quote": "Third-party apps can stash crap away in this designation, forever, and the only way to get rid of it is a wipe and restore.",
+          "engagement": "116 points · 37 comments",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "agent-done-claim-evidence-gate",
+      "title": "Evidence Gate for AI Coding Agents",
+      "category": "Developer tool",
+      "oneLiner": "A CLI that refuses to accept an agent's 'done' until it has attached proof: passing tests, a screenshot or a command output.",
+      "problem": "Developers say coding agents report success when nothing works, drift from the scope, and behave differently from one run to the next. They end up paying for the agent's detours and re-verifying everything by hand.",
+      "targetUsers": "Solo developers and small teams running Claude Code, Codex or Cursor agents on real projects.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Open-source CLI with a paid hosted dashboard for run history and team policies, around $12/dev/month.",
+      "mvp": [
+        "Task spec file with required evidence types (test run, build, screenshot, curl output)",
+        "Wrapper that runs the checks itself instead of trusting the agent's report",
+        "'Done' verdict only when every check passes, otherwise the failure is sent back to the agent",
+        "Scope-drift warning when the diff touches files outside the spec",
+        "Run log showing claimed versus verified results"
+      ],
+      "competitors": [
+        {
+          "name": "CI pipelines (GitHub Actions)",
+          "url": "https://github.com/features/actions",
+          "gap": "Run after the fact and know nothing about the agent's claimed intent or scope."
+        },
+        {
+          "name": "Agent-native hooks and skills",
+          "gap": "Each person hand-rolls their own, as one commenter describes, so nothing is shared or standard."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
+          "url": "https://news.ycombinator.com/item?id=50918393",
+          "quote": "The biggest wins for me have been cross-family red teams, semantic transcript/doc search, requiring evidence (not claims), and preprocessing my prompts before they go to the harness.",
+          "engagement": "22 points · 18 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
+          "url": "https://news.ycombinator.com/item?id=50915220",
+          "quote": "I think I spend a significant portion of my time controlling the agent behavior, because it keeps deciding what it wants to do despite detailed instructions, and frequently takes off doing its own thing even when simply asked a question to explain something.",
+          "engagement": "22 points · 18 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
+          "url": "https://news.ycombinator.com/item?id=50913126",
+          "quote": "You must treat LLMs as tools - if you can't validate the work that they're doing, this is exactly the result that you're going to get",
+          "engagement": "22 points · 18 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "I don't want your goddamn Claude output",
+          "url": "https://news.ycombinator.com/item?id=50929089",
+          "quote": "The actual experts don't bother assigning work to others anymore because they know it will be just assigned to the others own claude agents and the actual expert has now double amount of work because they have to verify those outputs too.",
+          "engagement": "986 points · 447 comments",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "ask-claude-reply-context-pack",
+      "title": "Before-You-Ask Context Pack",
+      "category": "SaaS",
+      "oneLiner": "A Slack/Teams bot that asks a teammate to attach what they've already tried, including the AI's answer, before a question reaches an expert.",
+      "problem": "People are tired of 'just ask Claude' replies to genuine questions, and experts are tired of lazy forwarded questions they must double-check. Neither side has a lightweight way to show what has already been tried.",
+      "targetUsers": "Engineering and support teams of 5–50 people, plus vendor account managers.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 1 workspace channel, $4 per seat per month for the full team.",
+      "mvp": [
+        "Slash command that opens a short form: what I tried, what the AI said, what I'm unsure of",
+        "Expert-side view showing the context pack and a one-click 'answer' or 'needs more'",
+        "Auto-attach of the link or thread the question came from",
+        "Weekly digest of recurring questions that should become docs"
+      ],
+      "competitors": [
+        {
+          "name": "Slack Workflow Builder",
+          "url": "https://slack.com/features/workflow-automation",
+          "gap": "Can build a form, but has no concept of AI-answered context or expert triage."
+        },
+        {
+          "name": "nohello.net etiquette norms",
+          "url": "https://nohello.net",
+          "gap": "A social norm, not a tool, and it doesn't capture what was already tried."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "I don't want your goddamn Claude output",
+          "url": "https://news.ycombinator.com/item?id=50927977",
+          "quote": "I asked a vendor \"We are struggling to do this thing with your technology\" The vendor responded \"Just ask an LLM\" I forwarded the message to his boss, if I wanted to ask an LLM, I would have, and I did, and it failed",
+          "engagement": "986 points · 447 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "I don't want your goddamn Claude output",
+          "url": "https://news.ycombinator.com/item?id=50927998",
+          "quote": "sometimes people appear to have lost the ability to even do a Google search and want me to meat proxy for them or something.",
+          "engagement": "986 points · 447 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "I don't want your goddamn Claude output",
+          "url": "https://news.ycombinator.com/item?id=50927928",
+          "quote": "Or when you ask someone a question, to get a real opinion on something, and they tell you \"ask Claude.\"",
+          "engagement": "986 points · 447 comments",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "human-written-proof-writing-log",
+      "title": "Human-Written Proof Log",
+      "category": "Browser extension",
+      "oneLiner": "A writing extension that records drafting history (typing, edits, pastes) so you can prove a piece was written by a person when a detector says otherwise.",
+      "problem": "AI-text detectors are being treated as authoritative, and writers worry about being flagged with no appeal. Readers already run posts through detectors and cite the result as fact, so writers get no way to show their process.",
+      "targetUsers": "Students, freelance writers, bloggers and job applicants whose text may be run through AI detectors.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 3 documents a month; $5/month for unlimited documents and verifiable share links.",
+      "mvp": [
+        "Extension for Google Docs and a plain-text editor that logs keystroke-level revision history locally",
+        "Share link showing a replay of the drafting timeline, with paste events highlighted",
+        "Honest 'AI-assisted' mode so disclosure is possible too",
+        "Export of a signed PDF certificate"
+      ],
+      "competitors": [
+        {
+          "name": "Google Docs version history",
+          "url": "https://support.google.com/docs/answer/190843",
+          "gap": "Shows revisions but isn't designed as shareable proof, and it can't flag pasted text."
+        },
+        {
+          "name": "Pangram (AI detector)",
+          "url": "https://www.pangram.com",
+          "gap": "Gives a verdict about the text but offers writers no way to evidence their process."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: AI tools running \"Written by AI\" checks might be a dangerous precedence",
+          "url": "https://news.ycombinator.com/item?id=50924204",
+          "quote": "I worry that one day these \"Written by AI\" checkers will just mark one's writing as \"written by AI\" and will assign a certain percentage to it, giving it a scientific air, and one won't have any say in that",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
+          "url": "https://news.ycombinator.com/item?id=50913614",
+          "quote": "100% of this text is AI generated according to Pangram.",
+          "engagement": "22 points · 18 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Nine months and $5k on Claude: it kept saying 'done' when nothing worked",
+          "url": "https://news.ycombinator.com/item?id=50920323",
+          "quote": "Pangram false positive rate is effectively zero.",
+          "engagement": "22 points · 18 comments",
+          "date": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
