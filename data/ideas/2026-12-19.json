@@ -1,0 +1,369 @@
+{
+  "date": "2026-12-19",
+  "summary": "Reddit, X and Bluesky were unreachable today, so every source below is a verified Hacker News comment. The strongest theme is platform dependence anxiety: people reacting to Google suspending a whole GCP project and ending Gmail \"Send as\" want a realistic way to get out of, or survive losing, one provider. Close behind are self-hosters wanting heir-proof photo backups and a bucket-friendly photo viewer, and developers worried about unowned vibe-coded internal tools.",
+  "ideas": [
+    {
+      "id": "google-lockout-exit-readiness-planner",
+      "title": "Google Lockout Exit-Readiness Planner",
+      "category": "Web app",
+      "oneLiner": "Scan your Google Takeout and sign-in footprint, then get a step-by-step plan to survive a surprise account suspension or leave Gmail on your own terms.",
+      "problem": "Fresh stories of Google suspending an entire GCP project over a suspected terms violation, plus the Gmail \"Send as\" scare, pushed many people to say they cannot afford a lockout. They want data export and an exit path, but migration feels like a big hassle: shared calendars, logins that use Google sign-in, domain mail and old accounts all have to move.",
+      "targetUsers": "Freelancers, small-business owners and indie developers who run business email, calendars and cloud projects on one Google account.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free scan with a one-time $19 'Exit Plan' PDF and checklist export; $4/month for scheduled Takeout reminders, export verification and a quarterly 'is my backup restorable' check; $49 agency plan for advising clients.",
+      "mvp": [
+        "Upload a Google Takeout index (or paste a service list) and show what you depend on: mail, calendar, Drive, Photos, 'Sign in with Google' accounts",
+        "Blast-radius score: which business tools, domains and logins break if the account is suspended tomorrow",
+        "Generated migration checklist per target (Fastmail, Proton, self-host) including shared-calendar and send-as gotchas",
+        "Scheduled export reminders plus a check that the last Takeout archive opens and is complete",
+        "Printable 'if I am locked out' sheet listing backup email, domain registrar and recovery contacts"
+      ],
+      "competitors": [
+        {
+          "name": "Google Takeout",
+          "url": "https://takeout.google.com",
+          "gap": "Exports data but gives no dependency map, no restore verification and no migration plan; it is no help once the account is already suspended."
+        },
+        {
+          "name": "Mail-migration services and provider import tools",
+          "gap": "Move mailboxes but ignore shared calendars, 'Sign in with Google' logins and domain DNS; that scattered work is what users call hassle."
+        },
+        {
+          "name": "Password managers",
+          "gap": "List logins but do not tell you which ones hang off a Google identity or what breaks in what order."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+          "url": "https://news.ycombinator.com/item?id=50939379",
+          "quote": "There should be human review, and if a customer's services are terminated, they should have the ability to download all their data.",
+          "engagement": "Thread: 198 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+          "url": "https://news.ycombinator.com/item?id=50939833",
+          "quote": "At the very least you should be able to extract all of your data.",
+          "engagement": "Thread: 198 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+          "url": "https://news.ycombinator.com/item?id=50939843",
+          "quote": "Cannot afford to get locked out of Google Workspace and not even have a human to reach out to.",
+          "engagement": "Thread: 198 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50958504",
+          "quote": "I suspect one day nonzero chance google will suspend my account incorrectly. So i am prepared for it.",
+          "engagement": "Thread: 63 comments",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Gmail \"Send as\" for third-party accounts is staying",
+          "url": "https://news.ycombinator.com/item?id=50952864",
+          "quote": "I wouldn't have switched if they walked it back earlier though - it was too much hassle.",
+          "engagement": "Thread: 195 comments",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Gmail \"Send as\" for third-party accounts is staying",
+          "url": "https://news.ycombinator.com/item?id=50957031",
+          "quote": "I could migrate the calendar to Fastmail, but that just flips the problem.",
+          "engagement": "Thread: 195 comments",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "self-hosted-photo-heir-mode",
+      "title": "Heir Mode for Self-Hosted Photo and Family Libraries",
+      "category": "Web app",
+      "oneLiner": "Generates and keeps current a plain-language recovery pack so a non-technical spouse or relative can restore a self-hosted photo library if you are gone.",
+      "problem": "Self-hosters love tools like Immich but admit the family has no way to recover the photos if the admin dies or disappears. Backup and restore means stopping containers and custom scripts, and a one-off letter in a safe goes stale as the setup changes.",
+      "targetUsers": "Self-hosting hobbyists and homelab owners whose family photos, documents and passwords live on a home server or NAS.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one library; $3/month or $29/year for auto-updating packs, a yearly 'restore drill' reminder and a dead-man's-switch release to named contacts.",
+      "mvp": [
+        "Questionnaire plus optional config-file import that lists services, storage locations, backup targets and who holds the keys",
+        "Plain-language PDF/printable 'if I am gone' guide with exact restore steps and links to the human-readable folder copy",
+        "Staleness tracker that flags when the setup changed since the pack was generated",
+        "Yearly restore-drill reminder and checklist",
+        "Dead-man's-switch email release to chosen contacts after N days without a check-in"
+      ],
+      "competitors": [
+        {
+          "name": "Immich / FUTO Backups",
+          "url": "https://immich.app",
+          "gap": "Hosted backups are arriving, but users still describe restore as admin-only work and have no 'spouse mode'."
+        },
+        {
+          "name": "Bitwarden Emergency Access",
+          "url": "https://bitwarden.com",
+          "gap": "Hands over passwords but not an explained recovery runbook for a self-hosted stack."
+        },
+        {
+          "name": "Generic estate and legacy-planning tools",
+          "gap": "Cover accounts and wills, not how to restart a Docker-based photo server."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50959654",
+          "quote": "They really need to build a “my spouse died and I’m not an IT person” mode or backup system.",
+          "engagement": "Thread: 63 comments",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50960417",
+          "quote": "I was brainstorming this the other day and I think I'll just set up an external HDD where important stuff gets copied to, unencrypted [0], with a \"death book\" that essentially says \"In the event of my death, just smash everything else besides this drive\"",
+          "engagement": "Thread: 63 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50959873",
+          "quote": "My setup changes often enough that \"a letter in a safe deposit box\" isn't a good solution (I'd have to go often)",
+          "engagement": "Thread: 63 comments; written by a FUTO employee",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "bucket-photo-viewer-with-private-cull",
+      "title": "Bucket Photo Viewer with On-Device Photo Cull",
+      "category": "Mobile app",
+      "oneLiner": "A Flutter gallery that browses photos stored in your own S3/Backblaze bucket without surprise egress bills, plus an on-device assistant that suggests which shots to delete.",
+      "problem": "People dump photos in cheap object storage but have no good front end that is egress-aware. Others want AI help deciding what to cull but will not upload their library to a big AI provider and lack hardware for local models.",
+      "targetUsers": "Privacy-minded photographers and families who keep libraries in Backblaze B2, S3 or similar and are leaving Google Photos.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free viewer; $6 one-time Pro unlock for cull suggestions, multi-bucket and offline thumbnails cache; no subscription needed because processing runs on-device.",
+      "mvp": [
+        "Connect any S3-compatible bucket and browse by date with thumbnail caching to limit egress",
+        "Local thumbnail/metadata index so most browsing never hits the bucket",
+        "On-device duplicate, blur and near-identical burst detection with a review queue",
+        "Batch delete or move to an 'archive' prefix with undo",
+        "Cost meter that estimates egress per session"
+      ],
+      "competitors": [
+        {
+          "name": "Ente",
+          "url": "https://ente.io",
+          "gap": "Supports external encrypted S3 storage, but is its own storage-and-sync system rather than a viewer for photos already sitting in a bucket."
+        },
+        {
+          "name": "Immich",
+          "url": "https://immich.app",
+          "gap": "Needs a server; commenters question Android backup reliability and the new paid backup direction."
+        },
+        {
+          "name": "rclone mount",
+          "gap": "Works, but a generic gallery over a mount can cause the unnecessary egress charges one commenter fears."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50960410",
+          "quote": "Is there a good solution for \"I dump all my photos on Backblaze and need a frontend to view them\"? I know I can use rclone to locally mount it, etc.; but if an app isn't designed for that, it could cause unnecessary egress charges.",
+          "engagement": "Thread: 63 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50960118",
+          "quote": "Is there a privacy-friendly way to let an AI handle which photos to cull/ discard without uploading everything to OpenAI etc.? Don't have hardware to run local models.",
+          "engagement": "Thread: 63 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Immich v4.0",
+          "url": "https://news.ycombinator.com/item?id=50959699",
+          "quote": "I picked Ente because it allows external, encrypted S3 storage. My photo library is larger than the hard disk of my VPS, so photos live in a Backblaze B2 bucket.",
+          "engagement": "Thread: 63 comments",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "vibe-coded-internal-tool-registry",
+      "title": "Internal Tool Registry for Vibe-Coded Team Apps",
+      "category": "SaaS",
+      "oneLiner": "A lightweight registry that tracks who built each internal AI-made tool, who actually uses it, what it depends on and whether it is still safe to run.",
+      "problem": "Teams now share tools their managers or colleagues vibe-coded. Owners fear one tool exposing the whole infrastructure, authors forget how their own tool works, and nobody can say which tools are really used rather than merely mandated.",
+      "targetUsers": "Engineering leads and ops/IT staff at 10–200 person companies where non-engineers now ship internal tools.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "$29/month per workspace for up to 25 tools, $99/month for unlimited, plus a free tier with 3 tools.",
+      "mvp": [
+        "Register a tool by repo or URL with owner, purpose and data it touches",
+        "Usage pings via a tiny snippet or log import showing real users per tool",
+        "Dependency and secret scan with weekly 'needs update' alerts",
+        "Auto-generated one-page 'how this works' doc from the repo",
+        "Sunset flag and owner-left alert when nobody uses or maintains a tool"
+      ],
+      "competitors": [
+        {
+          "name": "Backstage (service catalogs)",
+          "url": "https://backstage.io",
+          "gap": "Built for engineering-managed services; heavy for small teams with ad-hoc tools made by non-engineers."
+        },
+        {
+          "name": "Retool / internal-tool platforms",
+          "gap": "Host the tools but are not a neutral inventory of apps built elsewhere, and do not report real adoption."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+          "url": "https://news.ycombinator.com/item?id=50915474",
+          "quote": "The biggest fear is a random tool someone creates giving an attacker shell access to our whole infrastructure.",
+          "engagement": "Thread: 429 points · 344 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+          "url": "https://news.ycombinator.com/item?id=50932392",
+          "quote": "Follow up question: Is there data available that shows how much tools/skills are being used and by whom",
+          "engagement": "Thread: 429 points · 344 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+          "url": "https://news.ycombinator.com/item?id=50920053",
+          "quote": "What shits me is when it is something you wrote (vibed or not) and you go back to it after a while and can't remember exactly how it worked because there is a trick or detail not properly explained or documented.",
+          "engagement": "Thread: 429 points · 344 comments",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "ad-free-osm-driving-navigation",
+      "title": "Ad-Free Driving Navigation on OpenStreetMap",
+      "category": "Mobile app",
+      "oneLiner": "Turn-by-turn driving navigation with no ads and no account, built on OpenStreetMap data, that also works on Android Auto.",
+      "problem": "People who want to leave Google Maps find that driving navigation alternatives are either paid or ad-supported, and the decent ones lack Android Auto support.",
+      "targetUsers": "Privacy-focused Android drivers and de-Googlers who still need reliable car navigation.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "$15 one-time or $2/month for live traffic and offline region packs; free basic routing.",
+      "mvp": [
+        "Offline OSM turn-by-turn routing for one region first",
+        "No-account, no-ads policy with local-only history",
+        "Android Auto projection for the navigation screen",
+        "Search with saved places and import from Google Maps lists",
+        "Community-sourced speed-camera and road-closure reports"
+      ],
+      "competitors": [
+        {
+          "name": "Magic Earth",
+          "url": "https://www.magicearth.com",
+          "gap": "Described by a user as decent, yet lacking something better that works with Android Auto."
+        },
+        {
+          "name": "Organic Maps / OsmAnd / CoMaps",
+          "gap": "Free OSM options; a commenter still says that every alternative they tried was paid or showed ads."
+        },
+        {
+          "name": "Google Maps",
+          "url": "https://maps.google.com",
+          "gap": "Remains the default because alternatives miss on driving polish."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+          "url": "https://news.ycombinator.com/item?id=50941098",
+          "quote": "The only service I haven't found a good non-google alternative to is Google maps for driving. When I searched, every maps app was paid or had ads (even ones that just use openstreetmap data), so at that point may as well use Google maps.",
+          "engagement": "Thread: 198 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google Search now forcing login after 30 results",
+          "url": "https://news.ycombinator.com/item?id=50955057",
+          "quote": "I use magic earth for maps. It's decent but I wish there was something better that also worked with android auto.",
+          "engagement": "Thread: 303 comments",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "unassisted-practice-reps",
+      "title": "Unassisted Practice Reps for Developers",
+      "category": "Mobile app",
+      "oneLiner": "A daily 15-minute no-AI exercise generator and streak tracker that keeps your core skills sharp while you use AI tools at work.",
+      "problem": "Developers say heavy AI use is making them worse at recall and problem solving, and the advice they get is to practice without assistance. Nothing tells them what to practice or holds them to it.",
+      "targetUsers": "Working developers and students who rely on coding assistants and worry about skill atrophy.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free daily rep; $4/month for custom skill tracks, spaced repetition and team leaderboards; $2/seat/month for teams.",
+      "mvp": [
+        "Pick topics from your stack and get one daily unassisted exercise with a timer",
+        "Self-rating plus spaced repetition on weak spots",
+        "'No-AI project' mode with weekly milestone check-ins",
+        "Streaks and a monthly skills report",
+        "Reading queue for the fundamentals (RFCs, systems papers) with progress"
+      ],
+      "competitors": [
+        {
+          "name": "LeetCode / Exercism",
+          "gap": "Generic problem banks; not personalised to your own stack or framed around AI-atrophy."
+        },
+        {
+          "name": "Anki",
+          "gap": "Flexible but manual; you must build your own decks and plan."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do I stop getting dumber",
+          "url": "https://news.ycombinator.com/item?id=50921525",
+          "quote": "If you don't practice the important things, you end up not learning what you need.",
+          "engagement": "Thread: 678 points · 467 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do I stop getting dumber",
+          "url": "https://news.ycombinator.com/item?id=50915458",
+          "quote": "Give yourself a hard project and try to accomplish it without using an LLM or googling for the answer.",
+          "engagement": "Thread: 678 points · 467 comments",
+          "date": "2026-12-16"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do I stop getting dumber",
+          "url": "https://news.ycombinator.com/item?id=50912527",
+          "quote": "I actually have a personal enrichment agent. It's nominally a task tracker, but I've found that it can task track things that make me better.",
+          "engagement": "Thread: 678 points · 467 comments"
+        }
+      ]
+    }
+  ]
+}
