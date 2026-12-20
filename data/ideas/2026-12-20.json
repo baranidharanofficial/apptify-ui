@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-20",
+  "summary": "Access was limited today: only Hacker News was reachable (Reddit, Bluesky and several other hosts were blocked), so this is a short report built only from verified HN threads. Strongest themes: false-positive AI safeguard refusals stalling developers, fear of registrar and platform lockouts, and CI/CD credentials as the weak link after a fresh breach.",
+  "ideas": [
+    {
+      "id": "safeguard-refusal-auto-fallback-router",
+      "title": "Refusal Router: auto-retry coding-agent prompts on another model when safeguards fire",
+      "category": "Developer tool",
+      "oneLiner": "A local proxy for coding agents that detects safeguard/classifier refusals and transparently re-runs the turn on a fallback model, so work never stalls.",
+      "problem": "Developers in biomedical, embedded, security and local-AI work report that a hosted model's safeguards flag benign sessions, block the whole conversation with an opaque message, and behave non-deterministically. Today the only fix is to notice the block, switch model by hand and re-paste context.",
+      "targetUsers": "Developers and researchers who rely on a hosted coding agent for bio, embedded, reverse-engineering or hardware work and cannot afford stalled sessions.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free open-source CLI proxy; paid hosted version at about $8/month with shared refusal-pattern rules and a team dashboard.",
+      "mvp": [
+        "OpenAI/Anthropic-compatible local proxy that agents point at",
+        "Refusal and safeguard-flag detector (message patterns plus stop reasons)",
+        "Configurable fallback chain with per-project rules (e.g. bio code goes to model B)",
+        "Context carry-over so the retried turn keeps the conversation",
+        "Log of every refusal and reroute with a one-click export"
+      ],
+      "competitors": [
+        {
+          "name": "OpenRouter / LiteLLM",
+          "url": "https://openrouter.ai",
+          "gap": "Route on errors, latency and cost, but are not built to recognise a classifier refusal inside an otherwise successful response."
+        },
+        {
+          "name": "Manual model switching in the agent",
+          "gap": "Needs the user to notice the block, switch and rebuild context every time."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+          "url": "https://news.ycombinator.com/item?id=50968353",
+          "quote": "Opus 5.5 just refuses to touch any of my code with a stick. I only get a message saying the safeguards flagged my session",
+          "engagement": "1125 points · 372 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Opus 5.5 refuses to work on any “biology-adjacent” code",
+          "url": "https://news.ycombinator.com/item?id=50968674",
+          "quote": "I don't do any bio stuff, but for low-level development Claude has been sort of impossible to use because any kind of review would get flagged as \"[cyber]\".",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+          "url": "https://news.ycombinator.com/item?id=50933634",
+          "quote": "The part that makes these false-positive refusals so frustrating is how non-deterministic they are.",
+          "engagement": "754 points · 351 comments (thread)",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "domain-registrar-lockout-watchdog",
+      "title": "Domain Watchdog: registrar lock, auth-code and transfer-state monitor with an evidence log",
+      "category": "SaaS",
+      "oneLiner": "Monitors your domains' RDAP/WHOIS status, registrar lock, nameservers and expiry, and keeps a timestamped evidence log you can hand to ICANN if a registrar traps you.",
+      "problem": "People now treat their own domain as the lifeline out of platform lockouts, yet a failed transfer can leave the domain stuck at a registrar that locks the account and withholds the auth code, with ICANN complaints taking weeks. There is no tool that watches transfer state and builds the paper trail for you.",
+      "targetUsers": "Indie developers, small business owners and families who run email and sites on their own domains.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 3 domains; $4/month for unlimited domains, SMS/WhatsApp alerts and evidence-pack PDF export.",
+      "mvp": [
+        "Add domains and poll RDAP for status codes, registrar, nameservers and expiry",
+        "Alert on any change in transfer lock, status or registrant data",
+        "Pre-transfer checklist: unlock, auth code, contact email, 60-day lock rules",
+        "Evidence log with timestamps and screenshots uploaded by the user",
+        "Template ICANN transfer-complaint draft pre-filled from the log"
+      ],
+      "competitors": [
+        {
+          "name": "UptimeRobot domain expiry monitoring",
+          "url": "https://uptimerobot.com",
+          "gap": "Tracks expiry only, not transfer state, lock changes or dispute evidence."
+        },
+        {
+          "name": "Registrar dashboards (Cloudflare, Namecheap)",
+          "gap": "Show state only for domains already with them, which is useless when the registrar itself is the problem."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+          "url": "https://news.ycombinator.com/item?id=50962809",
+          "quote": "After the transfer, Wix refunded the transaction and blocked my new and only account, with only activity on it - domain transfer.",
+          "engagement": "1096 points · 333 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Wix refunded my com domain transfer",
+          "url": "https://news.ycombinator.com/item?id=50963665",
+          "quote": "People should stop putting all their eggs in one basket, knowing how these tech companies behave.",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: Google disabled my company's billing mail out of the blue",
+          "url": "https://news.ycombinator.com/item?id=50936987",
+          "quote": "I immediately bought a domain and shifted all important email to go to that domain. If I ever get locked out, I may lose the email (working on backups) but I won't lose the entire address.",
+          "engagement": "772 points · 351 comments (thread)",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "one-shot-deploy-approval-tokens",
+      "title": "Deploy Gate: one-time, human-approved tokens for CI/CD deploys",
+      "category": "Developer tool",
+      "oneLiner": "A GitHub Action plus small service that mints a single-use, scope-pinned deploy credential only after a named human approves that exact build.",
+      "problem": "After another breach where hijacked CI accounts reached a signing key, engineers are pointing out that CI/CD is the one place with permanently valid, powerful tokens. They want a second factor and per-deploy credentials, but stitching it together from OIDC and environment approvals is manual.",
+      "targetUsers": "Small engineering teams and solo maintainers shipping packages or infrastructure from GitHub Actions.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free for public repos; $19/month per team for private repos, audit log and Slack/WhatsApp approvals.",
+      "mvp": [
+        "GitHub Action that requests a deploy token for a specific commit SHA",
+        "Approval by phone push/passkey from a named approver",
+        "Token valid for one use, pinned to the approved artifact hash",
+        "Immutable audit trail of who approved what",
+        "Adapters for npm/PyPI publish and cloud deploy"
+      ],
+      "competitors": [
+        {
+          "name": "GitHub OIDC and environment required reviewers",
+          "url": "https://docs.github.com/actions",
+          "gap": "Short-lived tokens exist, but approval is not bound to a single artifact and use, and setup is manual per cloud."
+        },
+        {
+          "name": "Sigstore / trusted publishing",
+          "gap": "Proves provenance but does not add a human second factor at deploy time."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Redis confirms GitHub breach: Hijacked accounts hit signing key",
+          "url": "https://news.ycombinator.com/item?id=50957911",
+          "quote": "To me, there should be a one time use type token that is generated from the security context of the person who approves the build or deploy.",
+          "engagement": "350 points (thread)",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Redis confirms GitHub breach: Hijacked accounts hit signing key",
+          "url": "https://news.ycombinator.com/item?id=50957396",
+          "quote": "It seems like a second factor for secrets will need to become a standard practice, at least for anything with sensitive read/write",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Redis confirms GitHub breach: Hijacked accounts hit signing key",
+          "url": "https://news.ycombinator.com/item?id=50959006",
+          "quote": "Part of a CI's workload should be the sender's identity so CI runs on behalf of that user. The token can be short lived and tightly scoped.",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "topic-mute-for-hn-and-feeds",
+      "title": "Mute Topics: hide whole subjects from Hacker News and other link feeds",
+      "category": "Browser extension",
+      "oneLiner": "A browser extension that hides stories (and optionally their comment pages) by topic using on-device classification, with per-topic snooze.",
+      "problem": "Long-time HN readers say AI stories dominate the front page and attract low-quality comments, and the replies to their feature request amount to 'build or find a userscript'. Keyword filters miss paraphrased titles and a tag system is more than most readers will set up.",
+      "targetUsers": "Heavy HN, Lobsters and subreddit readers who want a quieter feed without leaving the sites.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free with 3 muted topics; $12 one-time for unlimited topics, sync and more sites.",
+      "mvp": [
+        "Topic mute list (e.g. AI, crypto, politics) applied to HN front page and /newest",
+        "On-device small classifier plus keyword fallback",
+        "Collapsed placeholder showing count of hidden stories with one-click reveal",
+        "Snooze a topic for 24 hours or a week",
+        "Export/import of mute lists"
+      ],
+      "competitors": [
+        {
+          "name": "Userscripts and HN reader extensions",
+          "gap": "Mostly keyword-based and need hand-written rules, which is the 'build it yourself' answer users were given."
+        },
+        {
+          "name": "Lobsters",
+          "url": "https://lobste.rs",
+          "gap": "Quieter, but invite-only and a narrower mix of content."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Improve HN: Hide all AI-related posts (including this one)",
+          "url": "https://news.ycombinator.com/item?id=50970720",
+          "quote": "each of these posts acts like a magnet for the least perceptive, most mundane commentary imaginable.",
+          "engagement": "13 points · 12 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Improve HN: Hide all AI-related posts",
+          "url": "https://news.ycombinator.com/item?id=50972628",
+          "quote": "I'm 100% in favour of a filter as you suggest.",
+          "date": "2026-12-20"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Improve HN: Hide all AI-related posts",
+          "url": "https://news.ycombinator.com/item?id=50971280",
+          "quote": "Find a userscript or plugin, use an alternative frontend, or build one yourself.",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "paywalled-notification-dark-pattern-ledger",
+      "title": "Dark Pattern Ledger: crowdsourced reports of paywalled-lead and bait notifications",
+      "category": "Web app",
+      "oneLiner": "A public ledger where users file screenshots of notifications that tease data and then paywall it, grouped by company and pattern.",
+      "problem": "Users of a professional network describe notifications that name a person requesting their services, then lock the list behind a subscription. Commenters say single anecdotes get dismissed and ask for a way to aggregate them.",
+      "targetUsers": "Freelancers and consumers who want evidence of deceptive subscription prompts, plus journalists and consumer-complaint writers.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free to read and submit; paid API and monthly digest for journalists and consumer groups.",
+      "mvp": [
+        "Submission form with screenshot, app/version and date",
+        "Pattern tags (bait notification, paywalled lead, cancellation friction)",
+        "Per-company pages with report counts over time",
+        "Duplicate detection and moderation queue",
+        "Pre-filled complaint template for consumer regulators"
+      ],
+      "competitors": [
+        {
+          "name": "Trustpilot and app-store reviews",
+          "gap": "Capture general sentiment, not structured evidence of a specific deceptive pattern."
+        },
+        {
+          "name": "Deceptive-design catalogues",
+          "gap": "Define pattern types but do not collect live, dated reports about specific products."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50968901",
+          "quote": "Recently, LinkedIn made this list available for only premium users. However, you still get notifications with the name of the person and what service they requested from you.",
+          "engagement": "453 points · 83 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50969474",
+          "quote": "We need a way of aggregating reports like these",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50972124",
+          "quote": "even if it was a generic list, why did it disappear the moment I paid for premium?",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "home-nas-vs-cloud-cost-planner",
+      "title": "NAS or Cloud? Storage cost planner with live drive prices",
+      "category": "Web app",
+      "oneLiner": "Enter how much data you have and how fast it grows, and compare DIY server, branded NAS and cloud over 5 years using current drive prices.",
+      "problem": "Home users shopping for storage say branded NAS prices are shocking and drive costs have risen sharply, while advice is scattered across forum anecdotes. There is no one place that shows the real five-year cost of each path.",
+      "targetUsers": "Home users and small offices backing up photos, media and documents.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "Affiliate links to drives and enclosures; optional $3/month price-drop alerts.",
+      "mvp": [
+        "Inputs: current data, yearly growth, redundancy level",
+        "Cost model for used PC, branded NAS and cloud over 5 years",
+        "Price feed for common drive sizes",
+        "Power cost estimate by country",
+        "Shareable result link"
+      ],
+      "competitors": [
+        {
+          "name": "diskprices.com",
+          "url": "https://diskprices.com",
+          "gap": "Lists price per TB but does not compare whole-solution cost against NAS appliances or cloud."
+        },
+        {
+          "name": "Vendor NAS calculators",
+          "gap": "Only compare within the vendor's own range."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What are you doing for home NAS?",
+          "url": "https://news.ycombinator.com/item?id=50889076",
+          "quote": "I looked at the options available recently and was vaguely horrified at the prices.",
+          "engagement": "17 points · 34 comments",
+          "date": "2026-12-14"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: What are you doing for home NAS?",
+          "url": "https://news.ycombinator.com/item?id=50892556",
+          "quote": "The problem is anything is going to be horribly priced because the cost of storage has more than doubled.",
+          "date": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}
