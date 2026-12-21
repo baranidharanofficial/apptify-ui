@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-21",
+  "summary": "Reddit, X and Bluesky were unreachable today, so this report is built only from verified Hacker News threads, and three ideas met the two-source bar. The strongest themes are platforms closing off data people relied on (LinkedIn contact exports, Google's signed-out search cap) and the false positives that privacy-minded users hit on Cloudflare.",
+  "ideas": [
+    {
+      "id": "linkedin-network-vault-after-export-cutoff",
+      "title": "Network Vault: your own contact book that outlives LinkedIn",
+      "category": "Web app",
+      "oneLiner": "A private contact book that captures each connection's role, company and notes as you meet them, so your network isn't held hostage by LinkedIn's export rules.",
+      "problem": "LinkedIn's connection export dropped email addresses, employer and job titles from 20 December. Freelancers and consultants say the platform's value now sits behind Premium, and the data they built up over years can't be taken with them.",
+      "targetUsers": "Freelancers, consultants, recruiters, founders and job seekers who keep their professional network mainly on LinkedIn.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 200 contacts, then about ₹299 / $4 a month for unlimited contacts, reminders and encrypted backup.",
+      "mvp": [
+        "Import the surviving LinkedIn CSV (name, profile URL, connected date) and merge it with phone and Google contacts",
+        "One-click 'save contact' capture while viewing a profile (manual or extension) that stores title, company and a note",
+        "Follow-up reminders and 'last spoke' tracking per contact",
+        "Tags and search, for example 'met at conf' or 'potential client'",
+        "Full export to CSV or vCard at any time, and local-first storage"
+      ],
+      "competitors": [
+        { "name": "Clay", "gap": "Powerful but aimed at heavy relationship-builders and priced for them; a solo freelancer doesn't need that much." },
+        { "name": "Dex", "gap": "Relies on LinkedIn data syncing, which this change cuts off. It's also a subscription-first product." },
+        { "name": "Google Contacts / spreadsheets", "gap": "No reminders and no capture flow, so the data goes stale." }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50969594",
+          "quote": "They're obviously getting desperate with their recent change (effective tomorrow) [1] that prevents you from downloading contact data like \"job title\" and \"email address\". The only reason to block this is that they realize their platform is much less useful if you can extract the bits that are valuable for networking and not look at their algorithm slop?",
+          "engagement": "Thread: 818 points · 141 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50970657",
+          "quote": "I just exported my data, job titles were there, but except for one contact, no email addresses. That's what I expected, because I thought LI allowed users to keep their email addresses private. Did they jump the gun on implementing it and I missed my chance, or were most e-mail addresses never visible?",
+          "engagement": "Thread: 818 points · 141 comments",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50972114",
+          "quote": "Software Development request from Hannah M and other clients are now available. Show requests.",
+          "engagement": "Thread: 818 points · 141 comments",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "signed-out-deep-search-fallback-extension",
+      "title": "Page 4+: a search extension that falls back when Google demands a login",
+      "category": "Browser extension",
+      "oneLiner": "Detects Google's sign-in wall after page three and quietly re-runs the same query on other engines, merging and de-duplicating the deeper results.",
+      "problem": "Google now asks signed-out desktop users to log in to see results past roughly 30. Incognito doesn't avoid it, and people who check results as an anonymous visitor lose that option. Many don't want a Google account just to read page four.",
+      "targetUsers": "Researchers, SEO and journalists who dig deep into results, plus privacy-minded users without a Google account.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free core extension; $2 a month for bring-your-own-API-key engines (Brave, Bing) with saved searches and result export.",
+      "mvp": [
+        "Detect the page-four login interstitial and offer a one-click retry elsewhere",
+        "Run the same query on Brave Search and DuckDuckGo and merge de-duplicated results",
+        "Show results in the Google results page layout so it feels familiar",
+        "Per-engine toggle and an optional logged-out 'clean results' mode",
+        "Options page to add your own search API key"
+      ],
+      "competitors": [
+        { "name": "SearXNG", "gap": "A meta-search you must self-host or find an instance for; it doesn't fix the case where you started on Google." },
+        { "name": "DuckDuckGo / Brave Search", "gap": "Different ranking, so people who want Google's results still hit the wall." },
+        { "name": "Kagi", "gap": "Paid, and some people just want deeper results without changing engines." }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Google Search now forcing login after 30 results",
+          "url": "https://news.ycombinator.com/item?id=50933216",
+          "quote": "So, we cannot use incognito anymore to check the results.",
+          "engagement": "Thread: 581 points · 309 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google Search now forcing login after 30 results",
+          "url": "https://news.ycombinator.com/item?id=50942513",
+          "quote": "right, the fact that your personal results are different from what other people are really annoying when searching for yourself to see what comes up.",
+          "engagement": "Thread: 581 points · 309 comments",
+          "date": "2026-12-17"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google Search ask you to login with Google Account to view Page 4+ results",
+          "url": "https://news.ycombinator.com/item?id=50970901",
+          "quote": "As stated in title, today I was greeted with this news. If you search for something that generates more than 3 pages worth of results, looking at Page 4 shows you a beautiful prompt asking you to prove you're human by login your Google Account.",
+          "engagement": "2 points",
+          "date": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-challenge-risk-checker",
+      "title": "Challenge Check: see which of your privacy settings trip Cloudflare",
+      "category": "Browser extension",
+      "oneLiner": "Tests your browser against common bot-challenge signals and tells you which privacy setting or fork is likely getting you blocked, and what a safer fix is.",
+      "problem": "People who harden their browser say Cloudflare challenges them on most sites, and some forks are blocked outright. They have no way to tell which setting causes it without trial and error.",
+      "targetUsers": "Privacy-conscious users, users of Firefox forks, and developers who want to know why their own tooling gets challenged.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for individuals; $5 a month for a team plan with a shared config baseline and a CI check for headless browsers.",
+      "mvp": [
+        "Local self-test of canvas, WebGL, user-agent and header consistency signals",
+        "Plain-language 'this setting probably triggers challenges' hints",
+        "Profile presets that balance privacy and fewer challenges",
+        "Log of sites where you were challenged, to spot patterns",
+        "Export a report to share with a site owner or a forum"
+      ],
+      "competitors": [
+        { "name": "EFF Cover Your Tracks", "gap": "Measures uniqueness, not whether you'll be challenged by bot-protection systems." },
+        { "name": "CreepJS / BrowserLeaks", "gap": "Raw technical output with no guidance on what to change." }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+          "url": "https://news.ycombinator.com/item?id=50975953",
+          "quote": "Cloudflare also blocks people who use forks of browsers like Seamonkey and Waterfox Classic.",
+          "engagement": "Thread: 681 points · 343 comments",
+          "date": "2026-12-20"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+          "url": "https://news.ycombinator.com/item?id=50976265",
+          "quote": "I get CF challenges on almost every website with that set up.",
+          "engagement": "Thread: 681 points · 343 comments",
+          "date": "2026-12-20"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+          "url": "https://news.ycombinator.com/item?id=50975913",
+          "quote": "It was such an easy thing to accuse anyone wanting privacy as being a \"bot\".",
+          "engagement": "Thread: 681 points · 343 comments",
+          "date": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}
