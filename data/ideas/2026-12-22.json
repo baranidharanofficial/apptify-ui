@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-22",
+  "summary": "Reddit, X and Bluesky were blocked or returned nothing today, so this report rests only on verified Hacker News comments and four ideas cleared the two-source bar. Themes: people want cost-per-task transparency for AI subscriptions, private on-device handling of sensitive documents like taxes, a shared way to filter AI-made YouTube junk, and spreadsheet scripting that lives inside the file.",
+  "ideas": [
+    {
+      "id": "spreadsheet-macros-that-live-in-the-file",
+      "title": "FileScript: macros that travel inside the spreadsheet",
+      "category": "Developer tool",
+      "oneLiner": "A small Excel and Google Sheets add-in that stores readable JavaScript or Python scripts inside the workbook itself, so they run anywhere the file opens.",
+      "problem": "People still rely on VBA because newer options like Office Scripts don't live in the file and need installs or cloud setup that locked-down work PCs forbid. Commenters say there's no works-everywhere alternative to VBA.",
+      "targetUsers": "Finance, ops and analyst staff on locked-down corporate PCs, plus freelancers who build Excel automations for clients.",
+      "painScore": 7,
+      "effort": "1 month+",
+      "monetization": "Free for personal use; ₹799 / $9 per month per user for team script sharing, version history and signing; per-project licences for freelancers.",
+      "mvp": [
+        "Excel add-in that saves scripts in a custom XML part inside the .xlsx",
+        "JavaScript runner with a simple range and cell API covering common VBA tasks",
+        "VBA-to-script converter for the 20 most common macro patterns",
+        "Run on open and button triggers, with a permissions prompt",
+        "Google Sheets sidebar that reads the same script block"
+      ],
+      "competitors": [
+        {
+          "name": "Office Scripts",
+          "url": "https://learn.microsoft.com/office/dev/scripts/",
+          "gap": "Scripts are stored outside the workbook and need Microsoft 365 plus Power Automate, which many locked-down PCs lack."
+        },
+        {
+          "name": "Google Apps Script",
+          "gap": "Lives in Google's cloud, not in an Excel file you can email."
+        },
+        {
+          "name": "xlwings",
+          "url": "https://www.xlwings.org/",
+          "gap": "Needs Python installed on every machine."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "It took me 13 years to build a successor to Excel VBA",
+          "url": "https://news.ycombinator.com/item?id=50991259",
+          "quote": "I really hate that Office Scripts don’t live in the actual Excel Spreadsheet. I can’t install things from the web in the work computer, so for now I think I will need to live with VBA a little longer.",
+          "engagement": "Thread: Show HN post with a long comment thread",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "It took me 13 years to build a successor to Excel VBA",
+          "url": "https://news.ycombinator.com/item?id=50985336",
+          "quote": "It saddens me that even in 2026, there's still no alternative to VBA for out-of-the-box, works-everywhere spreadsheet scripting.",
+          "engagement": "Same thread",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "It took me 13 years to build a successor to Excel VBA",
+          "url": "https://news.ycombinator.com/item?id=50985872",
+          "quote": "There is no real try at innovation or rebuild of the paradigm, or getting rid of decades of legacy stuff",
+          "engagement": "Same thread",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "private-on-device-tax-prep-from-pdfs",
+      "title": "TaxDesk: private tax-form prep that never uploads your PDFs",
+      "category": "Web app",
+      "oneLiner": "Drop in your W-2, 1099 and bank PDFs and a local-only app fills a ready-to-copy worksheet for your tax software, with the work done in your browser.",
+      "problem": "People whose tax situation barely changes still spend hours copying numbers from PDFs into tax software each year. They want AI to do it but say they'd pay more for a service that doesn't send tax data to a foreign cloud.",
+      "targetUsers": "Salaried employees and freelancers with simple returns, plus Indian users doing ITR prep from Form 16 and AIS, and the accountants who serve them.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "One-time ₹499 / $12 per tax year; a ₹4,999 / $60 yearly pack for accountants handling many clients.",
+      "mvp": [
+        "Browser-only PDF parsing using a local or WebGPU model, with no network calls after load",
+        "Templates for US W-2/1099 and Indian Form 16/AIS",
+        "Year-over-year carry-forward so unchanged lines pre-fill",
+        "Review screen showing the source PDF line beside each extracted number",
+        "Export to CSV or a print-ready worksheet"
+      ],
+      "competitors": [
+        {
+          "name": "TurboTax",
+          "url": "https://turbotax.intuit.com/",
+          "gap": "Cloud-based and still needs manual copying from PDFs; users resent paying yearly."
+        },
+        {
+          "name": "ClearTax",
+          "url": "https://cleartax.in/",
+          "gap": "Uploads documents to its servers."
+        },
+        {
+          "name": "Generic chatbots",
+          "gap": "Not private, and users report they can't trust pasting tax data into them."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "It's already too late",
+          "url": "https://news.ycombinator.com/item?id=50979125",
+          "quote": "Ugh I would pay extra for an accountant that does NOT paste my tax data into a foreign cloud company’s website!",
+          "engagement": "Thread comment",
+          "date": "2026-12-20"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: When will AI be able to do my taxes?",
+          "url": "https://news.ycombinator.com/item?id=50958981",
+          "quote": "I just want AI to do my (U.S.) taxes. I buy turbo tax each year but my situation doesn’t change much so it’s mostly busy work copying from PDFs to TurboTax fields.",
+          "engagement": "Ask HN",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "crowdsourced-ai-subscription-cost-per-task",
+      "title": "TaskMeter: what a task really costs on each AI subscription",
+      "category": "Web app",
+      "oneLiner": "A community database of how much of a plan's weekly allowance common tasks consume, so you can compare subscriptions instead of API prices.",
+      "problem": "Reviews and benchmarks quote API pricing, but most individuals pay flat subscriptions whose limits keep shifting. People want usage-per-task numbers and say a $100 plan feels like the new $20.",
+      "targetUsers": "Developers and heavy AI users choosing between ChatGPT, Claude, Gemini and similar plans.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free to browse; ₹399 / $5 a month for personal tracking, alerts when a plan's allowance changes and exportable comparisons.",
+      "mvp": [
+        "Submit a task with the plan used and the percent of allowance consumed",
+        "Normalised comparison table per task type (refactor, summarise, debug)",
+        "Timeline showing when a plan's effective allowance changed",
+        "Optional local import from tools that expose usage",
+        "Public API and embeddable badge"
+      ],
+      "competitors": [
+        {
+          "name": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "gap": "Focused on API price and speed, not subscription allowance."
+        },
+        {
+          "name": "Per-tool usage trackers",
+          "gap": "Show your own usage only, with no comparison across plans or tasks."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Don't pay Claude API rates",
+          "url": "https://news.ycombinator.com/item?id=50975428",
+          "quote": "On another note: I wish there was a good source for subscription usage efficiency. Everything is always API pricing. We need a usage-per-task or something.",
+          "engagement": "Thread comment",
+          "date": "2026-12-20"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Don't pay Claude API rates",
+          "url": "https://news.ycombinator.com/item?id=50979947",
+          "quote": "I wish there was too, but I think subscription allowances are pretty much a moving target. There are so many complaints everywhere about how a \"$100 subscription is the new $20\"",
+          "engagement": "Reply in same thread",
+          "date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "shared-youtube-ai-slop-channel-blocklist",
+      "title": "SlopBlock: a shared blocklist for AI-made YouTube channels",
+      "category": "Browser extension",
+      "oneLiner": "A browser extension that hides YouTube channels flagged by the community as AI slop, clickbait-LLM thumbnails or TTS-only voice-overs.",
+      "problem": "Viewers feel scammed by hallucinated AI videos and are blocking channels one at a time with generic blockers. Each person rebuilds the same list by hand.",
+      "targetUsers": "Regular YouTube viewers, parents and learners who want to trust what they watch.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free extension; ₹149 / $2 a month for synced lists across devices, custom rules and mobile browser support.",
+      "mvp": [
+        "Hide flagged channels in home, search and sidebar results",
+        "One-click report and block with reason tags (AI voice, AI thumbnail, hallucinated)",
+        "Subscribable community lists with votes",
+        "Per-user allow overrides",
+        "Sync across devices"
+      ],
+      "competitors": [
+        {
+          "name": "Generic YouTube channel blockers",
+          "gap": "Personal lists only, so users start from nothing and must find slop themselves."
+        },
+        {
+          "name": "DeArrow",
+          "url": "https://dearrow.ajay.app/",
+          "gap": "Fixes titles and thumbnails but doesn't hide channels."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Young viewers are losing interest in AI-made content",
+          "url": "https://news.ycombinator.com/item?id=50885032",
+          "quote": "I can't stand watching a video and finding that it's hallucinated. I feel scammed. I have an addon to block YouTube channels, and most blocked channels are ai slop.",
+          "engagement": "Thread comment",
+          "date": "2026-12-14"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Youtubers using AI to generate videos",
+          "url": "https://news.ycombinator.com/item?id=50960547",
+          "quote": "Personally, I block every channel that takes sponsors, uses clickbait/llm thumbnails/titles, or uses TTS voice over",
+          "engagement": "Thread comment",
+          "date": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}
