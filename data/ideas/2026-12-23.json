@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-23",
+  "summary": "Reddit, X and Bluesky were unreachable today, so every source here is Hacker News (comments verified via the Algolia API). The Claude backlash dominates HN, but behind it sit practical gaps: moving agent setups between harnesses, vetting third-party agent skills after the skills.sh infostealer campaign, keeping AI-chat decisions alongside code, proving subscription cancellations, and a still-clumsy phone-to-computer handoff.",
+  "ideas": [
+    {
+      "id": "agent-skill-preinstall-scanner",
+      "title": "Skill Check: pre-install scanner for agent skills and SKILL.md bundles",
+      "category": "Developer tool",
+      "oneLiner": "Paste a skill repo or skills.sh link and get a plain-English verdict on install scripts, network calls and secret access before your agent runs it.",
+      "problem": "After a campaign of malicious skills on skills.sh delivered a Windows infostealer, developers point out that agents install skills with no vetting, the marketplace scanners missed most of the bad ones, and there is no trusted way to check a skill before it runs.",
+      "targetUsers": "Developers and non-engineers using Claude Code, Codex, OpenCode or similar agents who install community skills.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free CLI and web checker for public repos; Pro at about ₹800/month for private repos, team allow-lists and CI gating.",
+      "mvp": [
+        "Fetch a skill repo or URL and list every script, install hook and shell command it contains",
+        "Flag network calls to unknown hosts, credential or env-file reads, and obfuscated payloads",
+        "Plain-English risk summary plus a pass/warn/block verdict",
+        "Pin the skill to a content hash and warn when it changes later",
+        "CLI wrapper that agents can call before installing"
+      ],
+      "competitors": [
+        {
+          "name": "skills.sh built-in scanning",
+          "url": "https://skills.sh",
+          "gap": "Scans were missing on many pages and a passing scan is not a guarantee, per the Vercel maintainer's own comment; the campaign got past them."
+        },
+        {
+          "name": "Running agents in containers",
+          "gap": "Limits blast radius but does not tell you whether a skill is malicious, and most users do not set it up."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "url": "https://news.ycombinator.com/item?id=50993040",
+          "quote": "an AI agent will install it happily if you give it a vague prompt to install skills from a certain category while you're exploring a new domain.",
+          "engagement": "332 points · 101 comments",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "url": "https://news.ycombinator.com/item?id=50993257",
+          "quote": "I'm surprised this didn't happen sooner. This is an incredibly large surface area for injection attacks, without any way to detect it.",
+          "engagement": "332 points · 101 comments",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "url": "https://news.ycombinator.com/item?id=50994321",
+          "quote": "skills.sh audits didn't catch most of them. how are agent frameworks supposed to verify skill integrity?",
+          "engagement": "332 points · 101 comments",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+          "url": "https://news.ycombinator.com/item?id=50994771",
+          "quote": "I almost always have agents build my personalized, updated, knowledge-verified (SOTA LLM approval) version of any skill, precisely because I don't trust skills from the wild for many reasons, including security.",
+          "engagement": "332 points · 101 comments",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "agent-harness-config-mover",
+      "title": "HarnessHop: move your agent setup between Claude Code, Codex, OpenCode and Pi",
+      "category": "Developer tool",
+      "oneLiner": "One source of truth for AGENTS.md, skills, MCP servers and permissions, exported to whichever coding agent you switch to.",
+      "problem": "A 1,279-point thread shows large numbers of developers leaving Claude Code. Those moving have to rebuild instructions, skills and extensions by hand or by asking an LLM, and some keep a home-made abstraction just to bounce between tools.",
+      "targetUsers": "Developers who use or are trying more than one coding agent.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free CLI for one profile; paid sync across machines and teams at about ₹600/month.",
+      "mvp": [
+        "Import CLAUDE.md, AGENTS.md, skills folders and MCP config",
+        "Export to the formats of Codex, OpenCode, Pi and Antigravity",
+        "Diff view showing what could not be translated",
+        "Watch mode that keeps all harnesses in sync from one folder",
+        "Backup and restore of the whole setup"
+      ],
+      "competitors": [
+        {
+          "name": "AGENTS.md convention",
+          "gap": "Covers instructions only; skills, MCP servers, permissions and extensions still have to be moved by hand."
+        },
+        {
+          "name": "Asking the LLM to migrate it",
+          "gap": "One-off and unverified, with no ongoing sync."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Where did you move to from Claude Code",
+          "url": "https://news.ycombinator.com/item?id=51002988",
+          "quote": "I've been using `bb` in the last weeks with a setup that lets me bounce easily between Claude Code and Antigravity (w/ Gemini Neon) without changing the UX or the skills I have access to. It's a half-measure, but at least I have an abstraction over Claude Code.",
+          "engagement": "1279 points · 525 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Where did you move to from Claude Code",
+          "url": "https://news.ycombinator.com/item?id=51003398",
+          "quote": "I asked Claude to help me setup (migrating AGENTS.md, installing extensions, etc.) and then just started using pi since yesterday.",
+          "engagement": "1279 points · 525 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Where did you move to from Claude Code",
+          "url": "https://news.ycombinator.com/item?id=51003457",
+          "quote": "I find it hard to setup Pi to use it \"as much and as little\" I'd need it to be (based on work at hand)",
+          "engagement": "1279 points · 525 comments",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "ai-chat-decision-log-for-repos",
+      "title": "DecisionLog: distil AI coding chats into committed decision records",
+      "category": "Developer tool",
+      "oneLiner": "Turns agent sessions into short why-we-did-it notes that live in the repo, instead of raw transcripts that rot in a dot-folder.",
+      "problem": "Developers want the reasoning from AI chats to survive next to the code, but raw transcripts are noisy, stored locally or with the vendor, and lost when a subscription ends. People copy bits into markdown by hand or let them die.",
+      "targetUsers": "Solo developers and small teams coding with agents.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free local CLI; paid team search and PR-linked decision history at about ₹700/seat/month.",
+      "mvp": [
+        "Read session files from Claude Code, Codex and Cursor",
+        "Summarise each session into decisions, trade-offs and rejected options",
+        "Write to docs/decisions as markdown with the commit it relates to",
+        "Git hook that offers to save a record at commit time",
+        "Search across all records"
+      ],
+      "competitors": [
+        {
+          "name": "SpecStory",
+          "gap": "Mentioned in the thread as the answer; it archives chats rather than distilling decisions."
+        },
+        {
+          "name": "Session Control (VS Code extension)",
+          "gap": "Copies raw chats into the repo; search is paid and nothing is condensed."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Has anyone found a decent way of immortalising 'chats' alongside code?",
+          "url": "https://news.ycombinator.com/item?id=51002942",
+          "quote": "AI 'chats' are stored i) if I manually copy/paste bits into a markdown file inside docs/ or ii) by the model provider itself. The first approach is scrappy and laborious.",
+          "engagement": "5 points · 11 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Has anyone found a decent way of immortalising 'chats' alongside code?",
+          "url": "https://news.ycombinator.com/item?id=51003287",
+          "quote": "I don't want that chats to be affecting future features, i would prefer probably to get things like decisions and tradeoffs from them",
+          "engagement": "5 points · 11 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Has anyone found a decent way of immortalising 'chats' alongside code?",
+          "url": "https://news.ycombinator.com/item?id=51004088",
+          "quote": "i often will ask the model to summarise the chat, and store the summary as a markdown file somewhere on disk",
+          "engagement": "5 points · 11 comments",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "cancellation-proof-and-recharge-guard",
+      "title": "CancelProof: capture proof of cancellation and catch surprise recharges",
+      "category": "Mobile app",
+      "oneLiner": "Records a timestamped cancellation confirmation, watches for a charge afterwards, and drafts the dispute to your bank if one arrives.",
+      "problem": "Users report cancel flows that fail with vague errors, require a desktop, or silently reactivate a plan and charge the card. The evidence is a cached page or screenshot, and there is no human to contact.",
+      "targetUsers": "Anyone paying for app, AI and SaaS subscriptions, including UPI autopay and card users in India.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 3 subscriptions; Pro at about ₹99/month with SMS and email charge detection and dispute letter templates.",
+      "mvp": [
+        "Share-sheet capture of the cancellation page as a timestamped screenshot with page text",
+        "Reminder to re-check the plan status on the last day and after billing date",
+        "Parse bank SMS or forwarded emails to flag a charge after cancellation",
+        "Generate a dispute message for the card issuer or UPI mandate revocation",
+        "Per-service cancel checklist"
+      ],
+      "competitors": [
+        {
+          "name": "Rocket Money",
+          "url": "https://www.rocketmoney.com",
+          "gap": "Mainly US bank-linked and focused on finding subscriptions, not on preserving proof of a completed cancellation."
+        },
+        {
+          "name": "DoNotPay",
+          "url": "https://donotpay.com",
+          "gap": "Broad legal-letter tool, not tied to each cancel step or to Indian payment rails."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Kimi K3.2 Flash (comment thread)",
+          "url": "https://news.ycombinator.com/item?id=51002072",
+          "quote": "I had canceled my Kimi Max subscription(kimi.ai) but my card was charged after the plan period ended and my plan was reactivated (automagically).",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+          "url": "https://news.ycombinator.com/item?id=50971515",
+          "quote": "I went to cancel my LinkedIn Premium on my phone, and their website told me that wasn't available, that I would have to do it from a desktop. Incredibly awful dark pattern.",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Goodbye, Anthropic (comment thread)",
+          "url": "https://news.ycombinator.com/item?id=50984716",
+          "quote": "I instead tried cancelling. Didn't work – \"some vague\" error message. And there was no way to contact a human being",
+          "date": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "phone-to-pc-link-and-file-drop",
+      "title": "HandOff: one-tap links and files from phone to any computer",
+      "category": "Mobile app",
+      "oneLiner": "Share-sheet button that lands a link or file in a browser tab or folder on your computer, with no account juggling.",
+      "problem": "Even tech-savvy users rely on emailing themselves, Slack to self, Keep notes or texting their own number to move a link from phone to computer, and call it annoying.",
+      "targetUsers": "People who use an Android or iPhone with a Windows, Mac or Linux computer.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for links; Pro at about ₹50/month for large files, history and multiple computers.",
+      "mvp": [
+        "Share-sheet extension on Android and iOS",
+        "Browser extension that opens received links as a tab",
+        "End-to-end encrypted relay with QR pairing, no sign-up",
+        "Drag-and-drop folder for files on desktop",
+        "Clipboard history across devices"
+      ],
+      "competitors": [
+        {
+          "name": "LocalSend",
+          "url": "https://localsend.org",
+          "gap": "Needs both devices on the same network and open apps; no link-to-tab flow."
+        },
+        {
+          "name": "ntfy",
+          "url": "https://ntfy.sh",
+          "gap": "Self-configured topics; developer-oriented rather than one-tap."
+        },
+        {
+          "name": "Firefox Send Tab",
+          "gap": "Only inside Firefox with a Firefox account on both ends."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you get a link from your phone to your computer?",
+          "url": "https://news.ycombinator.com/item?id=51014757",
+          "quote": "At first I'd simply text it to my own number, then find it in the conversations when using Android's web messenger, but it became tedious. Lately, I've been copy and pasting links into Google Keep, then accessing it online with my desktop to copy it back out. Annoying as hell...",
+          "engagement": "5 points · 13 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you get a link from your phone to your computer?",
+          "url": "https://news.ycombinator.com/item?id=51013616",
+          "quote": "Slack message to myself",
+          "engagement": "5 points · 13 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you get a link from your phone to your computer?",
+          "url": "https://news.ycombinator.com/item?id=51011415",
+          "quote": "Usually email it to myself",
+          "engagement": "5 points · 13 comments",
+          "date": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}
