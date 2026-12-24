@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-24",
+  "summary": "Reddit, X and Bluesky were not reachable today, so this report rests on Hacker News threads from the last week and is shorter than usual. The strongest themes were broken voice dictation (accents, punctuation, flaky networks), iOS keyboard autocorrect getting worse for multilingual typists, and HN readers wanting better ways to triage huge comment threads.",
+  "ideas": [
+    {
+      "id": "controllable-offline-dictation-keyboard",
+      "title": "Offline dictation keyboard with punctuation control and accent tuning",
+      "category": "Mobile app",
+      "oneLiner": "A voice-to-text keyboard that runs on-device, works on bad networks, and lets you control punctuation and learn your accent.",
+      "problem": "Built-in and cloud dictation drops on choppy connections, mangles non-native accents, and recent iOS changes removed the ability to turn punctuation off. Heavy dictation users are falling back to local-model apps they set up themselves.",
+      "targetUsers": "Heavy voice typists, non-native English speakers, people on patchy mobile networks (including India), and anyone who dictates into AI chat apps.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free tier with a small on-device model; one-time unlock or about ₹199/month for larger models, custom vocabulary and per-app punctuation profiles.",
+      "mvp": [
+        "Custom keyboard (Android IME first) with push-to-talk dictation",
+        "On-device Whisper/Parakeet-class model with no network needed",
+        "Punctuation modes: none, spoken-only, auto",
+        "Personal vocabulary and accent correction list that learns from edits",
+        "Per-app profiles (chat vs. notes vs. code)"
+      ],
+      "competitors": [
+        {
+          "name": "Spokenly",
+          "gap": "Mentioned by a user as the workaround; local mode needs manual model setup and is not a drop-in keyboard for everyone."
+        },
+        {
+          "name": "Google AI Edge Eloquent",
+          "url": "https://www.eweek.com/news/google-free-offline-ai-dictation-app-ios",
+          "gap": "Offline dictation app, but no evidence of per-user accent learning or fine punctuation control."
+        },
+        {
+          "name": "Apple / Siri dictation",
+          "gap": "Users say punctuation controls got worse in iOS 27 and accents are poorly handled."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Intentional Typos on HN?",
+          "url": "https://news.ycombinator.com/item?id=50957299",
+          "quote": "iOS 27 also completely broke punctuation when using speech to text by replacing an automatic punctuation setting toggle with \"punctuation profiles\". Unfortunately, there is no way to disable punctuation entirely",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Vimdaily: Practice Vim, Daily",
+          "url": "https://news.ycombinator.com/item?id=51010313",
+          "quote": "i have a bizarre foreign accent in all languages, and voice dictation gets me often wrong, thus making makes me ultra-cautious and self-conscious all the time. I hate it!",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Google Antigravity on Android and iOS",
+          "url": "https://news.ycombinator.com/item?id=50994932",
+          "quote": "The voice to text is the worst part -- drops on choppy connection, frustrating me no end. voice-to-text conversion is not very accurate too.",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Vimdaily: Practice Vim, Daily",
+          "url": "https://news.ycombinator.com/item?id=51023616",
+          "quote": "i was recently sick and my voice got very nasally, and voice dictation softwares struggled with that too",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "hn-thread-triage-extension",
+      "title": "Hacker News thread triage: top-N comments, trust weighting, context",
+      "category": "Browser extension",
+      "oneLiner": "A browser extension that surfaces the top comments in huge HN threads, weights by account age/karma, and shows parent and child context.",
+      "problem": "HN threads reach hundreds of comments, good replies to low-rated parents get buried, readers suspect astroturfing and want account-age weighting, and comment-history tools lack surrounding context.",
+      "targetUsers": "Heavy HN readers, founders and developers who skim threads for signal.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free extension; optional pay-what-you-want supporter tier or a small Pro unlock (about $12 one-time) for saved filters and sync.",
+      "mvp": [
+        "Sort/flatten comments by points, show top N",
+        "Account age and karma badge with optional down-weighting of new accounts",
+        "Collapse low-signal branches, highlight author replies",
+        "Hover to show parent and children context",
+        "Sync filters via the Firebase/Algolia HN API"
+      ],
+      "competitors": [
+        {
+          "name": "HN built-in comment ordering",
+          "gap": "Only threaded ranking; no way to sort by upvotes or weight by account age."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Undocumented Hacker News Features",
+          "url": "https://news.ycombinator.com/item?id=51027950",
+          "quote": "I wish there was a way to sort comments by upvotes.",
+          "date": "2026-12-23"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+          "url": "https://news.ycombinator.com/item?id=51029324",
+          "quote": "I wish there was an option to weight by hn account age or karma. In today's day and age im suspicious of paid campaigns to sway public opinion",
+          "date": "2026-12-23"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Show HN: I built an HTML tool that decodes HN comment history",
+          "url": "https://news.ycombinator.com/item?id=50997522",
+          "quote": "Is there a way to also get the context of each comment, like all of its children (similar to what you see on `threads`) and maybe its immediate parent?",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Upvote interesting stories on /newest",
+          "url": "https://news.ycombinator.com/item?id=51023196",
+          "quote": "the biggest tell of a ring is a bunch of either sockpuppet green accounts (such as your own) or a bunch of accounts that have been open for ‘no more years than ChatGPT has existed’",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "multilingual-autocorrect-keyboard",
+      "title": "Multilingual keyboard that stops autocorrecting you into typos",
+      "category": "Mobile app",
+      "oneLiner": "A keyboard with per-language-aware autocorrect that never rewrites correct words into wrong ones and has no modal language switching.",
+      "problem": "People who type in several languages get squiggles on every non-English word, and many report the iOS keyboard autocorrecting correct words into typos, leading them to turn correction off entirely.",
+      "targetUsers": "Bilingual and multilingual typists (huge in India), and anyone fed up with iOS/Android autocorrect.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Freemium: 2 languages free, unlimited languages, themes and cloud-free personal dictionary sync for ₹99/month or ₹799/year.",
+      "mvp": [
+        "Android IME with mixed-language detection per word",
+        "Autocorrect off by default; suggest-only mode with one-tap fixes",
+        "Local personal dictionary that learns from corrections",
+        "Transliteration typing for Indian languages",
+        "Undo-last-correction gesture"
+      ],
+      "competitors": [
+        {
+          "name": "Gboard / iOS keyboard",
+          "gap": "Users say autocorrect has worsened and multilingual spellcheck is clumsy."
+        },
+        {
+          "name": "Open-source privacy keyboards",
+          "gap": "Respect privacy but one user reports different touch areas and weaker typing accuracy."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Intentional Typos on HN?",
+          "url": "https://news.ycombinator.com/item?id=50960761",
+          "quote": "For those of us that write in multiple languages it was always a PITA to use spellcheckers. I either get clean English text, or annoying squiggly lines for all other text.",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Intentional Typos on HN?",
+          "url": "https://news.ycombinator.com/item?id=50959143",
+          "quote": "I’ve noticed the keyboard on iOS will actually intentionally “correct” my typing TO typos. For example w-i-t-h becomes “eith” consistently and I have to go back and fix it.",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Intentional Typos on HN?",
+          "url": "https://news.ycombinator.com/item?id=50959988",
+          "quote": "I got so frustrated with the damn thing I just turned correction off but left spelling/grammar highlighting on.",
+          "date": "2026-12-19"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Intentional Typos on HN?",
+          "url": "https://news.ycombinator.com/item?id=50957608",
+          "quote": "So glad to hear that I'm not going crazy about the iOS keyboard and autocorrect getting worse over the years.",
+          "date": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}
