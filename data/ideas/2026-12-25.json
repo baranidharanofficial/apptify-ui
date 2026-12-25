@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-25",
+  "summary": "Reddit, X and web-search indexes were unreachable today, so this report draws only on Hacker News (last 7 days). Strongest themes: patients finding AI-scribe errors in their own medical notes, paid AI/cloud/social accounts being banned with no refund or human appeal, a 3-day Vultr outage with silent support, and people unable to trust or test AI model behaviour that changes overnight.",
+  "ideas": [
+    {
+      "id": "ai-visit-note-checker",
+      "title": "AI Visit-Note Checker for Patients",
+      "category": "Mobile app",
+      "oneLiner": "Record your own 30-second verbal recap after a doctor visit, then flag every mismatch against the AI-scribed notes you get in the patient portal.",
+      "problem": "Clinics increasingly transcribe visits with LLM scribes. Patients report invented medications, wrong dosages, wrong ages and fake allergies in the after-visit notes, which then become their permanent medical record. Nobody tells patients what to check or how to dispute it.",
+      "targetUsers": "Patients and family caregivers (especially parents and adult children managing a relative's care) who can view post-visit notes in a portal.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 2 visits a month; ₹149/$2.99 per month for unlimited visits, family profiles and a PDF dispute-letter generator.",
+      "mvp": [
+        "Paste or photo-scan the after-visit summary",
+        "Voice-record your own recap and medication list",
+        "Diff view highlighting meds, doses, allergies, age and occupation that do not match your profile",
+        "One-tap template letter asking the clinic to correct the record",
+        "Per-clinic opt-out/consent question checklist before the visit"
+      ],
+      "competitors": [
+        {
+          "name": "OpenNotes / patient portals (Epic MyChart)",
+          "url": "https://www.opennotes.org",
+          "gap": "Let you read notes but do nothing to verify them or help you dispute errors."
+        },
+        {
+          "name": "Generic medication trackers (Medisafe)",
+          "url": "https://www.medisafe.com",
+          "gap": "Track what you take but never compare against what the clinic wrote down."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Creepy AI in a Doctor's Visit",
+          "url": "https://news.ycombinator.com/item?id=51010164",
+          "quote": "the doctor's notes say to keep taking a medication she never took before. I thought it was a mistake, and that comes from previous medical records, but that drug was never on her records whatsoever.",
+          "engagement": "35 points · 10 comments",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Creepy AI in a Doctor's Visit (comment)",
+          "url": "https://news.ycombinator.com/item?id=51010800",
+          "quote": "Looking at our post-visit notes though, the LLM added 20 years to my partner, and stated she's a blue-collar worker.",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Creepy AI in a Doctor's Visit (comment)",
+          "url": "https://news.ycombinator.com/item?id=51010910",
+          "quote": "When I checked out the notes after the visit, it said that I had an allergy to a medication that I'd been taking for several years, and that prompted my doctor to switch me to something else that was triple the price.",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "paid-account-ban-evidence-and-chargeback-kit",
+      "title": "Account-Ban Evidence & Chargeback Kit",
+      "category": "Web app",
+      "oneLiner": "Log your usage, receipts and every support exchange as you go, then auto-build the dispute pack when an AI, creator or cloud account is banned without refund.",
+      "problem": "Users paying for AI plans and relying on social/cloud accounts get locked with contradictory automated reasons, canned 'decision is final' appeals and no refund. Chargebacks sometimes fail because the vendor sends an unrelated response, and people have no organised evidence to counter it.",
+      "targetUsers": "Developers and creators who pay monthly for AI subscriptions, cloud hosting or depend on a social account for income.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free tracker; $9 one-off per dispute pack export (timeline PDF, chargeback letter, regulator complaint templates); $4/month for continuous receipt and screenshot capture.",
+      "mvp": [
+        "Forward receipts to an inbox that parses vendor, amount and renewal date",
+        "Browser extension to snapshot account/usage/ban pages with timestamps",
+        "Support-ticket timeline builder",
+        "Chargeback and card-network dispute letter generator with exhibit index",
+        "Vendor-specific appeal escalation paths"
+      ],
+      "competitors": [
+        {
+          "name": "Manual chargeback via bank",
+          "gap": "Banks side with the merchant if it replies, and nothing helps users assemble evidence in advance."
+        },
+        {
+          "name": "Subscription trackers (Rocket Money)",
+          "url": "https://www.rocketmoney.com",
+          "gap": "Track cost and cancellation, not ban evidence or dispute packs."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Anthropic took $265.62, locked my account 48h later, and refused any refund",
+          "url": "https://news.ycombinator.com/item?id=51043482",
+          "quote": "my account was abruptly locked. At the exact same minute, the web portal cited \"unusual activity\" (Exhibit B), an automated email cited \"Supported Countries Policy\" (Exhibit C), and Google Play canceled the cycle through Jan 23, 2027 with \"No refunds will be issued\"",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Anthropic took $265.62 … (comment)",
+          "url": "https://news.ycombinator.com/item?id=51043992",
+          "quote": "paid for a year plan, immediately banned. Support was completely silent on the issue and eventually I used a credit card chargeback to recoup my funds.",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "OpenAI Codex now refuses to compose original music (comment)",
+          "url": "https://news.ycombinator.com/item?id=51043733",
+          "quote": "They also lost the chargeback case because after locking me out of absolutely everything and sending me a generic \"computer says no\" email + saying there's no further way to appeal",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "My Instagram tech blog with over 60k followers was taken down by Meta",
+          "url": "https://news.ycombinator.com/item?id=51002839",
+          "quote": "i got a notice that my account had been disabled. there was no warning, and i still don’t know what triggered it. support told me to appeal in the app, but i couldn’t access the appeal.",
+          "engagement": "7 points",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "vps-provider-exit-and-failover-kit",
+      "title": "One-Click VPS Failover & Provider-Exit Kit",
+      "category": "Developer tool",
+      "oneLiner": "Continuously mirror a small production server (files, DB dump, config) to a second provider so a ban or silent outage costs minutes, not days.",
+      "problem": "Budget VPS hosts can go dark or ban accounts without explanation, and support does not respond for days. Small teams run 'a few production servers' with no tested way to stand them up elsewhere.",
+      "targetUsers": "Indie developers and tiny teams running production on one or two VPS instances.",
+      "painScore": 7,
+      "effort": "1 month+",
+      "monetization": "$9/month per server for continuous backup, restore drills and DNS cut-over; $29/month for teams with managed-Kubernetes manifests.",
+      "mvp": [
+        "Agent that snapshots config, volumes and DB dumps to a second provider",
+        "Cloud-init/Terraform generator for Hetzner, DigitalOcean, Vultr, AWS",
+        "Monthly automated restore drill with a pass/fail report",
+        "Health check with one-click DNS cut-over",
+        "Provider reliability notes from user reports"
+      ],
+      "competitors": [
+        {
+          "name": "Restic / Borg scripts",
+          "gap": "Back up data but don't rebuild a working server on another provider."
+        },
+        {
+          "name": "Hetzner/DO snapshots",
+          "gap": "Live inside the same provider that may be down or may ban the account."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Warn HN: Vultr server down for 3 days, support unreachable",
+          "url": "https://news.ycombinator.com/item?id=51031812",
+          "quote": "One of our production servers has been down for 3 days and counting. We've opened numerous support tickets and received zero response or explanation. The instance is still being billed.",
+          "engagement": "225 points · 141 comments",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Warn HN: Vultr … (comment)",
+          "url": "https://news.ycombinator.com/item?id=51032661",
+          "quote": "We use their managed kubernetes and started getting an error with volume mounts. … Frankly the zero communication part really has us considering a new host",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Warn HN: Vultr … (comment)",
+          "url": "https://news.ycombinator.com/item?id=51037534",
+          "quote": "They made me jump through 20 hoops to even sign up, then insta-banned my account before I even fired up a VPS. No reasoning given.",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Warn HN: Vultr … (comment)",
+          "url": "https://news.ycombinator.com/item?id=51035230",
+          "quote": "the VPS market at the bottom end is by and large a dumpster fire.",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "model-behaviour-canary-prompt-replay",
+      "title": "Model Behaviour Canary: Replay Your Own Prompts",
+      "category": "Developer tool",
+      "oneLiner": "Save your real prompts and expected outcomes, rerun them nightly against every model/version you use, and alert when refusals or quality shift.",
+      "problem": "Provider models change overnight: the same chat that worked yesterday is refused today, and public benchmarks don't predict how a model will behave for your own work. People only discover regressions mid-task.",
+      "targetUsers": "Developers, musicians, researchers and teams who depend on a specific AI model for recurring workflows.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 10 saved prompts on one provider; $12/month for unlimited prompts, multi-provider runs, alerts and shareable regression reports.",
+      "mvp": [
+        "Import prompts from chat exports or paste",
+        "Nightly runs across user-provided API keys",
+        "Refusal and diff detection with a side-by-side view",
+        "Slack/email alert when behaviour changes",
+        "Public comparison page per prompt category"
+      ],
+      "competitors": [
+        {
+          "name": "Promptfoo",
+          "url": "https://www.promptfoo.dev",
+          "gap": "Powerful but CLI/YAML-oriented; not built for non-engineers watching their own workflows."
+        },
+        {
+          "name": "Public leaderboards",
+          "gap": "Benchmarks don't reflect personal tasks or sudden policy changes."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Has anyone else had Codex capabilities arbitrarily restricted overnight?",
+          "url": "https://news.ycombinator.com/item?id=51033310",
+          "quote": "Yesterday I was working with Astra 6.3 and it was doing quite well. This morning I opened up the same chat preparing to iterate on some of the items from yesterday. And it rejected me. Completely, 100%.",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Opus 5.6 and Sonnet 5.6 (comment)",
+          "url": "https://news.ycombinator.com/item?id=50995906",
+          "quote": "Does anybody have anything they like better than benchmarking for anticipating how a new model's really going to feel to work with? I'm tired of announcements not matching what I end up figuring out over time.",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+          "url": "https://news.ycombinator.com/item?id=51027707",
+          "quote": "Even with Daybreak enabled, 6.1-Sol refused to break the XOR \"encryption\" in challenge 2.",
+          "engagement": "563 points · 230 comments",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "vibe-coded-app-preflight-security-checks",
+      "title": "Pre-Deploy Security Preflight for Vibe-Coded Apps",
+      "category": "Developer tool",
+      "oneLiner": "Point it at a staging URL and it runs plain-language access-control and business-logic checks (can user A see user B's data?) that scanners and AI assistants skip.",
+      "problem": "Teams shipping AI-generated apps lack a way to test auth, access control and business logic; standard scanners miss these, and AI assistants may refuse security work or burn tokens before stopping.",
+      "targetUsers": "Solo developers and small teams shipping AI-generated web apps and SaaS.",
+      "painScore": 7,
+      "effort": "1 month+",
+      "monetization": "Free for one app; $19/month per app for scheduled runs and CI integration; $49/month for teams.",
+      "mvp": [
+        "Two-test-account crawler that checks cross-user data access",
+        "Checklist of questions (dead account login, deletion delay, support view-as)",
+        "IDOR and missing-auth probes on common REST/Supabase/Firebase patterns",
+        "Plain-English fix report",
+        "GitHub Action to gate deploys"
+      ],
+      "competitors": [
+        {
+          "name": "OWASP ZAP / Trivy / testssl.sh",
+          "url": "https://www.zaproxy.org",
+          "gap": "As one commenter noted, they \"cannot catch all access control or business logic problems.\""
+        },
+        {
+          "name": "AI coding assistants",
+          "gap": "Security tasks can trigger safeguards that stop the session."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you security-test AI-generated apps before deployment?",
+          "url": "https://news.ycombinator.com/item?id=50990965",
+          "quote": "How does your team validate authentication, access control, business logic and API security in AI-generated applications?",
+          "engagement": "5 points",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you security-test AI-generated apps … (comment)",
+          "url": "https://news.ycombinator.com/item?id=51034364",
+          "quote": "how do others test the business-logic side without writing custom tests for every app?",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: You can't use Claude to improve your SaaS security",
+          "url": "https://news.ycombinator.com/item?id=51028412",
+          "quote": "I asked it to make sure my signup and signin process is bullet proof. The session doesn't do anything anymore (doesn't react to prompts) and the tokens burned are lost.",
+          "engagement": "60 points",
+          "date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "local-llm-vs-subscription-break-even",
+      "title": "Local LLM vs Subscription Break-Even Planner",
+      "category": "Web app",
+      "oneLiner": "Enter your monthly AI spend and workload to see whether a lease, a GPU or staying on subscriptions wins, including memory-bandwidth and context limits.",
+      "problem": "Frustrated with refusals and credit limits, developers contemplate $10k hardware leases for local models, with no way to check that the hardware actually fits the models, context and speed they need.",
+      "targetUsers": "Developers and small teams considering leaving paid AI subscriptions for local or open-weight models.",
+      "painScore": 6,
+      "effort": "Weekend",
+      "monetization": "Free calculator; affiliate links for hardware/leases and $5/month for saved scenarios and price-change alerts.",
+      "mvp": [
+        "Cost model: subscription, API, lease and purchase over 36 months",
+        "Model-to-hardware fit table (RAM, bandwidth, context)",
+        "Tokens-per-second and concurrency estimates",
+        "Resale-value and depreciation assumptions",
+        "Shareable result link"
+      ],
+      "competitors": [
+        {
+          "name": "LLM-Perf / Can-I-Run-It style tools",
+          "gap": "Check fit but not lease-vs-subscription economics."
+        },
+        {
+          "name": "Spreadsheets",
+          "gap": "Users must research bandwidth and context limits themselves."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+          "url": "https://news.ycombinator.com/item?id=51039208",
+          "quote": "What am I missing? Please talk me out of getting this lease!",
+          "engagement": "120 points · 121 comments",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is leasing Apple Studio M5 Ultra … (comment)",
+          "url": "https://news.ycombinator.com/item?id=51041018",
+          "quote": "I'm also tired of the refusals of both OpenAI and Claude with various usecases … Point is, I just want something that won't refuse, won't run out of credits and just works.",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Getting Started with Open Models (comment)",
+          "url": "https://news.ycombinator.com/item?id=51045001",
+          "quote": "your real context is whatever you'll find by trial and error - you can set whatever number and then just run out of memory, fatally.",
+          "date": "2026-12-25"
+        }
+      ]
+    }
+  ]
+}
