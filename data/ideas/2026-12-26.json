@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-26",
+  "summary": "Reddit, X and Bluesky were unreachable today, so every source this run comes from Hacker News threads of the last five days. Strongest themes: fear of running unvetted install scripts after the NixOS laptop backdoor, people trying to use up leftover AI-plan quota, and developers wanting to share or sell agent transcripts safely. Evidence is thinner than usual, so only 5 ideas are published and each is backed by at least two separate commenters.",
+  "ideas": [
+    {
+      "id": "pre-run-sandbox-for-curl-pipe-installers",
+      "title": "Pre-Run Sandbox: See What an Install Script Does Before It Touches Your Machine",
+      "category": "Developer tool",
+      "oneLiner": "Paste or pipe an install script, watch it run in a throwaway container, and get a plain-English diff of files, network calls and persistence it would make.",
+      "problem": "After a user found a backdoor on a NixOS laptop, the thread filled with people noting that curl | sh installers and unsigned binaries are now the default way to ship software, and nobody has an easy guard. Existing helpers mostly just show the script text, which does not reveal what a downloaded second-stage binary does.",
+      "targetUsers": "Linux and macOS developers, homelab owners and small-team sysadmins who install CLI tools from vendor one-liners.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free CLI; paid Pro (about $5/month) for team policy files, allow-lists of vetted vendors and CI integration.",
+      "mvp": [
+        "`prerun` wrapper that fetches the script and runs it inside a rootless container",
+        "Report of files written, processes spawned, outbound hosts contacted and cron/systemd/shell-profile changes",
+        "Highlights second-stage downloads and pipes to shell",
+        "Approve-and-run on the real host only after review",
+        "Saved report plus hash so the same script can be re-checked later"
+      ],
+      "competitors": [
+        {
+          "name": "pcpb (preview curl pipe bash)",
+          "url": "https://github.com/federicotdn/pcpb",
+          "gap": "Previews inside a container but its author says it is not a true sandbox, and output is raw rather than summarised."
+        },
+        {
+          "name": "vet",
+          "url": "https://github.com/vet-run/vet",
+          "gap": "Shows and lints the script and asks for approval, but does not observe behaviour or inspect downloaded binaries."
+        },
+        {
+          "name": "curl-review",
+          "gap": "Syntax-highlights the script and offers an AI review of the text only."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Found a backdoor on my NixOS laptop",
+          "url": "https://news.ycombinator.com/item?id=51051277",
+          "quote": "Probably a victim of the now ubiquitous curl -s script.random-soft.com | sh Linux community has really let Windows \"expats\" play a number on them",
+          "date": "2026-12-25",
+          "engagement": "530 points · 417 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Found a backdoor on my NixOS laptop",
+          "url": "https://news.ycombinator.com/item?id=51050895",
+          "quote": "I'm wondering if I could somehow disable execution of any not-from-nix-store binaries on my system, adding exceptions only for the binaries I built myself in dev environments. Perhaps something like this already exists?",
+          "date": "2026-12-25",
+          "engagement": "530 points · 417 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Found a backdoor on my NixOS laptop",
+          "url": "https://news.ycombinator.com/item?id=51051332",
+          "quote": "If this user is affected very likely many others are and haven't yet realized.",
+          "date": "2026-12-25",
+          "engagement": "530 points · 417 comments (thread)"
+        }
+      ]
+    },
+    {
+      "id": "idle-ai-quota-spender-queue",
+      "title": "Idle Quota Spender: Auto-Run Low-Priority Agent Jobs With Your Leftover AI Plan Tokens",
+      "category": "AI tool",
+      "oneLiner": "Watches how close you are to your plan reset and, when there is slack, runs a queue of approved background jobs (note checks, repo audits, tagging) that you review later.",
+      "problem": "People on flat-rate AI plans keep ending the week with unused quota and no idea what to spend it on, and some build one-off scripts to do it. There is no packaged queue that knows the reset time, stops before cutting into real work, and gives you results to approve or reject.",
+      "targetUsers": "Heavy users of Claude, Codex or Gemini subscription plans, indie developers and knowledge-worker power users.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "One-time $29 desktop licence or $4/month with job templates and multi-provider support.",
+      "mvp": [
+        "Reads plan usage and reset time from the CLI/harness",
+        "Job queue with templates: verify notes against sources, scan old repos for bugs, tag photos, clean old email",
+        "Hard stop at a configurable percentage so weekly work is never starved",
+        "Morning review screen to approve or discard each result",
+        "Per-job token budget and log"
+      ],
+      "competitors": [
+        {
+          "name": "Hand-rolled cron scripts and usage trackers",
+          "gap": "Trackers only display usage; none schedule useful work against the slack or handle review of the output."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How to use left over tokens of LLM subscriptions",
+          "url": "https://news.ycombinator.com/item?id=51056363",
+          "quote": "I had AI build me a tool that would estimate how close I was to the end of a usage period and when there was slack in the tokens left, it'd send agents out to my old projects and suggest improvements for me to approve/disapprove.",
+          "date": "2026-12-26",
+          "engagement": "24 points · 17 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How to use left over tokens of LLM subscriptions",
+          "url": "https://news.ycombinator.com/item?id=51053679",
+          "quote": "Find something useful where deadline doesnt matter and that can continue on from last week. I let Sonnet tag images with 20+ agents running",
+          "date": "2026-12-25",
+          "engagement": "24 points · 17 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How to use left over tokens of LLM subscriptions",
+          "url": "https://news.ycombinator.com/item?id=51054428",
+          "quote": "I have tens of thousands of emails sitting in my gmail. Most of them are only a few kb but it adds up so I'm having my claude sub go through all of them to figure out what i can safely delete",
+          "date": "2026-12-25",
+          "engagement": "24 points · 17 comments (thread)"
+        }
+      ]
+    },
+    {
+      "id": "agent-transcript-anonymiser-and-donate",
+      "title": "Transcript Anonymiser: Scrub, Review and Donate or Sell Your Agent Chat Logs",
+      "category": "Desktop app",
+      "oneLiner": "Local app that finds your AI-agent transcripts, strips secrets and personal details, lets you review every redaction, then exports a clean dataset for open research or a buyer.",
+      "problem": "Multiple HN commenters argued users should contribute or sell their own agent transcripts to open-model projects, but nobody wants to leak keys, client names or private files. Existing scripts catch API keys and little else, and give no review step or marketplace route.",
+      "targetUsers": "Developers and AI power users who want to share logs with open-model projects, researchers or buyers without leaking secrets or personal data.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free local scrubber; 10–15% fee on dataset sales or paid Pro for batch and team redaction rules.",
+      "mvp": [
+        "Auto-discover Claude Code, Codex and other agent session folders",
+        "Detect API keys, emails, names, paths and client strings with an editable allow/deny list",
+        "Side-by-side review of every redaction with undo",
+        "Export to JSONL with a consent and licence manifest",
+        "Optional upload to a chosen open-research collection"
+      ],
+      "competitors": [
+        {
+          "name": "shhh",
+          "url": "https://github.com/trananhhh/shhh",
+          "gap": "CLI focused on secrets; no side-by-side review UI or export manifest."
+        },
+        {
+          "name": "session-anonymizer skill",
+          "gap": "A prompt-driven skill rather than a deterministic, reviewable app."
+        },
+        {
+          "name": "redact-agent-transcripts gist",
+          "gap": "Single script, credential patterns only."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Not a great way for paying back what you learned from others",
+          "url": "https://news.ycombinator.com/item?id=50988809",
+          "quote": "We need to start SELLING our Claude transcripts. That means willingly installing software or writing scripts that take all your Claude transcripts, anonymise them to _your_ specific needs (skip sensitive sessions or remove PII as you wish) and sell those to the highest bidder",
+          "date": "2026-12-21",
+          "engagement": "1,374 points · 587 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Not a great way for paying back what you learned from others",
+          "url": "https://news.ycombinator.com/item?id=50988871",
+          "quote": "Unless we all start selling our Claude/ChatGPT transcripts (anonymised / de-PII'd etc) on an open market these companies will continue to grow a walled garden of top-tier data.",
+          "date": "2026-12-21",
+          "engagement": "1,374 points · 587 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What would make you participate in an AI-at-home?",
+          "url": "https://news.ycombinator.com/item?id=51051410",
+          "quote": "I think it could be interesting to create a crowd sourced distillery. Like users could install a program that regularly exports codex or Claude chats for training data for a new open model.",
+          "date": "2026-12-25",
+          "engagement": "13 points · 8 comments (thread)"
+        }
+      ]
+    },
+    {
+      "id": "local-first-heat-pump-and-ac-price-scheduler",
+      "title": "Heat Pump Autopilot: Local Price- and Presence-Aware Control Without Subscriptions or Home Assistant",
+      "category": "Mobile app",
+      "oneLiner": "Phone app that talks to your heat pump or split AC locally and schedules it around electricity prices, solar and who is home.",
+      "problem": "Owners want to run climate gear when power is cheap or free, but the manufacturer apps lock useful features behind subscriptions or closed ecosystems, and the DIY route needs ESP32 boards and Home Assistant. Even the DIY route cannot control airflow well enough to be useful.",
+      "targetUsers": "Homeowners with heat pumps or mini-splits on time-of-day or dynamic tariffs, including solar owners, in the EU, UK, US and increasingly Indian time-of-day tariff markets.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free basic schedule; $3/month or $25/year for tariff optimisation, solar integration and multi-room sensors.",
+      "mvp": [
+        "Local-network discovery for a few popular heat pump and AC protocols",
+        "Import day-ahead or time-of-day tariffs for a chosen region",
+        "Pre-heat/pre-cool schedule with comfort limits",
+        "Away mode from phone geofence",
+        "Savings estimate vs a flat schedule"
+      ],
+      "competitors": [
+        {
+          "name": "Home Assistant integrations such as OptiSpark",
+          "url": "https://www.github.com/Big-Tree/HomeAssistant-OptiSpark",
+          "gap": "Needs Home Assistant plus manual heat pump setup; UK/Agile-focused."
+        },
+        {
+          "name": "Sensibo",
+          "gap": "Smart controller but no tariff-aware scheduling reported."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Bosch launches official heat pump APIs for local and remote access",
+          "url": "https://news.ycombinator.com/item?id=51006235",
+          "quote": "You need this if you want to take advantage of dynamic electricity prices. Heat up your home for free when the sun is shining. Or maybe you want to automatically lower the temperature if nobody is home, to save energy.",
+          "date": "2026-12-22",
+          "engagement": "500 points · 268 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Bosch launches official heat pump APIs for local and remote access",
+          "url": "https://news.ycombinator.com/item?id=51009189",
+          "quote": "I use a little ESP32 with some open source software and link it to my home assistant with my mitsubishi.",
+          "date": "2026-12-22",
+          "engagement": "500 points · 268 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Bosch launches official heat pump APIs for local and remote access",
+          "url": "https://news.ycombinator.com/item?id=51008697",
+          "quote": "The Bosh app requires a montly subscription to access the \"advanced\" features.",
+          "date": "2026-12-22",
+          "engagement": "500 points · 268 comments (thread)"
+        }
+      ]
+    },
+    {
+      "id": "hn-power-user-companion-extension",
+      "title": "HN Companion: Rate-Limit Meter, Karma Ledger and Shareable Userscripts",
+      "category": "Browser extension",
+      "oneLiner": "Extension that shows your hidden comment rate limit, tracks karma spent vs earned, queues replies and lets you install community userscripts.",
+      "problem": "Frequent HN commenters cannot see their rate limit, cannot tell what their downvotes cost, and keep writing private userscripts that nobody can easily swap.",
+      "targetUsers": "Heavy Hacker News and forum users and tinkerers who customise their reading experience.",
+      "painScore": 4,
+      "effort": "Weekend",
+      "monetization": "Free; optional $2 tip jar or paid sync across devices.",
+      "mvp": [
+        "Detect rate-limit responses and show a countdown",
+        "Reply queue that posts when the limit clears",
+        "Local ledger of karma earned and spent",
+        "Import/export of small userscript snippets",
+        "Dark mode toggle"
+      ],
+      "competitors": [
+        {
+          "name": "hckrnews.com and Stylus userscripts",
+          "gap": "Improve reading and styling but give no rate-limit or karma visibility."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Undocumented Hacker News Features",
+          "url": "https://news.ycombinator.com/item?id=51024750",
+          "quote": "I wish my rate limits were known to me.",
+          "date": "2026-12-23",
+          "engagement": "601 points · 188 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Undocumented Hacker News Features",
+          "url": "https://news.ycombinator.com/item?id=51023438",
+          "quote": "I wish HN, as well as Reddit, had two karma stats: cumulative karma earned and cumulative karma spent.",
+          "date": "2026-12-23",
+          "engagement": "601 points · 188 comments (thread)"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+          "url": "https://news.ycombinator.com/item?id=51006833",
+          "quote": "I read HN on my phone through a little userscript I had an agent write. Kind of wish we could all just swap those.",
+          "date": "2026-12-22",
+          "engagement": "1,327 points · 586 comments (thread)"
+        }
+      ]
+    }
+  ]
+}
