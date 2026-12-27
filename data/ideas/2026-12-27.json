@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-27",
+  "summary": "A thin day: Reddit, X, Bluesky and Apple forums were all blocked from this environment, so only Hacker News comments were verifiable. Strongest themes were unreliable macOS Spotlight search, small indie tools drowning with no way for users to find them, and passkeys trapped in one browser or device. Only 3 ideas met the 2-independent-sources bar, so fewer than usual are published.",
+  "ideas": [
+    {
+      "id": "mac-search-that-doesnt-break",
+      "title": "Reliable Mac Search: Spotlight Replacement That Self-Heals",
+      "category": "Desktop app",
+      "oneLiner": "A lightweight launcher and file search for macOS with its own index, auto-repair and built-in math.",
+      "problem": "Users report Spotlight missing apps, failing case-insensitive matches and needing manual index rebuilds with mdutil. Alfred is the usual escape hatch but has gaps such as no math.",
+      "targetUsers": "Mac users and developers who rely on keyboard-first app and file launching.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free launcher, one-time $15-25 licence for file content search and clipboard history.",
+      "mvp": [
+        "Global hotkey launcher for apps",
+        "Own file index with one-click rebuild and health indicator",
+        "Case-insensitive fuzzy filename search",
+        "Inline calculator and unit conversion",
+        "Auto-detect and repair a stale index"
+      ],
+      "competitors": [
+        {
+          "name": "Alfred",
+          "url": "https://www.alfredapp.com",
+          "gap": "Commenter says it does not do math; relies on Spotlight index for files."
+        },
+        {
+          "name": "Raycast",
+          "url": "https://www.raycast.com",
+          "gap": "Heavier, account-centred and many features are paywalled."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you deal with spotlight search?",
+          "url": "https://news.ycombinator.com/item?id=51058270",
+          "quote": "the spotlight search is absolutely garbage. It can't even find case insensitive searches and half the time it doesn't even list Apple's own apps.",
+          "engagement": "2 points",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: How do you deal with spotlight search?",
+          "url": "https://news.ycombinator.com/item?id=51061341",
+          "quote": "Same here. I ran into the same bug last week and posted about it, no fix yet. These days I launch apps from the Dock and only use Spotlight for files.",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Ask HN: How do you deal with spotlight search?",
+          "url": "https://news.ycombinator.com/item?id=51058482",
+          "quote": "I got tired of having to run mdutil to reset my spotlight db and rescan. My only problem with Alfred is it doesn't do math.",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "try-before-you-install-indie-tool-feed",
+      "title": "Indie Tool Feed: Try Small Apps in the Browser, Request What's Missing",
+      "category": "Web app",
+      "oneLiner": "A discovery site where niche tools are demoable in one click and users vote on what should be built next.",
+      "problem": "A 1,300+ point HN thread says thousands of tools ship daily while nobody installs them. Builders post once, get no attention, and give up, while potential users never find them.",
+      "targetUsers": "Solo developers shipping small tools, and niche communities hunting for them.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free listings; paid featured slots and a $5/month maker analytics tier showing demo opens and requests.",
+      "mvp": [
+        "Listing with screenshot, demo link and install link",
+        "Category and niche browsing",
+        "Request board where users upvote tools they want",
+        "Maker dashboard showing views and demo clicks",
+        "Weekly digest email per niche"
+      ],
+      "competitors": [
+        {
+          "name": "Product Hunt",
+          "url": "https://www.producthunt.com",
+          "gap": "One-day launch spike, then listings sink; no demand-first request flow."
+        },
+        {
+          "name": "Show HN",
+          "url": "https://news.ycombinator.com/show",
+          "gap": "Most posts get little notice and fade within hours."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Everyone is building something and no one is using anything",
+          "url": "https://news.ycombinator.com/item?id=51061881",
+          "quote": "There are thousands of amazing non \"fire and forget slop\" projects being released every single day but no one is actually installing and using any of it.",
+          "engagement": "1,300+ points",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Tell HN: Everyone is building something and no one is using anything",
+          "url": "https://news.ycombinator.com/item?id=51062996",
+          "quote": "The lifecycle for most of these projects is vibe code in a weekend -> post on social media (HN included) -> nobody notices or cares -> person who built it gives up.",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment on: Tell HN: Everyone is building something and no one is using anything",
+          "url": "https://news.ycombinator.com/item?id=51062933",
+          "quote": "Have had dozens of good projects no one bothered to look at.",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "passkey-portability-checker",
+      "title": "Passkey Portability Checker Extension",
+      "category": "Browser extension",
+      "oneLiner": "Shows which of your passkeys are locked to one browser or device and helps move them to a cross-platform manager.",
+      "problem": "Passkeys saved to a browser or device are hard to use elsewhere, and people disagree about where credentials should live, leaving them confused about what they can still access.",
+      "targetUsers": "People moving between devices or browsers who use passkeys and password managers.",
+      "painScore": 4,
+      "effort": "1–2 weeks",
+      "monetization": "Free for the basic scan; $2/month or $15/year for guided migration checklists and reminders.",
+      "mvp": [
+        "Detect passkey registrations on visited sites",
+        "Label each as synced or device-bound where the browser reveals it",
+        "Per-site checklist for re-registering in a chosen manager",
+        "Local-only storage, no account",
+        "Export a to-do list of accounts to migrate"
+      ],
+      "competitors": [
+        {
+          "name": "Bitwarden",
+          "url": "https://bitwarden.com",
+          "gap": "Stores passkeys but does not audit where existing ones are trapped."
+        },
+        {
+          "name": "Proton Pass",
+          "url": "https://proton.me/pass",
+          "gap": "Syncs passkeys it holds; no view of ones left in browsers or devices."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Comment in a password-manager discussion",
+          "url": "https://news.ycombinator.com/item?id=51052308",
+          "quote": "passkeys are so annoying for many people to use. If you save the passkey to the browser or device, it's next to impossible to use it on your phone or an additional device.",
+          "date": "2026-12-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Comment in a password-manager discussion",
+          "url": "https://news.ycombinator.com/item?id=51057374",
+          "quote": "it should just be a common interface to plug the password manager into, whether it's a browser plugin or a separate app, same with OS",
+          "date": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}
