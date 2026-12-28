@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-28",
+  "summary": "Reddit, X and Bluesky were blocked today, so this report rests on Hacker News comments from the past week; treat the evidence as narrower than usual. Three themes stood out: people want a faster, calmer phone experience for plain-text notes, they are exhausted by AI news and AI-model hype, and a small group is looking for software and feeds made without AI.",
+  "ideas": [
+    {
+      "id": "weekly-ai-news-digest-newsletter",
+      "title": "Weekly AI News Digest for People Who Want Their Feeds AI-Free",
+      "category": "SaaS",
+      "oneLiner": "One calm weekly email that boils the week's AI launches, drama and benchmarks into a few items, so everything else can stay AI-free.",
+      "problem": "A 1,333-point Ask HN thread asked for a non-AI front page. Commenters say AI posts crowd out everything else, they filter them with regexes, and one says a weekly digest would be enough and that they would pay for it. Filtering alone leaves people missing the few AI items that matter.",
+      "targetUsers": "Developers and tech workers who still need to follow AI but resent the daily flood.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free weekly email with a sponsor slot, plus a $4–6/month tier for custom topics, a Slack/Telegram delivery option and an archive. Sold in USD and INR.",
+      "mvp": [
+        "Pull the week's top AI stories from HN, RSS and a few blogs",
+        "LLM-written summary of 10 items with a hype-versus-substance label",
+        "Weekly email plus a web archive page",
+        "Reader controls: pick the day and mute topics or companies",
+        "Drop items that turn out to be hype by the time the digest is sent",
+        "Companion RSS feed with the AI-free remainder"
+      ],
+      "competitors": [
+        {
+          "name": "Generic AI newsletters",
+          "gap": "Most arrive daily or several times a week, which is the overload people in the thread are complaining about."
+        },
+        {
+          "name": "RSS reader keyword filters",
+          "gap": "The commenter who uses regex filters has to maintain them by hand, and they hide AI news entirely instead of summarising it."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+          "url": "https://news.ycombinator.com/item?id=51004947",
+          "quote": "I think for AI-news, it'd be best to have weekly digests or so. Reading more often than that is unhealthy and wasteful.",
+          "engagement": "1333 points · 586 comments (thread)",
+          "date": "2026-12-22"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+          "url": "https://news.ycombinator.com/item?id=51038102",
+          "quote": "Nice to see that i'm not the only one frustrated with the amount of AI news. I personally use a list of regex filters in my rss reader to filter them out",
+          "engagement": "1333 points · 586 comments (thread)",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
+          "url": "https://news.ycombinator.com/item?id=51014670",
+          "quote": "It really is crazy how many pages you have to go through to get a good feed of non-AI news.",
+          "engagement": "1333 points · 586 comments (thread)",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "android-instant-capture-for-markdown-notes",
+      "title": "Instant-Capture Android App for Markdown Note Vaults",
+      "category": "Mobile app",
+      "oneLiner": "A tiny Flutter app that opens in under a second, drops a note into your vault's inbox file, and nothing else.",
+      "problem": "Users of full-featured note apps say the mobile app takes about 8 seconds to start and feels cumbersome for quick notes, so they fall back to Keep or other small apps. They want a dedicated quick-capture mode that fits Android conventions.",
+      "targetUsers": "Markdown or Obsidian-style note keepers who capture shopping lists, to-dos and quick thoughts on Android.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free core app. One-time ₹399 / $5 unlock for templates, widgets, voice capture and multiple vault targets.",
+      "mvp": [
+        "Cold start to a typing cursor in under a second",
+        "Append timestamped entries to a daily or inbox markdown file in a chosen folder",
+        "Home screen widget and Quick Settings tile for capture",
+        "Share-sheet target to save text and links",
+        "Checklist mode for shopping lists and to-dos",
+        "Works with any synced folder, no vault indexing"
+      ],
+      "competitors": [
+        {
+          "name": "Obsidian mobile",
+          "url": "https://obsidian.md",
+          "gap": "Users report slow start and an unfocused full-fat interface for quick notes. The team says a native rewrite just shipped, so re-check this before building."
+        },
+        {
+          "name": "Google Keep",
+          "url": "https://keep.google.com",
+          "gap": "Fast, but notes are not plain markdown files in your own vault."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "State of Obsidian 2026",
+          "url": "https://news.ycombinator.com/item?id=51072740",
+          "quote": "I wish they improved the Android app experience. I gravitate away from it for quick note taking because of how slow it is to start. It takes about 8 seconds for the app to start, settle, and become responsive",
+          "engagement": "260 points (thread)",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "State of Obsidian 2026",
+          "url": "https://news.ycombinator.com/item?id=51073038",
+          "quote": "I definitely don't need Obsidian's full suite of features and text editing at all times on mobile, sometimes all I need is something to quickly punch a note into.",
+          "engagement": "260 points (thread)",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "State of Obsidian 2026",
+          "url": "https://news.ycombinator.com/item?id=51074411",
+          "quote": "The Android app is not good unfortunately. It's built like it's in its own world without following ux that's similar to the most common Android apps.",
+          "engagement": "260 points (thread)",
+          "date": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "git-free-notes-sync-with-visible-conflicts",
+      "title": "Git-Free Markdown Sync for Phones That Shows Conflicts",
+      "category": "Mobile app",
+      "oneLiner": "A background folder sync for markdown notes on iOS and Android that keeps notes in private app storage and surfaces conflicts instead of overwriting.",
+      "problem": "Commenters say syncing notes off a phone with git means a shell app, flaky push hooks and hand-rolled resolution. Others say git is the wrong tool for just syncing notes, and that changing one word offline on two devices is not trivial to merge.",
+      "targetUsers": "Non-developer and semi-technical note keepers who run plain markdown folders on more than one device.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "Free for one folder up to a size limit. $3/month or $30/year for unlimited folders, version history and end-to-end encryption.",
+      "mvp": [
+        "Pick a folder and pair two devices with a QR code",
+        "Background sync that keeps files in the app's private storage",
+        "Three-way merge for text, with a conflict inbox showing both versions",
+        "Last-synced indicator on every device",
+        "Per-file version history with restore",
+        "Optional self-hosted relay endpoint"
+      ],
+      "competitors": [
+        {
+          "name": "Syncthing",
+          "url": "https://syncthing.net",
+          "gap": "Folder sync with no markdown-aware merge, and phone setup is technical."
+        },
+        {
+          "name": "Obsidian Sync",
+          "url": "https://obsidian.md",
+          "gap": "Locked to one app. Thread members say conflict resolution is still weak and background sync on mobile is only now being added."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "State of Obsidian 2026",
+          "url": "https://news.ycombinator.com/item?id=51073986",
+          "quote": "The UX problem on phones was pretty bad last time I tried this. Downloading a shell app on iOS, flaky push hooks, questionable hand rolled resolution strategies. All solvable but annoying for someone just trying to get sync working off their phone",
+          "engagement": "260 points (thread)",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "State of Obsidian 2026",
+          "url": "https://news.ycombinator.com/item?id=51078516",
+          "quote": "I don't want to use external tools in any case because I need to then expose all the notes to the whole Android filesystem. I want to keep the notes within the app's private storage.",
+          "engagement": "260 points (thread)",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "State of Obsidian 2026",
+          "url": "https://news.ycombinator.com/item?id=51080112",
+          "quote": "Sync and conflict resolution has got to be one of the problems with the highest ratio of (how hard it actually is / how hard people think it is).",
+          "engagement": "260 points (thread)",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "blind-model-ab-test-on-your-own-prompts",
+      "title": "Blind A/B Test of AI Models on Your Own Tasks",
+      "category": "Web app",
+      "oneLiner": "Paste your real prompts, get anonymised answers from several models, vote blind, and see which one fits your work.",
+      "problem": "Users say public benchmarks do not predict how a model feels in daily use. They are tired of announcements that do not match experience, distrust the benchmark leaderboards, and report models failing in ways benchmarks do not show.",
+      "targetUsers": "Developers and heavy AI users deciding which subscription or model to use.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free with bring-your-own API keys. $8/month for hosted keys, saved test sets and team sharing.",
+      "mvp": [
+        "Upload or paste 5–50 of your own prompts",
+        "Run them across 2–4 models using your API keys",
+        "Randomised, unlabelled side-by-side answers for blind voting",
+        "Personal leaderboard with win rates per task type",
+        "Re-run the same set when a new model launches",
+        "Export results as a shareable page"
+      ],
+      "competitors": [
+        {
+          "name": "Public benchmark sites",
+          "gap": "Commenters call a leading leaderboard \"hogwash\" and want something they can trust."
+        },
+        {
+          "name": "LMArena-style voting sites",
+          "gap": "They aggregate votes on generic prompts, not your own work."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Opus 5.6 and Sonnet 5.6",
+          "url": "https://news.ycombinator.com/item?id=50995906",
+          "quote": "Does anybody have anything they like better than benchmarking for anticipating how a new model's really going to feel to work with? I'm tired of announcements not matching what I end up figuring out over time.",
+          "date": "2026-12-21"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
+          "url": "https://news.ycombinator.com/item?id=51056911",
+          "quote": "Anyone know of a trustworthy alternative to Artificial Analysis? This is obviously hogwash.",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27",
+          "url": "https://news.ycombinator.com/item?id=51065250",
+          "quote": "Ergo flamed out of my own attempt to use it. On the one hand there is clearly some capability there. But on the other, more important hand, it exhibited problems routinely",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "private-activity-tracker-with-segments-no-social",
+      "title": "Private Activity Tracker With Segments and Shareable Map Art",
+      "category": "Mobile app",
+      "oneLiner": "A Flutter run and ride tracker that works on de-Googled Android, keeps data private, and still offers segment stats and a shareable route picture.",
+      "problem": "A privacy-minded Android user wants a non-self-hosted alternative to Strava that tracks stats and progress on segments, exports a map image and pairs with a Wahoo sensor, without leaderboards, clubs or messages. They have not found one. Another suggests a free app that publishes no data, which shows the gap is segments and sharing.",
+      "targetUsers": "Runners and cyclists on GrapheneOS, LineageOS or other de-Googled Android setups.",
+      "painScore": 4,
+      "effort": "1 month+",
+      "monetization": "Free tracking. $20/year for segment matching, route poster export, sensor pairing and encrypted cloud backup.",
+      "mvp": [
+        "GPS recording with no Google services dependency",
+        "Segment matching against your own past efforts",
+        "Route map poster export for sharing",
+        "Bluetooth sensor pairing (speed, cadence, heart rate)",
+        "GPX import and export",
+        "Optional end-to-end-encrypted backup"
+      ],
+      "competitors": [
+        {
+          "name": "Strava",
+          "url": "https://www.strava.com",
+          "gap": "A commenter says it does not load properly on their custom Android OS, and they want to avoid the social features."
+        },
+        {
+          "name": "FitoTrack",
+          "gap": "Recommended as free and not publishing data, but the commenter asking for segments and sharing says they have found nothing that covers both."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "A Year of GrapheneOS",
+          "url": "https://news.ycombinator.com/item?id=51060997",
+          "quote": "I'd want a foss non self-hosted alternative to it that would let me track my stats and progress in segments, ocassionaly share/export a cool picture of the map of an activity and can be paired to a wahoo, and though can't care less about the social bloat Strava brings (leaderboards, clubs, messages, blah blah blah), haven't found any.",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "A Year of GrapheneOS",
+          "url": "https://news.ycombinator.com/item?id=51061374",
+          "quote": "So this person who's very privacy-conscious uses Strava? Ok interesting. I use FitoTrack, free somewhere that doesn't publish my data anywhere.",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "human-made-software-directory",
+      "title": "Directory of Software Made Without AI Assistance",
+      "category": "Web app",
+      "oneLiner": "A searchable, community-verified directory of apps whose makers state a no-AI policy, with a way for makers to get noticed.",
+      "problem": "When someone asked which software is made by humans, the answers were scattered lists and links, and separate makers say they cannot get any attention without an existing audience. Buyers have nowhere to filter by how software was made.",
+      "targetUsers": "People who prefer hand-built software, and indie makers who build without AI assistance.",
+      "painScore": 4,
+      "effort": "1–2 weeks",
+      "monetization": "Free listings. Paid featured slots at $15/month and a $5/month supporter tier for readers.",
+      "mvp": [
+        "Submit an app with a short maker statement on tooling and AI policy",
+        "Community flagging and review of claims",
+        "Filters by platform, licence and category",
+        "Weekly new-listings email",
+        "Embeddable badge for maker sites",
+        "Import existing lists such as handmade.network"
+      ],
+      "competitors": [
+        {
+          "name": "handmade.network",
+          "url": "https://handmade.network",
+          "gap": "Shared in the thread as an answer, but it is a project showcase, not a searchable catalogue of end-user apps."
+        },
+        {
+          "name": "Starlight Network No-AI List",
+          "url": "https://noai.starlightnet.work/list.html",
+          "gap": "A single static list with no verification or discovery features."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What software is made by humans?",
+          "url": "https://news.ycombinator.com/item?id=51074872",
+          "quote": "check out https://handmade.network/projects for projects like - File pilot https://filepilot.tech/ - Blick video editor https://blickeditor.com/ - RAD Debugger https://github.com/EpicGames/raddebugger etc.",
+          "engagement": "59 points · 68 comments (thread)",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What software is made by humans?",
+          "url": "https://news.ycombinator.com/item?id=51075336",
+          "quote": "Starlight Network No-AI List https://noai.starlightnet.work/list.html",
+          "engagement": "59 points · 68 comments (thread)",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do I get a project noticed in the AI slop era?",
+          "url": "https://news.ycombinator.com/item?id=51078968",
+          "quote": "Ive built a pretty useful tool, but it seems impossible to get any eyes on it, especially when you don't have an existing audience and you arent open sourcing the whole thing.",
+          "date": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}
