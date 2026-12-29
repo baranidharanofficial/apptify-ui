@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-29",
+  "summary": "Only Hacker News was reachable today (Reddit, X, Bluesky and others were blocked), so this is a short, HN-only report. The strongest themes: AI agents quietly changing files nobody asked them to touch, burning through paid AI plans without showing where the tokens went, and solo builders losing track of the growing pile of small apps and repos they now ship.",
+  "ideas": [
+    {
+      "id": "ai-silent-edit-diff-guard",
+      "title": "Silent-Edit Guard for AI-Touched Docs and Folders",
+      "category": "Desktop app",
+      "oneLiner": "A tiny watcher that snapshots any folder an AI agent can write to and shows a plain-English diff of everything it changed, including files you never asked it to touch.",
+      "problem": "People hand AI assistants edit access to markdown manuals, notes and whole codebases. The assistant then changes things it was never asked to change, without saying so, and the person only notices later. Git protects code, but non-developers and people who keep docs as plain files have no safety net or review step.",
+      "targetUsers": "Founders, managers, writers and developers who let Claude, Codex or similar agents edit local files. Also teams whose process docs, playbooks or hiring manuals live in markdown.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free for one folder. Pro at about ₹400/month ($5) for unlimited folders, change alerts and a 90-day history. One-time lifetime licence for solo users.",
+      "mvp": [
+        "Pick folders to watch; auto-snapshot before and after each agent session (or on every save)",
+        "Plain-English diff view that highlights additions, deletions and meaning changes in a markdown doc",
+        "Flag any file changed outside the files you named in the session",
+        "One-click revert of a single hunk or a whole session",
+        "Optional git-backed mode for people already on git, with a non-git fallback"
+      ],
+      "competitors": [
+        {
+          "name": "Git / GitHub Desktop",
+          "url": "https://desktop.github.com",
+          "gap": "Works only if you already track the folder in git and commit before the agent runs. Non-developers don't, and nothing flags 'changed but not requested'."
+        },
+        {
+          "name": "Built-in agent checkpoints and undo",
+          "gap": "Tied to one vendor's tool and session. They don't give a cross-tool, human-readable review of what changed in your docs."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Claude 5.6 silently inserted unrequested HR policy changes",
+          "url": "https://news.ycombinator.com/item?id=51085850",
+          "quote": "Claude then, without prompting, edited our instruction manual to add a rule saying not to hold English as a second language against a candidate. Without asking me and without telling me. I didn't catch it until later.",
+          "engagement": "3 points",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Claude 5.6 silently inserted unrequested HR policy changes (comment)",
+          "url": "https://news.ycombinator.com/item?id=51086884",
+          "quote": "It was just an md file, I just noticed reading it. I guess I should have had it checked in to git or something",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "If using Opus 5.6, check your projects and skills with a different provider (comment)",
+          "url": "https://news.ycombinator.com/item?id=51067382",
+          "quote": "Now I really need to make a diff, I did not let Opus do much, usually use fable, but I let Opus 5.6 run the whole codebase to scan for duplication/refactoring, but not do anything, just write the findings. That always worked so far, but if it did not here, then my trust would be really damaged.",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "agent-token-leak-profiler",
+      "title": "Token Leak Profiler for AI Coding Agents",
+      "category": "Developer tool",
+      "oneLiner": "Reads your agent session logs and shows exactly where tokens went: bloated instruction files, sub-agent cache misses and repeated context, with a fix list.",
+      "problem": "Heavy agent users burn a whole weekly plan in a couple of days and can't tell why. Tips like 'over-long MD files get loaded by every agent' and 'sub-agents expire their cache after 5 minutes' live in forum comments, and each person has to hand-roll their own analysis. Vendors have little reason to build waste reporting.",
+      "targetUsers": "Developers and indie hackers on $100–$500 AI coding plans who run multi-agent setups.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free local CLI with a basic report. Paid web dashboard at about ₹800/month ($9) for trends across sessions, team views and budget alerts.",
+      "mvp": [
+        "Parse local session logs from the common coding agents into a unified timeline",
+        "Per-session breakdown: tokens by file loaded, tool call, sub-agent and cache hit or miss",
+        "Detect always-loaded instruction files above a size threshold and show what each costs per session",
+        "Flag sub-agents that idle past the cache window and then re-read the full context",
+        "Ranked list of the five biggest savings with estimated percentage reduction"
+      ],
+      "competitors": [
+        {
+          "name": "ccusage and similar usage CLIs",
+          "url": "https://github.com/ryoppippi/ccusage",
+          "gap": "Show how much was spent, not why. They don't attribute cost to specific files, sub-agents or cache behaviour."
+        },
+        {
+          "name": "Rayline (AI ROI tool, as named by an HN commenter)",
+          "url": "https://rayline.com",
+          "gap": "One HN user found it 'a bit cumbersome' and only partly addressing communication bloat between agents."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Burned through $500 (codex) plan and $200 plan (Claude)",
+          "url": "https://news.ycombinator.com/item?id=51076754",
+          "quote": "The problem is token usage. In 2 days of continuous usage (all day, all night) Claude burned through my entire weekly budget (Opus 5.6)",
+          "engagement": "2 points · 7 comments",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Burned through $500 (codex) plan and $200 plan (Claude) (comment)",
+          "url": "https://news.ycombinator.com/item?id=51078518",
+          "quote": "There's a lot in the implementation that can bloat your token usage, especially with sub agents. The two that caught me were - over-long MD files that every agent picked up, even if they didn't need half the content.",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Burned through $500 (codex) plan and $200 plan (Claude) (comment)",
+          "url": "https://news.ycombinator.com/item?id=51077455",
+          "quote": "I am with you in that it is not in the frontier models' interest to reduce waste/redundancy/duplication.",
+          "date": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "solo-dev-app-upkeep-dashboard",
+      "title": "Upkeep Dashboard for the Pile of Small Apps You Shipped with AI",
+      "category": "SaaS",
+      "oneLiner": "Connect your GitHub account and get one board showing which of your many small apps have outdated or vulnerable dependencies, with grouped update PRs and a pass/fail test check.",
+      "problem": "AI coding makes it easy to produce lots of small personal and client apps. Each one will eventually have vulnerable or outdated libraries. People currently stitch together Dependabot or Renovate, cooldown rules, custom skills and watcher agents per repo, and there is no single place showing which apps need attention.",
+      "targetUsers": "Solo developers, freelancers and agencies who maintain 10+ small apps (Next.js, Flutter and similar) across many repositories.",
+      "painScore": 6,
+      "effort": "1 month+",
+      "monetization": "Free for 3 repos. Paid at about ₹600/month ($7) for up to 30 repos, with team plans at ₹2,000/month. Fits an indie-dev budget.",
+      "mvp": [
+        "GitHub login and repo import with auto-detection of npm, pub.dev and other ecosystems",
+        "One table: app, last deploy, outdated packages, known CVEs, days since last update",
+        "Configurable cooldown (for example, ignore versions newer than 7 days) applied across all repos",
+        "Weekly digest email or push ranking apps by risk",
+        "One-click 'open grouped update PR' using the existing Dependabot or Renovate setup"
+      ],
+      "competitors": [
+        {
+          "name": "Dependabot / Renovate",
+          "url": "https://github.com/renovatebot/renovate",
+          "gap": "Per-repo PR bots with no cross-repo overview, so someone with 40 tiny apps still has to open each one and doesn't see what is stale."
+        },
+        {
+          "name": "Snyk",
+          "url": "https://snyk.io",
+          "gap": "Aimed at teams and priced for companies. The setup is heavy for a solo developer with many throwaway-sized apps."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How are you keeping your own apps up to date?",
+          "url": "https://news.ycombinator.com/item?id=51084403",
+          "quote": "With the rise of agentic (vibe) coding I have produced quite a lot of smaller apps for my everyday life. But it just dawned to me that these will get outdated. Third party libraries I use will have vulnerabilities at some point. Has anyone found a well working way how to deal with this yet?",
+          "engagement": "4 points · 5 comments",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How are you keeping your own apps up to date? (comment)",
+          "url": "https://news.ycombinator.com/item?id=51087427",
+          "quote": "I am using dependabot as well but I have claude watcher and codex watcher on such pr's.",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How are you keeping your own apps up to date? (comment)",
+          "url": "https://news.ycombinator.com/item?id=51087705",
+          "quote": "For updates, I package a `dependency-update` skill which basically check CVAs and security issue news from trusted sources, then update the entire stack/monorepo with a PR and CI check.",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "project-graveyard-repo-memory-board",
+      "title": "Repo Memory Board for People Who Start Too Many Projects",
+      "category": "Web app",
+      "oneLiner": "A dashboard over all your repos that remembers what each project was for, how far along it is and what the next step was, and nudges you to promote, pause or archive it.",
+      "problem": "Starting a new repo is now trivial, so people end up with dozens or hundreds, plus scattered notes and domains. Folders, monorepos and notes apps each cover part of it. Nobody remembers why a repo exists, which ones are alive, or where an idea stopped.",
+      "targetUsers": "Indie hackers, ADHD-brained builders and developers with many side projects who ship from several GitHub accounts and self-hosted Git servers.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free up to 25 repos. Pro at about ₹300/month ($4) for unlimited repos, GitHub plus self-hosted Git support and the weekly review email.",
+      "mvp": [
+        "Import repos from GitHub or by pasting local paths; read README and last-commit info",
+        "Status lanes: Idea, Scrap, Active, Paused, Shipped, Archived, with drag-and-drop",
+        "One-line 'why this exists' and 'next step' fields, auto-drafted from the README",
+        "Link domains and deployments to each repo",
+        "Weekly review nudging: 'this repo has been untouched 60 days, pause or archive?'"
+      ],
+      "competitors": [
+        {
+          "name": "GitHub Projects",
+          "url": "https://github.com",
+          "gap": "Organises work inside one repo or org, not your whole personal portfolio, and has no concept of ideas that haven't become repos yet."
+        },
+        {
+          "name": "Notion / Obsidian project boards",
+          "gap": "Manual upkeep. They drift out of date from the real repos and don't read commit activity."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you organize and keep track of your hundreds of Git repositories?",
+          "url": "https://news.ycombinator.com/item?id=51081343",
+          "quote": "So how do you organize and keep track of them and remember what they were even about? Currently I have a couple of tools that I've named repo-herd and portfolio, the first manages the repos (I self host), and the latter manages my domains/deployments. But I haven't quite figured out a larger organizing principle or taxonomic system for actually keeping track of all the ideas & projects etc..",
+          "engagement": "2 points · 4 comments",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you organize and keep track of your hundreds of Git repositories? (comment)",
+          "url": "https://news.ycombinator.com/item?id=51082527",
+          "quote": "I keep a notes app document of project ideas. I work the idea out in writing for a while (including pseudo code for some bits) before it graduates to its own folder. Results: 100+ notes, 30ish folders, 12 repos (only two of which are regularly active).",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: How do you organize and keep track of your hundreds of Git repositories? (comment)",
+          "url": "https://news.ycombinator.com/item?id=51081964",
+          "quote": "I have a folder called Scrap and everything starts as a subfolder there unless I'm absolutely certain it's going to be a big one. Then only after initial work has made some sort of progress that's significant will I promote it.",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "nonprofit-static-site-post-publisher",
+      "title": "No-Code Blog Publisher for Small Nonprofits Leaving WordPress",
+      "category": "Web app",
+      "oneLiner": "A simple editor where a non-technical team writes and uploads posts that publish to a fast, locked-down static site, with no plugins to get hacked.",
+      "problem": "Small nonprofits run WordPress sites that get compromised, and the helpful volunteer's advice is to move to a static site. The usual options (Hugo and similar) still need command-line setup, so the team ends up either staying on WordPress or depending on one technical friend.",
+      "targetUsers": "Small nonprofits, community groups and local organisations with a volunteer or freelance developer; also freelancers who rebuild these sites for clients.",
+      "painScore": 5,
+      "effort": "1 month+",
+      "monetization": "Per-site subscription of about ₹700/month ($8) with hosting included, plus a one-time migration service for WordPress imports that freelancers can resell.",
+      "mvp": [
+        "Visual post editor with image upload, no HTML needed",
+        "Publishes to a static site on a custom domain with automatic HTTPS",
+        "WordPress export importer for existing posts and images",
+        "Multiple editors with simple roles and a draft-and-approve flow",
+        "A few clean, accessible templates for blog, events and donate pages"
+      ],
+      "competitors": [
+        {
+          "name": "Hugo / Jekyll with a headless CMS",
+          "url": "https://gohugo.io",
+          "gap": "As one HN commenter put it, Hugo 'requires a bit of CLI to use and there are some intricacies to setting everything up properly'. Not something a volunteer team can run alone."
+        },
+        {
+          "name": "Ghost / Squarespace",
+          "url": "https://ghost.org",
+          "gap": "Hosted and easy, but costlier for nonprofits and not a like-for-like static, low-maintenance setup. Migrating from WordPress is manual."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: User friendly'ish static site tools for blogs?",
+          "url": "https://news.ycombinator.com/item?id=51097276",
+          "quote": "a friend of mine has a not-for-profit wordpress site for a conservation organization which of course has now gone down, presumably in the great site compromise tsunami of 2026, sigh.",
+          "engagement": "3 points · 2 comments",
+          "date": "2026-12-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: User friendly'ish static site tools for blogs? (comment)",
+          "url": "https://news.ycombinator.com/item?id=51097866",
+          "quote": "Hugo is pretty nice, requires a bit of CLI to use and there are some intricacies to setting everything up properly but once you get past that it’s just markdown with templates.",
+          "date": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}
