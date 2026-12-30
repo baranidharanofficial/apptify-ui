@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-30",
+  "summary": "Today's reachable evidence came from Hacker News (Reddit, X and Bluesky were blocked), so the pool is smaller than usual. Three themes stood out: silent policy and account changes by big platforms (Sony's AI-training clause, Tesla's Grok, Bitbucket's dormant-repo deletions), people wanting to shrink their breach exposure, and hobbyists wanting AI to turn a broken household part into a printable file without CAD skills.",
+  "ideas": [
+    {
+      "id": "ai-policy-change-radar-with-optout-steps",
+      "title": "AI Policy Radar: alerts and opt-out steps when a service starts training on your data",
+      "category": "Mobile app",
+      "oneLiner": "Tells you when a service you use quietly changes its terms to allow AI training, and walks you through the exact opt-out.",
+      "problem": "Companies are adding AI-training and AI-feature clauses to privacy policies and sending notices months late or in emails that look like phishing. Users find out from the news, and opt-outs are buried or missing, so people cannot tell what they agreed to or how to refuse.",
+      "targetUsers": "Privacy-conscious consumers, gamers, car owners and parents who use many subscription services and do not read policy emails.",
+      "painScore": 8,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 5 tracked services; ₹149/month or ₹1,199/year for unlimited services, family sharing and forwarded-email scanning.",
+      "mvp": [
+        "Pick services from a curated list of popular ones (PlayStation, Tesla, Google, Meta, OpenAI and others)",
+        "Daily diff of each service's privacy policy and terms with an AI-training and data-sharing flag",
+        "Push alert that says in plain words what changed and the effective date",
+        "Step-by-step opt-out checklist per service, with a link to the settings page or the privacy contact",
+        "Forward-a-policy-email feature that tells you whether it is a real notice or likely phishing"
+      ],
+      "competitors": [
+        {
+          "name": "Visualping",
+          "url": "https://visualping.io/blog/vendor-policy-changes-timeline",
+          "gap": "A general page-change monitor aimed at businesses. The user writes the alert rule and gets no opt-out guidance."
+        },
+        {
+          "name": "TOSTracker",
+          "url": "https://chromewebstore.google.com/detail/dohnhphahiebfimneeofjgmpblloldli",
+          "gap": "A browser extension that tracks legal-document changes, but it has no consumer mobile alerts or per-service opt-out walkthrough."
+        },
+        {
+          "name": "PageCrawl",
+          "url": "https://pagecrawl.io/tools/legal-page-monitor.html",
+          "gap": "Built for monitoring vendors in a business setting. It is not a consumer app that says how to turn the feature off."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+          "url": "https://news.ycombinator.com/item?id=51102312",
+          "quote": "So,they actually changed the policy and sent a notice 3 months later. I guess thinking that people may assume they missed an email?",
+          "engagement": "698 points · 394 comments",
+          "date": "2026-12-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+          "url": "https://news.ycombinator.com/item?id=51102917",
+          "quote": "I got that email and thought I was getting phished, since the email said 'effective from 29 September 2026', the email came from what at first glance seemed like a non-Sony domain",
+          "engagement": "698 points · 394 comments",
+          "date": "2026-12-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+          "url": "https://news.ycombinator.com/item?id=51103047",
+          "quote": "It should be possible to opt out of data processing, especially when such a feature is being added retroactively.",
+          "engagement": "698 points · 394 comments",
+          "date": "2026-12-29"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Tesla is installing Grok in Tesla cars. I don't want that shit",
+          "url": "https://news.ycombinator.com/item?id=51055881",
+          "quote": "They make it opt out also, with dark patterns to find out how to fully opt out.",
+          "engagement": "56 points · 50 comments",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "git-host-dormant-repo-deletion-guard",
+      "title": "RepoGuard: mirror your repos and warn you before a host deletes them",
+      "category": "Developer tool",
+      "oneLiner": "Mirrors all your repos, including issues and PRs, to storage you control and alerts you when a git host announces a cleanup or your account is suspended.",
+      "problem": "Bitbucket deleted old free workspaces. Some owners say they got no clear warning, and others say one vague email was easy to miss. A GitHub ban with no explanation was reported in the same thread. Developers know they should keep backups but find cloning every repo and branch to several places tedious, and plain clones lose issues and PRs.",
+      "targetUsers": "Developers with old hobby, client or open-source repos spread across GitHub, GitLab and Bitbucket, plus freelancers who host client code on free tiers.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free CLI plus a hosted tier at ₹199/month that adds scheduled mirroring to S3, R2 or Backblaze, deletion-email detection and restore verification.",
+      "mvp": [
+        "Connect GitHub, GitLab and Bitbucket with read tokens and list every repo, including forks and archived ones",
+        "Scheduled full mirror (all branches and tags) to local disk or S3-compatible storage",
+        "Export issues, PRs and wikis as JSON or Markdown next to each mirror",
+        "Detect host announcements (forwarded or scanned emails with subjects like 'Upcoming changes to free workspaces') and alert at 30, 7 and 1 days",
+        "Weekly restore test that clones the mirror and confirms it opens"
+      ],
+      "competitors": [
+        {
+          "name": "Gickup",
+          "url": "https://github.com/cooperspencer/gickup",
+          "gap": "A tool recommended in the thread for backing up repos. It mirrors code, but it does not warn you about host deletion notices, and the thread notes issues and other extras would not be recovered."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
+          "url": "https://news.ycombinator.com/item?id=51048950",
+          "quote": "I didn't log in for few years I would say that's my fault but today, to my surprise, all my repositories were deleted and there's no communication in my email inbox warning me about my repositories being deleted.",
+          "engagement": "186 points · 77 comments",
+          "date": "2026-12-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
+          "url": "https://news.ycombinator.com/item?id=51050522",
+          "quote": "They deleted my old account after sending only one email with the ambiguous title \"Upcoming changes to Free Bitbucket workspaces,\" which I completely overlooked.",
+          "engagement": "186 points · 77 comments",
+          "date": "2026-12-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
+          "url": "https://news.ycombinator.com/item?id=51050882",
+          "quote": "If you are planning destructive activities, you should be more proactive about communication. A warning at the 30/7/1d marks would have helped immensely.",
+          "engagement": "186 points · 77 comments",
+          "date": "2026-12-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
+          "url": "https://news.ycombinator.com/item?id=51052917",
+          "quote": "it does get cumbersome to maintain clones of every branch of your repo on several machines.",
+          "engagement": "186 points · 77 comments",
+          "date": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "photo-to-parametric-replacement-part-designer",
+      "title": "FixPrint: describe a broken part, get a tweakable printable design",
+      "category": "AI tool",
+      "oneLiner": "Upload photos and measurements of a broken household part and get a parametric model with dimension sliders, ready to export as STL.",
+      "problem": "Hobbyists mostly use 3D printers to fix broken things, then let them sit unused because modelling takes skill. People who use AI say it needs several print-and-retry rounds to get inner geometry and tolerances right, and one suggests having the AI build a small parametric designer app instead of a raw mesh.",
+      "targetUsers": "New and casual 3D printer owners, renters and parents who want to replace clips, knobs, brackets and covers.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 3 designs a month; ₹299/month for unlimited designs, saved parameter presets and a tolerance-calibration profile for your printer.",
+      "mvp": [
+        "Describe the part and upload up to 3 photos with a coin or ruler for scale",
+        "AI generates a parametric OpenSCAD or build123d script and renders it in the browser",
+        "Sliders for dimensions and tolerances, with a hole and shaft fit helper",
+        "One-click STL and 3MF export",
+        "Printer calibration test piece that stores your tolerance offsets for the next design"
+      ],
+      "competitors": [
+        {
+          "name": "Meshy",
+          "url": "https://www.meshy.ai/tutorials/how-to-3d-print-car-parts",
+          "gap": "Produces a mesh from a photo. Its own guide limits this to visible plastic parts, and meshes usually need cleanup before printing."
+        },
+        {
+          "name": "3D AI Studio",
+          "url": "https://www.3daistudio.com/convert/photo-to-stl",
+          "gap": "Photo-to-STL output has no parametric sliders. A photo shows only the outside, so internal fit dimensions have to be measured and corrected by hand."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is your 3D printer worth the time and money?",
+          "url": "https://news.ycombinator.com/item?id=51068681",
+          "quote": "It took two prompt->print iterations to get all of the complicated inner geometry, spacing, and dimensions exactly correct",
+          "engagement": "79 points · 91 comments",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is your 3D printer worth the time and money?",
+          "url": "https://news.ycombinator.com/item?id=51068149",
+          "quote": "I would recommend not having it generate models directly, but instead I have it generate a simple 'designer' webapp where you list the general idea of the shape/form/construction of what you need and the parameters (dimensions, tolerances) that you want to be able to tweak in your prompt.",
+          "engagement": "79 points · 91 comments",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is your 3D printer worth the time and money?",
+          "url": "https://news.ycombinator.com/item?id=51067786",
+          "quote": "I primarily use mine for fixing broken things so it sits for quite a bit of time.",
+          "engagement": "79 points · 91 comments",
+          "date": "2026-12-26"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is your 3D printer worth the time and money?",
+          "url": "https://news.ycombinator.com/item?id=51068131",
+          "quote": "How much mechanical engineering do you need to know, in order to design parts and mechanisms efficiently enough to make good use of it?",
+          "engagement": "79 points · 91 comments",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "old-account-finder-and-deletion-queue",
+      "title": "AccountSweep: find forgotten accounts from your inbox and delete them one by one",
+      "category": "Web app",
+      "oneLiner": "Scans your mailbox locally for welcome and receipt emails, lists every service you signed up for and gives a guided deletion queue.",
+      "problem": "After a year of breaches, people say the best defence is deleting stray accounts, but the advice is to hunt through your inbox for welcome emails by hand. People still get breach notices from stores they used years ago, and cutting down alerts and scams is the main benefit.",
+      "targetUsers": "Anyone worried about breaches, especially long-time Gmail users with a decade of signups.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free to scan and list; ₹99 one-time per cleanup run for the guided deletion queue, with a ₹399/year plan that adds a monthly rescan and breach alerts.",
+      "mvp": [
+        "Gmail or IMAP read-only scan that runs in the browser so mail never leaves the device",
+        "Group results by service, with signup date and last email date",
+        "Deletion links and support-email templates for common services",
+        "Mark each account as keep, delete or done, with a checklist saved locally",
+        "Breach cross-check so the riskiest accounts are listed first"
+      ],
+      "competitors": [
+        {
+          "name": "Norton Online Account Cleaner",
+          "url": "https://support.norton.com/sp/en/us/home/current/solutions/v20250529181127554",
+          "gap": "Bundled into a paid security suite, not a standalone, privacy-first tool."
+        },
+        {
+          "name": "Delete_Me (GitHub project)",
+          "url": "https://github.com/jonathanj502/Delete_Me",
+          "gap": "Scans Gmail and outputs a spreadsheet, but does not help with the deletion itself."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Cyberattacks and data breaches – what do you do?",
+          "url": "https://news.ycombinator.com/item?id=51051235",
+          "quote": "Go through your password manager and delete every account except the rarest few. Go through your email and find all the welcome emails from services you signed up for.",
+          "engagement": "129 points · 104 comments",
+          "date": "2026-12-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Cyberattacks and data breaches – what do you do?",
+          "url": "https://news.ycombinator.com/item?id=51051512",
+          "quote": "I deleted all my stray accounts years ago, but still get data breach notifications from random companies I purchased something from in 2011.",
+          "engagement": "129 points · 104 comments",
+          "date": "2026-12-25"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Cyberattacks and data breaches – what do you do?",
+          "url": "https://news.ycombinator.com/item?id=51052322",
+          "quote": "most people should attempt to protect their data if only to reduce the daily noise of alerts, spam, scams and whatnot.",
+          "engagement": "129 points · 104 comments",
+          "date": "2026-12-25"
+        }
+      ]
+    }
+  ]
+}
