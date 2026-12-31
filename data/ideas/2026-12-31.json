@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-31",
+  "summary": "Reddit, X and Bluesky were unreachable today, so every source here is a Hacker News comment, and most of the feed was AI-vendor drama already covered in earlier reports. The new, buildable themes are people forced onto Meta for local life, the loop of phone trees and chatbots with no human, invasive interview-proctoring software, RSS discovery gaps, and hobbyists with LoRa mesh radios and nobody nearby to talk to.",
+  "ideas": [
+    {
+      "id": "meta-only-local-announcements-digest",
+      "title": "Local Digest: Meta-only announcements delivered without the Meta apps",
+      "category": "Mobile app",
+      "oneLiner": "Follow the public Facebook/Instagram pages of your local clubs, bars and HOA and get a clean daily digest, with no feed, no DMs and no scrolling.",
+      "problem": "People who try to quit Meta find that local clubs, bars, HOAs and event organisers post announcements only there, so leaving means missing everything. Others who already left or limit use cannot even get reliable notifications for Marketplace or private groups. Existing RSS bridges for Facebook break often and cannot read private groups.",
+      "targetUsers": "People trying to cut down on Facebook/Instagram but who still depend on it for local clubs, events, neighbourhood groups and small businesses. In India, the same applies to society/RWA and local-business pages.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free for 5 followed pages; about $2/month (₹99) for unlimited pages, email/WhatsApp digests and event calendar export.",
+      "mvp": [
+        "Paste or search a public page/group URL and follow it",
+        "Daily or weekly digest of new posts (text and images) with no infinite scroll",
+        "Event detection with one-tap add to calendar",
+        "Push or email delivery so the Meta app is never opened",
+        "Keyword filters, such as only posts that mention 'event' or 'closed'",
+        "Clear 'could not fetch' status when a page changes, instead of silent failure"
+      ],
+      "competitors": [
+        {
+          "name": "OpenRSS",
+          "url": "https://openrss.org",
+          "gap": "Its Facebook feeds only work for content reachable without an account and are marked experimental, so private or login-gated groups fail."
+        },
+        {
+          "name": "facebook2rss",
+          "url": "https://www.github.com/yshalsager/facebook2rss",
+          "gap": "Covers pages and public groups only. The maintainer says it is no longer in active development."
+        },
+        {
+          "name": "RSS-Bridge",
+          "url": "https://github.com/RSS-Bridge/rss-bridge",
+          "gap": "Self-hosted and technical. Users report 'Unable to get the page id' errors because of Facebook's login requirement."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "I can't afford to quit Facebook (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=51114485",
+          "quote": "My local photography clubs post announcements exclusively on Meta properties, as do local cocktail bars, as does my HOA, as does....you get the point. Fundamentally, if you're not there you're not going to be aware of what's happening.",
+          "engagement": "Thread: 96 comments",
+          "date": "2026-12-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS is the best social media network/platform (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=51124550",
+          "quote": "One thing I would pay money for is the ability to consume Facebook private groups as an RSS feed - but their API doesn't allow it. (And maybe even messages, too - Facebook has stopped emailing me when I get new messages, which makes using Facebook Marketplace difficult.)",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "reach-a-human-escalation-kit",
+      "title": "Human Please: find the fastest route to a real person at any company",
+      "category": "Mobile app",
+      "oneLiner": "A crowd-sourced, per-company map of how to escape chatbots and phone trees, plus a ready-to-send 'I request a human' message that cites the right law.",
+      "problem": "People get stuck in phone-tree loops and chatbots that answer with nonsense, and even when a human exists they may have no power to help. California is about to make talking to a human a legal right, which gives users a concrete lever to pull, but nobody tells them how to use it.",
+      "targetUsers": "Anyone stuck with a bank, telecom, airline, delivery or tech platform whose support is automated. This is especially relevant for India users dealing with banks, telecoms and e-commerce.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "Free to read. About $3/month (₹149) for saved case history, escalation timers and auto-drafted letters. Possible affiliate links to consumer-rights services.",
+      "mvp": [
+        "Company search with the keypress or phrase sequence that reaches an agent",
+        "Community voting on whether a route still works, with a last-verified date",
+        "Copy-paste 'request a human' message templates, including the California right where it applies",
+        "Case tracker with reference numbers, timestamps and an escalation reminder",
+        "Escalation ladder: nodal officer, regulator or ombudsman, with contact links for India and the US"
+      ],
+      "competitors": [
+        {
+          "name": "GetHuman",
+          "url": "https://gethuman.com",
+          "gap": "Ad-supported callback service, rated around 2.0/5 on the App Store from about 116 ratings. Reviewers say it is worse than calling support directly."
+        },
+        {
+          "name": "Skipper AI",
+          "url": "https://apps.apple.com/us/app/skipper-ai/id6479819430",
+          "gap": "Navigates phone trees on your behalf, but covers phone only. It has no chatbot escape routes, legal templates or case tracking."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "'I'd like to speak to a human.' In California, that will soon be a right",
+          "url": "https://news.ycombinator.com/item?id=51119872",
+          "quote": "I don't know. Will they? This should, at minimum, help with Kafkaesque situations some people experience, where tech company does something insane and there is no way to contact them (and chatbot responds with nonsense).",
+          "engagement": "Thread: 282 comments",
+          "date": "2026-12-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "'I'd like to speak to a human.' In California, that will soon be a right",
+          "url": "https://news.ycombinator.com/item?id=51120687",
+          "quote": "I've gotten stuck in infinite loops with some phone trees, so this would at least solve that problem",
+          "date": "2026-12-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "'I'd like to speak to a human.' In California, that will soon be a right",
+          "url": "https://news.ycombinator.com/item?id=51119747",
+          "quote": "Most businesses here in Dubai will have a phone line to a human and that human is absolutely helpless to help you.",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "interview-proctoring-safe-launcher",
+      "title": "TestGuard: audit and contain proctoring and take-home test software on your own Mac",
+      "category": "Desktop app",
+      "oneLiner": "Before you run a company's coding-test app, see exactly what it asks for, run it with a throwaway user profile, log what it touches, and undo the permissions afterwards.",
+      "problem": "Online assessments increasingly ask for macOS Full Disk Access, which exposes mail, messages, browser profiles and SSH keys. Candidates are told to buy a spare laptop or use a VM, but proctoring tools can block virtual machines. Fake job interviews have also been used to steal credentials.",
+      "targetUsers": "Job seekers, especially developers, taking proctored assessments on a personal computer, and freelancers handed take-home tools by unknown companies.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free permission scanner. About $9 one-time, or $4/month for the sandboxed profile, activity log and automatic permission revoke.",
+      "mvp": [
+        "Drag in an installer or app and list the entitlements and permissions it requests",
+        "One-click temporary standard user or profile that holds none of your files",
+        "Snapshot of which files and network hosts the test app touched during the session",
+        "One-click revoke of Full Disk Access and other TCC permissions plus an uninstall checklist",
+        "Plain-language checklist for spotting fake interview and phishing setups"
+      ],
+      "competitors": [
+        {
+          "name": "HackerRank proctoring (official docs)",
+          "gap": "Prevents the test from running on a virtual machine, so the usual advice to use a VM fails. Nothing audits what the app actually does."
+        },
+        {
+          "name": "Parallels / UTM virtual machines",
+          "gap": "Heavy to set up, and blocked by proctoring tools that detect VMs."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+          "url": "https://news.ycombinator.com/item?id=51115631",
+          "quote": "Full Disk Access isn't \"read the folder with the test\" — on macOS it's read everything TCC protects: Mail, Messages, Safari/Chrome profiles, your ~/.ssh keys, cloud-synced docs, exported password stores. No take-home needs any of that to run.",
+          "engagement": "Thread: 740 comments",
+          "date": "2026-12-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+          "url": "https://news.ycombinator.com/item?id=51115702",
+          "quote": "I assume if hackerrank is actually administering this software then at least it's not going to steal your ssh keys (though malice and incompetence leading to this aren't ruled out). But there have been a number of fake job interviews set up to exfiltrate data which interviewees had access to from their existing companies",
+          "date": "2026-12-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Is requiring Full Disk Access for a coding test normal now?",
+          "url": "https://news.ycombinator.com/item?id=51115874",
+          "quote": "From the docs > Prevents the test from running on a virtual machine.",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "feed-anything-rss-discovery-extension",
+      "title": "FeedFinder: browser extension that finds feeds, requests missing ones and fills the gaps",
+      "category": "Browser extension",
+      "oneLiner": "One click finds a site's feed, generates one if none exists, suggests similar writers to follow, and sends a polite 'please add an RSS feed' message to authors without one.",
+      "problem": "RSS users say discovery is the biggest problem, and many blogs lack feeds simply because the author never thought of adding one. Readers currently have to email authors manually or give up.",
+      "targetUsers": "RSS and newsletter readers, indie bloggers, and researchers who follow many small sites.",
+      "painScore": 5,
+      "effort": "1–2 weeks",
+      "monetization": "Free for finding and generating feeds. About $3/month for hosted generated feeds, sync and OPML discovery recommendations.",
+      "mvp": [
+        "Detect existing feeds on the current page and show them in the popup",
+        "Generate a feed from a blog index page using simple selectors",
+        "One-click 'ask the author for a feed' email template",
+        "Show similar blogs, using blogroll links on the page, as follow suggestions",
+        "Export to OPML or send straight to the user's reader"
+      ],
+      "competitors": [
+        {
+          "name": "RSS-Bridge",
+          "url": "https://github.com/RSS-Bridge/rss-bridge",
+          "gap": "Self-hosted and aimed at technical users, with no discovery or author outreach."
+        },
+        {
+          "name": "OpenRSS",
+          "url": "https://openrss.org",
+          "gap": "Hosted feed generator for pages that have none. It has no discovery of new writers to follow."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "RSS is the best social media network/platform (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=51124548",
+          "quote": "The biggest problem with RSS for me is discovery. How do I find interesting people to subscribe to?",
+          "date": "2026-12-30"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "RSS is the best social media network/platform (HN thread)",
+          "url": "https://news.ycombinator.com/item?id=51125633",
+          "quote": "If I really like a post and I would really like to subscribe I send a polite email to the author asking them to consider adding a feed. The hit rate is surprisingly high, most blogs without feeds don't have them because their authors didn't think of adding them, not because they dislike feeds.",
+          "date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "mesh-radio-neighbour-finder",
+      "title": "MeshMeet: find and organise local Meshtastic users near you",
+      "category": "Mobile app",
+      "oneLiner": "Show who in your area runs LoRa mesh nodes, plan coverage, and organise tiny local groups so new hobbyists do not give up.",
+      "problem": "Hobbyists buy mesh radios, then quit because no one else nearby is on the network, and the few who run meetups get only three people. Public maps miss many nodes, so an empty map does not mean no users. Meanwhile, people are naming mesh radio as a fallback if telecoms fail, but it only works if neighbours are on it.",
+      "targetUsers": "Meshtastic and LoRa hobbyists, preparedness-minded families, and local ham or maker clubs.",
+      "painScore": 4,
+      "effort": "1 month+",
+      "monetization": "Free community map. About $2/month for coverage planning, node health alerts and group tools. Possible affiliate links for radios and antennas.",
+      "mvp": [
+        "Opt-in map of local nodes and interested people, with no public location exposure by default",
+        "Coverage estimate from terrain, with a field-test report layer",
+        "Local group page with meetup scheduling and a 'wanted: node here' request to fill coverage gaps",
+        "Starter guide that matches radio and antenna choices to the local network",
+        "Node uptime check and dead-node alerts"
+      ],
+      "competitors": [
+        {
+          "name": "Meshtastic Map (MQTT-based)",
+          "gap": "Only shows nodes that report to MQTT, so most nodes are missing and an empty area is misleading."
+        },
+        {
+          "name": "awesome-meshtastic community list",
+          "url": "https://github.com/ShakataGaNai/awesome-meshtastic/",
+          "gap": "A static list of links to Discord, Matrix and Telegram groups. It has no way to find people by street or city."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: What are you building in your Christmas ho…",
+          "url": "https://news.ycombinator.com/item?id=51086288",
+          "quote": "Mesh as in Meshtastic / Meshcore? I got into it a while back but gave up when it turned out there's no one else around here doing it.",
+          "date": "2026-12-28"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "HN comment thread: Anyone Remember How YC Started and Aaron Swar…",
+          "url": "https://news.ycombinator.com/item?id=51033134",
+          "quote": "I even went to a little makeshift meshtastic side meetup to try and do something different. Unfortunately only 3 of us showed.",
+          "date": "2026-12-24"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Low-tech fallbacks in case of more severe telecom disruptions?",
+          "url": "https://news.ycombinator.com/item?id=51126771",
+          "quote": "If there is a nation-wide or planet wide power outage high altitude EMP's then the only options are HF radio and relayed digital radio networks like meshtastic in terms of something everyone can use . Only a small subset of HN are on one of those.",
+          "date": "2026-12-31"
+        }
+      ]
+    }
+  ]
+}
