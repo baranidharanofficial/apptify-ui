@@ -1,0 +1,216 @@
+{
+  "date": "2027-01-02",
+  "summary": "Thin day: Reddit, Bluesky and X were unreachable from the research sandbox, so every source today is a Hacker News post or comment from the last week, and only four ideas cleared the 2-source bar. Themes: solo Android devs stuck on Google Play's 12-tester rule, non-technical families wanting a safe, capped alternative to Claude, small platforms getting domains suspended over missed abuse emails, and Audible credits vanishing on cancellation.",
+  "ideas": [
+    {
+      "id": "play-store-closed-test-tester-matchmaker",
+      "title": "Closed-Test Crew: verified testers for Google Play's 12-testers-for-14-days rule",
+      "category": "Web app",
+      "oneLiner": "A matchmaking app that pairs indie Android/Flutter developers into small pods of real, engaged testers and tracks the 14-day opt-in clock until production access is granted.",
+      "problem": "Personal developer accounts must run a closed test with 12 testers opted in for 14 continuous days before an app can go public. Solo developers say the paperwork and tester hunt take longer than building the app, and some give up on publishing entirely.",
+      "targetUsers": "Solo and hobbyist Android/Flutter developers on personal Play Console accounts, including the growing number shipping small LLM-assisted apps.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Free to join with a give-one-test-one credit system; paid fast-lane (about ₹199–₹499 per app) for a guaranteed pod of 12 verified testers and a 'day N of 14' dashboard with drop-out replacement.",
+      "mvp": [
+        "Sign in with Google and paste your Play closed-test opt-in link plus the testers group email",
+        "Credit ledger: test someone else's app for a few days to earn a tester slot for your own",
+        "Automatic 14-day countdown per app with reminders to testers who have not opened the app",
+        "Replacement queue when a tester drops out before day 14",
+        "Simple quality signal: testers confirm they installed and used the app, with optional written feedback"
+      ],
+      "competitors": [
+        {
+          "name": "Testers Community (Google Group and app)",
+          "url": "https://groups.google.com/g/testers-community/about",
+          "gap": "Mutual-testing exchange with vendor-reported scale but unverified tester quality; pushes paid tiers and offers no visibility into whether each tester stays opted in for all 14 days."
+        },
+        {
+          "name": "Get 12 Testers (Google Group)",
+          "url": "https://groups.google.com/g/get12testers/about",
+          "gap": "A plain mailing group with no tracking, no dropout replacement and no reputation system."
+        },
+        {
+          "name": "Fiverr tester gigs",
+          "url": "https://fiverr.com/adsexperted/provide-12-testers-for-google-play-closed-testing-for-14-days",
+          "gap": "Paid, often low-engagement or suspect accounts that risk breaking Play policy."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Batteryless NFC photo frame Android app",
+          "url": "https://news.ycombinator.com/item?id=51077437",
+          "quote": "Getting it through Google Play Store content ratings, etc. took longer than building it. It just cleared review as a closed test, and Play Store needs 12 testers opted in for 14 days before it can go public.",
+          "date": "2026-12-27"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Where do I find good (vibecoded) apps?",
+          "url": "https://news.ycombinator.com/item?id=51107381",
+          "quote": "I'm not planning on publishing that app, especially now that I need to comply with the Play store's 12 testers over 14 days requirement.",
+          "date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "family-ai-hub-with-spend-caps",
+      "title": "Family AI Hub: one private chat app for the household, any model, hard spend caps",
+      "category": "Web app",
+      "oneLiner": "A hosted multi-model chat workspace for non-technical family members with per-person budgets, kid-safe modes and one-tap model switching behind a simple native-feeling app.",
+      "problem": "People leaving a single AI vendor want something their wife, kids and relatives can use for proofreading and homework, but the DIY route (LibreChat plus OpenRouter) has no native app. Separately, users report cloud AI platforms with many controls but no hard spending cap, and top-ups that cost more after tax than expected.",
+      "targetUsers": "Tech-literate parents who act as the family's IT department and want to pay once for several models without handing out API keys.",
+      "painScore": 7,
+      "effort": "1–2 weeks",
+      "monetization": "Flat ₹399–₹799/month per household including a credit pool, or bring-your-own-key at ₹149/month; optional self-host licence for homelab users.",
+      "mvp": [
+        "Household workspace with per-member profiles, each with a monthly hard spend cap that actually stops requests",
+        "Model picker with 3–5 presets (fast, smart, cheap, private/zero-data-retention) routed through an aggregator",
+        "Kid mode: homework-help system prompt, topic filters and parent-visible usage summaries",
+        "Installable PWA, plus a Flutter wrapper for Android and iOS home-screen use",
+        "Tax-inclusive cost display so top-ups show the final price before paying"
+      ],
+      "competitors": [
+        {
+          "name": "LibreChat + OpenRouter (self-hosted)",
+          "url": "https://www.librechat.ai",
+          "gap": "Works, but needs setup and maintenance, and users note there is no native app, just a PWA."
+        },
+        {
+          "name": "ChatGPT / Claude family or team plans",
+          "url": "https://claude.ai",
+          "gap": "Tied to one vendor, which is exactly what people are trying to leave, and weak per-member spending controls."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Good Alternatives to Claude?",
+          "url": "https://news.ycombinator.com/item?id=51141334",
+          "quote": "what's the best alternative to Claude for my wife, kids, relatives, etc? Wife uses it to proofread her writing, kids use it for homework help, etc...",
+          "date": "2027-01-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Good alternatives to Claude?",
+          "url": "https://news.ycombinator.com/item?id=51141549",
+          "quote": "For non-tech family I'm currently playing with librechat, with different openweight and closed models via openrouter that has \"verified ZDR\" badge. No native app though, just PWA.",
+          "date": "2027-01-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: Good alternatives to Claude?",
+          "url": "https://news.ycombinator.com/item?id=51144782",
+          "quote": "All kind of controls except a cap on spent, source: their support after I got a $1500+ bill",
+          "date": "2027-01-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Ask HN: When did OpenRouter start charging sales tax?",
+          "url": "https://news.ycombinator.com/item?id=51155315",
+          "quote": "I just topped up $50 and it cost me ~$57 all-in. That's wild. It was ~$52 before.",
+          "date": "2027-01-02"
+        }
+      ]
+    },
+    {
+      "id": "abuse-notice-pager-for-ugc-platforms",
+      "title": "Abuse-Notice Pager: never miss a registrar, CDN or host takedown warning",
+      "category": "SaaS",
+      "oneLiner": "Reads your abuse@, Cloudflare, registrar and hosting notices, flags the ones that carry a deadline, and escalates by SMS or call until someone acknowledges and disables the offending account.",
+      "problem": "A small checkout platform's whole domain was put on clientHold after a single customer's phishing page, because a generic abuse email sent a week earlier was missed over the holidays. The founder says the email did not convey urgency, there was no dashboard warning, and there was no notice when the hold was applied.",
+      "targetUsers": "Small SaaS and multi-tenant platforms that host customer subdomains or user content, run by one to five people with no trust-and-safety staff.",
+      "painScore": 6,
+      "effort": "1–2 weeks",
+      "monetization": "₹1,499–₹4,999/month per domain portfolio; free tier for one domain with email-only alerts.",
+      "mvp": [
+        "Forwarding address plus Gmail/IMAP connector that classifies phishing, malware and legal notices from Cloudflare, registrars and hosts",
+        "Deadline extraction with escalating alerts via push, SMS and voice call until acknowledged",
+        "One-click tenant suspend webhook for your own app's API",
+        "Timeline log of every notice and response, ready to paste into a support escalation",
+        "Daily heartbeat that checks domain status for clientHold or serverHold"
+      ],
+      "competitors": [
+        {
+          "name": "Cloudflare abuse reports dashboard",
+          "url": "https://www.cloudflare.com",
+          "gap": "Reports sit under Manage account > Abuse & enforcement, with no urgency signalling, no deadline warning and no notice when action is taken."
+        },
+        {
+          "name": "PagerDuty / Opsgenie",
+          "url": "https://www.pagerduty.com",
+          "gap": "Built for uptime incidents and not wired to abuse emails or takedown deadlines; overkill and costly for a solo operator."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
+          "url": "https://news.ycombinator.com/item?id=51150910",
+          "quote": "Cloudflare emailed us on December 23, but I missed that email over Christmas.",
+          "engagement": "96 points",
+          "date": "2027-01-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing (comment)",
+          "url": "https://news.ycombinator.com/item?id=51151138",
+          "quote": "We've had issues where Google Cloud randomly blocks access, Supabase is down and our website doesn't work, but NOTHING is as unreliable as Cloudflare support.",
+          "date": "2027-01-01"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing (comment)",
+          "url": "https://news.ycombinator.com/item?id=51151931",
+          "quote": "TONS of companies host public content on their own domain, from github to Wikipedia to Anthropic. Do you think these companies respond to abuse reports quickly?",
+          "date": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "audible-credit-cancel-guard",
+      "title": "Credit Guard: stop losing subscription credits when you cancel",
+      "category": "Mobile app",
+      "oneLiner": "A small tracker that reminds you to spend audiobook and subscription credits before the final billing date, with a 'what will I lose if I cancel' check.",
+      "problem": "Users report that cancelling Audible, including when a spouse cancels for them, wipes accumulated credits instantly. Others say the move that finally made them cancel was having to spend credits and save purchased titles first.",
+      "targetUsers": "Audiobook listeners and anyone with credit-based subscriptions (Audible, Scribd-style plans, stock-photo packs) who cancels to save money.",
+      "painScore": 5,
+      "effort": "Weekend",
+      "monetization": "Free for three subscriptions; ₹99/month or ₹799/year for unlimited trackers and calendar-based alerts.",
+      "mvp": [
+        "Add a subscription with credit balance, monthly accrual and the next billing date",
+        "Push reminder 7, 3 and 1 day before renewal: 'You will lose N credits if you cancel'",
+        "Wishlist with a price check so you know what to redeem credits on",
+        "Shared-household mode so a partner sees the balance before cancelling",
+        "Cancel checklist: what stays, what locks, what to download first"
+      ],
+      "competitors": [
+        {
+          "name": "Audible's own cancellation page",
+          "url": "https://help.audible.com/s/article/before-you-cancel-your-audible-membership",
+          "gap": "Tells you to use credits before the final billing cycle, but nothing proactively reminds you or warns a household member who is cancelling."
+        },
+        {
+          "name": "General subscription trackers (Rocket Money, Bobby)",
+          "gap": "Track cost and renewal dates, not the credit balance that would be forfeited."
+        }
+      ],
+      "sources": [
+        {
+          "platform": "Hacker News",
+          "title": "OpenAudible has been discontinued",
+          "url": "https://news.ycombinator.com/item?id=51155398",
+          "quote": "My wife (I still love her very much) canceled my Audible subscription in a cost-saving effort, and I lost 20 accumulated credits. I've never been so enraged with a company as when I saw that number at zero.",
+          "date": "2027-01-02"
+        },
+        {
+          "platform": "Hacker News",
+          "title": "OpenAudible has been discontinued",
+          "url": "https://news.ycombinator.com/item?id=51155247",
+          "quote": "They do this shitty and should-be-illegal thing where, if you cancel your subscription, your accumulated credits immediately go away.",
+          "date": "2027-01-02"
+        }
+      ]
+    }
+  ]
+}
